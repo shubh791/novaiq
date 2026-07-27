@@ -1,0 +1,333 @@
+/* =============================================================================
+   15. SITE — AI ASSISTANT
+   Floating chat launcher, fixed bottom-right. CSS-only checkbox toggle —
+   no JavaScript. The panel's input/send button are real disabled controls,
+   not fake non-semantic placeholders.
+   ============================================================================= */
+/* Fixed floating chat widget, CSS-only checkbox toggle. Depends on: tokens.css, base/motion.css (glow-pulse keyframe). */
+.ai-assistant {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-assistant);
+}
+
+/* Ambient halo behind the button, declared before it in the markup so it
+   paints underneath without needing a negative z-index inside this fixed
+   stacking context. */
+.ai-assistant__glow {
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-soft) 0%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+  animation: glow-pulse 4.5s ease-in-out infinite;
+}
+
+.ai-assistant__toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.ai-assistant__button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 56px;
+  padding: 0 1.1rem 0 0.9rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-strong) 100%);
+  box-shadow: var(--shadow-panel);
+  cursor: pointer;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow), filter var(--transition-slow);
+}
+
+.ai-assistant__button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-panel-hover);
+  filter: brightness(1.06);
+}
+
+.ai-assistant__toggle-input:focus-visible ~ .ai-assistant__button {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+
+.ai-assistant__button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-assistant__button-icon svg {
+  transition: transform var(--transition-slow);
+}
+
+.ai-assistant__button:hover .ai-assistant__button-icon svg {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.ai-assistant__button-label {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-sm);
+  color: var(--color-text-on-accent);
+  white-space: nowrap;
+}
+
+.ai-assistant__button-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-highlight);
+  border: 2px solid var(--color-surface);
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+  .ai-assistant__button-label {
+    display: none;
+  }
+
+  .ai-assistant__button {
+    padding: 0;
+    width: 56px;
+    justify-content: center;
+  }
+}
+
+.ai-assistant__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(56px + var(--space-4));
+  width: min(360px, calc(100vw - 2 * var(--space-6)));
+  max-height: min(480px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  background: var(--color-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel-hover);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.98);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity var(--transition-panel), transform var(--transition-panel), visibility var(--transition-panel);
+}
+
+/* Brand stripe across the top edge — a small premium touch that also
+   signals which app this panel belongs to at a glance. */
+.ai-assistant__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
+}
+
+.ai-assistant__toggle-input:checked ~ .ai-assistant__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ai-assistant__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  flex-shrink: 0;
+}
+
+.ai-assistant__header-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ai-assistant__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  flex-shrink: 0;
+}
+
+.ai-assistant__header-text {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--lh-logo);
+}
+
+.ai-assistant__title {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.ai-assistant__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-xs);
+  color: var(--color-text-tertiary);
+}
+
+.ai-assistant__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-highlight);
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+.ai-assistant__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+.ai-assistant__close:hover {
+  background: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.ai-assistant__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+
+.ai-assistant__message {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.ai-assistant__message-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  flex-shrink: 0;
+}
+
+.ai-assistant__message-bubble {
+  max-width: 80%;
+  background: var(--color-accent-soft);
+  color: var(--color-text-primary);
+  font-size: var(--text-xs);
+  line-height: var(--lh-body-sm);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.ai-assistant__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.ai-assistant__input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.6rem var(--space-4);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.ai-assistant__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.ai-assistant__input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.ai-assistant__input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ai-assistant__send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+  transition: background var(--transition-slow), transform var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.ai-assistant__send:not(:disabled):hover {
+  background: var(--color-accent-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.ai-assistant__send:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .ai-assistant {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

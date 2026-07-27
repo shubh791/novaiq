@@ -1,0 +1,172 @@
+/* =============================================================================
+   9. SITE — HEADER & NAVIGATION
+   Sticky header with a CSS-only mobile menu (checkbox hack). No JavaScript.
+   Nav links and hamburger switch at 1100px; the tagline switches separately
+   at 1250px, exactly as approved.
+   ============================================================================= */
+/* Sticky nav + CSS-only mobile menu. Depends on: tokens.css. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: 0.85rem;
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.site-header__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--lh-logo);
+}
+
+/* Gradient text instead of a flat fill — same accent → accent-strong
+   gradient already used on the primary button and the AI assistant
+   launcher, so the wordmark reads as premium without introducing a new
+   color. Reused by the footer logo (same class, see index.html). */
+.site-header__wordmark {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: 1.15rem;
+  letter-spacing: var(--ls-wordmark);
+  background: linear-gradient(135deg, var(--color-accent-strong) 0%, var(--color-accent) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.site-header__tagline {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-xs);
+  letter-spacing: var(--ls-label-lg);
+  color: var(--color-text-tertiary);
+}
+
+.site-header__links {
+  display: none;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-header__links a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  transition: color var(--transition-base);
+}
+
+.site-header__links a:hover {
+  color: var(--color-accent-strong);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.mobile-menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.site-header__hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.site-header__hamburger-bar {
+  width: 14px;
+  height: 1.5px;
+  background: var(--color-text-primary);
+  margin-inline: auto;
+}
+
+.mobile-menu-toggle:focus-visible ~ .container .site-header__hamburger {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.mobile-menu-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-menu);
+  padding: var(--space-4) var(--space-container-x) var(--space-6);
+}
+
+.mobile-menu-panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mobile-menu-panel a {
+  display: block;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: var(--text-base);
+  font-weight: var(--fw-medium);
+}
+
+.mobile-menu-toggle:checked ~ .mobile-menu-panel {
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .site-header__contact {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-header__links {
+    display: flex;
+  }
+
+  .site-header__hamburger,
+  .mobile-menu-panel {
+    display: none;
+  }
+}
+
+@media (min-width: 1250px) {
+  .site-header__tagline {
+    display: block;
+  }
+}

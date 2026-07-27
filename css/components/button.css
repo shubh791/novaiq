@@ -1,0 +1,71 @@
+/* =============================================================================
+   5. COMPONENT — BUTTON
+   Single reusable button component. `.btn` sets shared shape/behavior;
+   modifier classes set color treatment only.
+   ============================================================================= */
+/* .btn and its variants. Depends on: tokens.css. Used by nearly every section — keep this loading before section files. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-base);
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-slow), color var(--transition-slow),
+    border-color var(--transition-slow), transform var(--transition-slow),
+    box-shadow var(--transition-slow);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-strong);
+  color: var(--color-surface);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.btn--compact {
+  padding: 0.6rem 1.35rem;
+  font-size: var(--text-sm-alt);
+}
+
+/* Text link styled as a call-to-action with an animated underline/arrow. */
+.btn--link {
+  padding: 0;
+  border-radius: 0;
+  font-size: var(--text-base);
+  color: var(--color-accent-strong);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.btn--link:hover {
+  border-bottom-color: var(--color-accent-strong);
+  transform: translateX(3px);
+}

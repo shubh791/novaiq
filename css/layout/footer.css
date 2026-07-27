@@ -1,0 +1,190 @@
+/* =============================================================================
+   14. SITE — FOOTER
+   Includes the closing CTA statement, brand block, link columns, and legal
+   bar as one continuous element so the background gradient reads as a
+   single unbroken surface, exactly as approved.
+   ============================================================================= */
+/* Depends on: tokens.css, base/utilities.css (.grid-split, .container), base/motion.css (reveal-up keyframe). */
+.site-footer {
+  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+}
+
+/* --- Closing statement ------------------------------------------------------*/
+.site-footer__divider-wrap {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.site-footer__divider {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-accent-border) 50%, transparent 100%);
+}
+
+.site-footer__closing {
+  padding: var(--space-section-y) var(--space-container-x) clamp(3rem, 5vw, 4rem);
+  animation: reveal-up 0.8s var(--ease-out-expo) both;
+}
+
+.site-footer__closing-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .site-footer__closing-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.site-footer__closing-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.site-footer__closing-heading {
+  font-size: var(--text-heading-xl);
+  line-height: var(--lh-heading-loose);
+}
+
+.site-footer__closing-lead {
+  font-size: var(--text-lead-md);
+  line-height: var(--lh-body);
+  max-width: 48ch;
+}
+
+.site-footer__closing-actions {
+  gap: var(--space-5);
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+/* --- Closing statement visual --------------------------------------------
+   No border, shadow, or radius, matching the hero image treatment: the
+   source file carries its own vignette, so an added CSS "card" frame
+   would just double-box it. aspect-ratio matches the source file's
+   actual 3:2 ratio so nothing gets cropped by object-fit. */
+.site-footer__closing-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-footer__closing-image {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+/* --- Link grid ---------------------------------------------------------------*/
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 320px;
+}
+
+.site-footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.site-footer__tagline {
+  font-size: var(--text-label-md);
+  letter-spacing: var(--ls-label-lg);
+}
+
+.site-footer__brand p {
+  font-size: var(--text-xs);
+}
+
+.site-footer__nav-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4);
+}
+
+.site-footer__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.site-footer__nav-list a {
+  display: inline-block;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--text-sm-alt);
+  background-image: linear-gradient(var(--color-accent-strong), var(--color-accent-strong));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--transition-slow), color var(--transition-base);
+}
+
+.site-footer__nav-list a:hover {
+  background-size: 100% 1px;
+  color: var(--color-text-primary);
+}
+
+/* --- Bottom bar ---------------------------------------------------------------*/
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-6) 0 var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer__copyright {
+  font-size: var(--text-2xs);
+  color: var(--color-text-tertiary);
+}
+
+.site-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.site-footer__legal a {
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  font-size: var(--text-2xs);
+  transition: color var(--transition-base);
+}
+
+.site-footer__legal a:hover {
+  color: var(--color-accent-strong);
+}
+
+@media (min-width: 700px) {
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  }
+}

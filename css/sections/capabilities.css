@@ -1,0 +1,261 @@
+/* =============================================================================
+   11. SITE — FEATURED CAPABILITY
+   Split layout: illustration placeholder + copy, checklist, and a
+   decorative (non-functional) progress indicator.
+   ============================================================================= */
+/* Depends on: tokens.css, base/utilities.css (.grid-split), base/motion.css (carousel-autoplay keyframe). */
+.featured-capability .grid-split {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .featured-capability .grid-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.featured-capability__heading {
+  font-size: var(--text-heading-sm);
+  line-height: var(--lh-heading-snug);
+}
+
+.featured-capability__lead {
+  font-size: var(--text-lead-sm);
+  line-height: var(--lh-body);
+  max-width: 48ch;
+}
+
+.featured-capability__intro {
+  margin-bottom: var(--space-content-gap);
+}
+
+/* --- Capability carousel: pure CSS (radio-driven), no JavaScript ---------
+   Auto-rotates every 4s via a shared keyframe animation (staggered delays,
+   see `carousel-autoplay` in section 16). Manual controls are available
+   from the start and, once used, override the auto-rotation permanently
+   for that visit (a `!important` author rule beats a running animation
+   per the CSS cascade — the only way to combine the two without JS). ---- */
+.carousel {
+  position: relative;
+}
+
+.carousel__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Same-cell stacking: every slide occupies grid row/col 1, so the track
+   height auto-sizes to the tallest slide and slides crossfade in place
+   instead of pushing layout around. */
+.carousel__viewport {
+  display: grid;
+}
+
+.carousel__viewport > * {
+  grid-area: 1 / 1;
+}
+
+.carousel__content-column {
+  min-width: 0;
+}
+
+.carousel__image,
+.carousel__slide {
+  opacity: 0;
+  animation: carousel-autoplay 20s ease-in-out infinite both;
+}
+
+.carousel:hover .carousel__image,
+.carousel:hover .carousel__slide,
+.carousel:focus-within .carousel__image,
+.carousel:focus-within .carousel__slide {
+  animation-play-state: paused;
+}
+
+#capability-image-1, #capability-panel-1 { animation-delay: 0s; }
+#capability-image-2, #capability-panel-2 { animation-delay: 4s; }
+#capability-image-3, #capability-panel-3 { animation-delay: 8s; }
+#capability-image-4, #capability-panel-4 { animation-delay: 12s; }
+#capability-image-5, #capability-panel-5 { animation-delay: 16s; }
+
+.carousel__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.carousel__slide {
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel__slide-badge {
+  margin-bottom: var(--space-4);
+}
+
+.carousel__slide-title {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-heading-card);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-2);
+}
+
+.carousel__slide-body {
+  font-size: var(--text-xs);
+  line-height: var(--lh-body-sm);
+  margin: 0 0 var(--space-4);
+}
+
+.carousel__slide-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.carousel__slide-features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.carousel__slide-features li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.carousel__arrows {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.carousel__arrow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-sm-alt);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
+}
+
+.carousel__arrow:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+  transform: translateY(-1px);
+}
+
+/* Slide 1's arrow pair is the sensible default before any manual click. */
+.carousel__nav-1 {
+  display: flex;
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  cursor: pointer;
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.carousel__dot:hover {
+  background: var(--color-accent-soft);
+}
+
+.carousel__counter {
+  font-size: var(--text-label-lg);
+  color: var(--color-text-tertiary);
+}
+
+.carousel__counter::before {
+  content: "01 / 05";
+}
+
+.carousel__radio:focus-visible ~ .grid-split .carousel__controls .carousel__dots {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 4px;
+  border-radius: var(--radius-pill);
+}
+
+/* Manual override: once any radio is checked, freeze every image/slide,
+   then re-reveal only the pair matching the checked radio. */
+.carousel__radio:checked ~ .grid-split .carousel__image,
+.carousel__radio:checked ~ .grid-split .carousel__slide {
+  opacity: 0 !important;
+  animation-play-state: paused !important;
+}
+
+#capability-slide-1:checked ~ .grid-split #capability-image-1,
+#capability-slide-1:checked ~ .grid-split #capability-panel-1,
+#capability-slide-2:checked ~ .grid-split #capability-image-2,
+#capability-slide-2:checked ~ .grid-split #capability-panel-2,
+#capability-slide-3:checked ~ .grid-split #capability-image-3,
+#capability-slide-3:checked ~ .grid-split #capability-panel-3,
+#capability-slide-4:checked ~ .grid-split #capability-image-4,
+#capability-slide-4:checked ~ .grid-split #capability-panel-4,
+#capability-slide-5:checked ~ .grid-split #capability-image-5,
+#capability-slide-5:checked ~ .grid-split #capability-panel-5 {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* Manual selection also drives the arrow pair, active dot, and counter. */
+.carousel__radio:checked ~ .grid-split .carousel__controls .carousel__nav-1 {
+  display: none;
+}
+
+#capability-slide-1:checked ~ .grid-split .carousel__controls .carousel__nav-1,
+#capability-slide-2:checked ~ .grid-split .carousel__controls .carousel__nav-2,
+#capability-slide-3:checked ~ .grid-split .carousel__controls .carousel__nav-3,
+#capability-slide-4:checked ~ .grid-split .carousel__controls .carousel__nav-4,
+#capability-slide-5:checked ~ .grid-split .carousel__controls .carousel__nav-5 {
+  display: flex;
+}
+
+#capability-slide-1:checked ~ .grid-split .carousel__controls .carousel__dots label[for="capability-slide-1"],
+#capability-slide-2:checked ~ .grid-split .carousel__controls .carousel__dots label[for="capability-slide-2"],
+#capability-slide-3:checked ~ .grid-split .carousel__controls .carousel__dots label[for="capability-slide-3"],
+#capability-slide-4:checked ~ .grid-split .carousel__controls .carousel__dots label[for="capability-slide-4"],
+#capability-slide-5:checked ~ .grid-split .carousel__controls .carousel__dots label[for="capability-slide-5"] {
+  background: var(--color-accent);
+  transform: scale(1.15);
+}
+
+#capability-slide-1:checked ~ .grid-split .carousel__controls .carousel__counter::before { content: "01 / 05"; }
+#capability-slide-2:checked ~ .grid-split .carousel__controls .carousel__counter::before { content: "02 / 05"; }
+#capability-slide-3:checked ~ .grid-split .carousel__controls .carousel__counter::before { content: "03 / 05"; }
+#capability-slide-4:checked ~ .grid-split .carousel__controls .carousel__counter::before { content: "04 / 05"; }
+#capability-slide-5:checked ~ .grid-split .carousel__controls .carousel__counter::before { content: "05 / 05"; }

@@ -1,0 +1,137 @@
+/* =============================================================================
+   1. DESIGN TOKENS
+   ============================================================================= */
+/* Loads FIRST. Every other file reads these custom properties — nothing else in the system works without this one. */
+:root {
+
+  /* --- Color: surfaces ---------------------------------------------------- */
+  --color-bg-primary: oklch(98% 0.004 80);
+  --color-bg-secondary: oklch(96% 0.005 80);
+  --color-surface: oklch(99% 0.003 80);
+  --color-glass-subtle: oklch(100% 0 0 / 0.55);   /* orchestration panel bg */
+  --color-glass-medium: oklch(100% 0 0 / 0.7);    /* nodes + floating chips */
+  --color-glass-strong: oklch(100% 0 0 / 0.85);   /* header + label backdrops */
+
+  /* --- Color: text ---------------------------------------------------------*/
+  --color-text-primary: oklch(18% 0.006 80);
+  --color-text-secondary: oklch(42% 0.006 80);
+  --color-text-tertiary: oklch(60% 0.005 80);
+  --color-text-on-accent: oklch(18% 0.006 80);
+
+  /* --- Color: brand accent ------------------------------------------------- */
+  --color-accent: oklch(68% 0.14 55);
+  --color-accent-strong: oklch(58% 0.16 55);
+  --color-accent-soft: oklch(90% 0.05 55);
+  --color-accent-border: oklch(68% 0.14 55 / 0.35);
+  --color-highlight: oklch(70% 0.13 145);   /* secondary accent — status/success */
+
+  /* --- Color: structure ----------------------------------------------------*/
+  --color-border: oklch(90% 0.005 80);
+
+  /* --- Shadows (each tied to the exact element it was designed for) ------- */
+  --shadow-menu: 0 16px 32px oklch(18% 0.006 80 / 0.08);          /* mobile menu panel */
+  --shadow-panel: 0 24px 60px oklch(18% 0.006 80 / 0.08);         /* orchestration panel */
+  --shadow-panel-hover: 0 32px 72px oklch(18% 0.006 80 / 0.12);
+  --shadow-chip: 0 8px 20px oklch(18% 0.006 80 / 0.06);           /* floating chips */
+  --shadow-node: 0 6px 16px oklch(18% 0.006 80 / 0.06);           /* diagram nodes */
+  --shadow-card: 0 12px 28px oklch(18% 0.006 80 / 0.05);          /* workflow cards 1–3 */
+  --shadow-card-hover: 0 20px 40px oklch(18% 0.006 80 / 0.1);
+  --shadow-card-accent: 0 16px 34px oklch(18% 0.006 80 / 0.07);   /* workflow card 4 */
+  --shadow-card-accent-hover: 0 24px 46px oklch(18% 0.006 80 / 0.12);
+  --shadow-btn-hover: 0 10px 28px var(--color-accent-border);
+
+  /* --- Typography: font families -------------------------------------------*/
+  --font-heading: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* --- Typography: fluid heading scale (one clamp per section heading,
+         exactly as approved — sizes intentionally differ by section) ------- */
+  --text-display: clamp(2.25rem, 1.6rem + 3vw, 4.25rem);        /* H1 Hero */
+  --text-heading-xl: clamp(2rem, 1.5rem + 2.2vw, 3.75rem);      /* H2 Closing statement */
+  --text-heading-lg: clamp(2rem, 1.5rem + 2vw, 3.5rem);         /* H2 Platform */
+  --text-heading-md: clamp(1.9rem, 1.5rem + 1.6vw, 3rem);       /* H2 How It Works */
+  --text-heading-sm: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);   /* H2 Featured Capability */
+  --text-heading-card: 1.05rem;                                  /* H3 workflow card title */
+
+  /* --- Typography: fluid lead paragraph scale ------------------------------*/
+  --text-lead-lg: clamp(1.05rem, 1rem + 0.3vw, 1.3rem);    /* Hero paragraph */
+  --text-lead-md: clamp(1.05rem, 1rem + 0.2vw, 1.25rem);   /* Platform / Closing paragraph */
+  --text-lead-sm: clamp(1rem, 0.95rem + 0.2vw, 1.15rem);   /* Featured Capability / How It Works paragraph */
+
+  /* --- Typography: fixed UI sizes ------------------------------------------*/
+  --text-base: 1rem;         /* buttons, workflow footer link */
+  --text-sm: 0.9375rem;      /* header nav links, footer nav heading, checklist */
+  --text-sm-alt: 0.9rem;     /* header contact button, footer nav links */
+  --text-xs: 0.875rem;       /* announcement bar, workflow card body copy */
+  --text-2xs: 0.8125rem;     /* footer bottom bar */
+
+  /* --- Typography: monospace label sizes (eyebrows, system readouts) ------ */
+  --text-label-lg: 0.75rem;     /* progress indicator counter */
+  --text-label-md: 0.6875rem;   /* badges, chips, illustration placeholder, card meta */
+  --text-label-sm: 0.625rem;    /* orchestration panel header / ACTIVE status */
+  --text-label-xs: 0.5625rem;   /* header tagline, AI assistant status */
+  --text-label-2xs: 0.5rem;     /* CORE node label */
+
+  /* --- Typography: weights, line-height, letter-spacing ------------------- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-display: 1.08;       /* Hero H1 */
+  --lh-heading-tight: 1.1;  /* Platform H2 */
+  --lh-heading-loose: 1.12; /* Closing statement H2 */
+  --lh-heading-snug: 1.15;  /* Featured Capability / How It Works H2 */
+  --lh-body: 1.6;
+  --lh-body-sm: 1.5;
+  --lh-logo: 1.05;
+
+  --ls-tight: -0.02em;   /* headings */
+  --ls-wordmark: -0.01em;
+  --ls-label-sm: 0.04em;   /* chip / card meta labels */
+  --ls-label-md: 0.05em;   /* CORE label */
+  --ls-label-lg: 0.06em;   /* tagline, illustration placeholder */
+  --ls-label-xl: 0.08em;   /* ACTIVE status */
+  --ls-label-2xl: 0.1em;   /* badges, orchestration panel header */
+
+  /* --- Spacing scale (4px base unit) ---------------------------------------*/
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* --- Fluid layout spacing (exactly as approved) --------------------------*/
+  --space-section-y: clamp(5rem, 8vw, 9rem);       /* section vertical padding */
+  --space-container-x: clamp(1.25rem, 4vw, 4rem);   /* page gutter */
+  --space-content-gap: clamp(3rem, 6vw, 5rem);      /* split-column gap */
+
+  /* --- Radii -----------------------------------------------------------------*/
+  --radius-sm: 8px;
+  --radius-node: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* --- Motion --------------------------------------------------------------*/
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.3s ease;
+  --transition-card: 0.35s ease;
+  --transition-panel: 0.4s ease;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Layout ----------------------------------------------------------------*/
+  --container-max-width: 1280px;
+  --container-narrow-width: 780px;
+  --header-offset: 96px;   /* clears the sticky header on anchor navigation */
+
+  /* --- Z-index scale -----------------------------------------------------*/
+  --z-header: 100;
+  --z-assistant: 150;
+  --z-skip-link: 200;
+}

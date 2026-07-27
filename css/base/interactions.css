@@ -1,0 +1,135 @@
+/* =============================================================================
+   17. JS-DRIVEN INTERACTIONS
+   Progressive-enhancement hooks toggled by js/main.js. Nothing here is load
+   bearing for content — every element is fully visible and usable with
+   script disabled; these classes only add polish on top.
+   ============================================================================= */
+/* Loads LAST. Progressive-enhancement classes toggled by js/main.js (.reveal, .is-visible, .is-active, .site-header--scrolled, .back-to-top, .btn__ripple). Depends on: tokens.css and every component/section file above (some rules deliberately override a component's own transition list). */
+
+/* --- Sticky header: transition property lives here (not in section 9) so
+       the base rule's appearance is untouched until scroll actually adds
+       the modifier class below. --- */
+.site-header {
+  transition: box-shadow var(--transition-slow);
+}
+
+.site-header--scrolled {
+  box-shadow: var(--shadow-menu);
+}
+
+/* --- Active nav link: matches the existing hover treatment ---------------- */
+.site-header__links a.is-active,
+.mobile-menu-panel a.is-active {
+  color: var(--color-accent-strong);
+}
+
+/* --- Scroll reveal ----------------------------------------------------------
+   `.reveal` only ever sets the opacity VALUE, never `transition` itself.
+   Simple targets (section intros) get their transition declared alongside
+   it below. Workflow cards and services nodes already declare a combined
+   transition list on their own base rule (opacity + hover transform/glow)
+   — letting `.reveal` redeclare `transition` there would replace that list
+   wholesale and silently break the hover animation once revealed. */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+}
+
+/* Section intros never carry their own transition, so they get the fuller
+   opacity + translateY treatment declared directly here. */
+.section-intro.reveal {
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+
+.section-intro.reveal.is-visible {
+  transform: translateY(0);
+}
+
+/* Workflow cards: stagger by DOM position (cards sit at 1/3/5/7 among the
+   connector elements between them). */
+.workflow__card.reveal:nth-child(3) { transition-delay: 0.1s; }
+.workflow__card.reveal:nth-child(5) { transition-delay: 0.2s; }
+.workflow__card.reveal:nth-child(7) { transition-delay: 0.3s; }
+
+/* Services nodes: stagger by the same --node-index used for their float
+   animation delay, so reveal order matches the diagram's visual reading order. */
+.services__node.reveal {
+  transition-delay: calc(var(--node-index, 0) * 0.08s);
+}
+
+/* --- Back to top: fixed bottom-left, mirrors the AI assistant's
+       bottom-right position; revealed by JS past a scroll threshold ------- */
+.back-to-top {
+  position: fixed;
+  left: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-assistant);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-panel);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow),
+    visibility var(--transition-slow), background var(--transition-slow);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--color-accent-strong);
+  transform: translateY(-2px);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .back-to-top {
+    left: var(--space-4);
+    bottom: var(--space-4);
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --- Button ripple: click-position expanding circle, primary/secondary
+       buttons only (a text `.btn--link` has no filled surface to ripple
+       against). Skipped entirely by JS under prefers-reduced-motion. ----- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn__ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  pointer-events: none;
+  animation: btn-ripple 0.6s ease-out;
+}
+
+@keyframes btn-ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,123 @@
+/* =============================================================================
+   10. SITE — HERO
+   ============================================================================= */
+/* Depends on: tokens.css, base/utilities.css (.grid-split, .stack, .cluster), base/motion.css (reveal-up, hero-float, trust-scroll keyframes). */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-soft) 0%, transparent 70%);
+  filter: blur(10px);
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+.hero__grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero__content {
+  position: relative;
+  animation: reveal-up 0.8s var(--ease-out-expo) both;
+}
+
+.hero__heading {
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+}
+
+.hero__heading-accent {
+  color: var(--color-accent-strong);
+}
+
+.hero__lead {
+  font-size: var(--text-lead-lg);
+  line-height: var(--lh-body);
+  max-width: 56ch;
+}
+
+.hero__actions {
+  margin-top: var(--space-2);
+}
+
+.hero__visual {
+  position: relative;
+}
+
+/* No border, shadow, or radius: the source image already carries its own
+   soft vignette, so wrapping it in a bordered/rounded/shadowed "card" box
+   just double-frames it and reads as a placeholder container rather than
+   a piece of art floating in the section. aspect-ratio matches the
+   source file's actual 3:2 ratio so nothing gets cropped by object-fit. */
+.hero__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  animation: hero-float 7s ease-in-out infinite;
+}
+
+/* Trust indicator strip: fills the whitespace beneath the hero CTAs.
+   The industry list scrolls right-to-left; the item set is duplicated in
+   the markup so translating the track by -50% loops seamlessly. */
+.hero__trust {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.hero__trust-heading {
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label-lg);
+}
+
+.hero__trust-marquee {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+
+.hero__trust-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: max-content;
+  animation: trust-scroll 16s linear infinite;
+}
+
+.hero__trust:hover .hero__trust-track {
+  animation-play-state: paused;
+}
+
+.hero__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  letter-spacing: var(--ls-label-lg);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.hero__trust-item svg {
+  flex-shrink: 0;
+}
