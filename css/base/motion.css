@@ -73,6 +73,32 @@
   100% { opacity: 0; }
 }
 
+/* Glitch heading effect: one short, one-shot RGB-channel-split jitter,
+   triggered on hover/focus only (see effects.css) — not a looping animation. */
+@keyframes glitch-shift-1 {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-3px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes glitch-shift-2 {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Scanline texture drift, used on .hero__visual::after / .platform__panel::after. */
+@keyframes scanline-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 40px; }
+}
+
+/* Holographic border sweep, used on .platform__panel:hover / .services__node:hover. */
+@keyframes holographic-sweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -99,5 +125,13 @@
   #capability-image-1,
   #capability-panel-1 {
     opacity: 1 !important;
+  }
+
+  /* Glitch text: freeze to a static, unglitched frame rather than a
+     mid-jitter one. */
+  .glitch-text::before,
+  .glitch-text::after {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

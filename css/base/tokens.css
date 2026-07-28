@@ -28,6 +28,26 @@
   /* --- Color: structure ----------------------------------------------------*/
   --color-border: oklch(90% 0.005 80);
 
+  /* --- Color: system glow (futuristic accent — cursor, tilt/hover glow,
+         glitch/scanline treatments only; never a CTA or brand-fill color) --- */
+  --color-glow: oklch(74% 0.17 210);
+  --color-glow-strong: oklch(62% 0.19 210);
+  --color-glow-soft: oklch(92% 0.05 210);
+  --color-glow-border: oklch(74% 0.17 210 / 0.35);
+  --color-glow-violet: oklch(60% 0.18 290);   /* holographic gradient sweep only — never a standalone swatch */
+
+  /* --- Shadows: system glow ------------------------------------------------*/
+  --shadow-glow-sm: 0 0 12px oklch(74% 0.17 210 / 0.35);
+  --shadow-glow-md: 0 0 24px oklch(74% 0.17 210 / 0.4);
+  --shadow-glow-lg: 0 0 48px oklch(74% 0.17 210 / 0.28);
+
+  /* --- Holographic/iridescent gradient (border sweeps, panel accents) ------*/
+  --gradient-holographic: linear-gradient(115deg,
+    oklch(74% 0.17 210 / 0.55) 0%,
+    oklch(60% 0.18 290 / 0.4) 45%,
+    var(--color-accent-soft) 80%,
+    transparent 100%);
+
   /* --- Shadows (each tied to the exact element it was designed for) ------- */
   --shadow-menu: 0 16px 32px oklch(18% 0.006 80 / 0.08);          /* mobile menu panel */
   --shadow-panel: 0 24px 60px oklch(18% 0.006 80 / 0.08);         /* orchestration panel */
@@ -124,6 +144,8 @@
   --transition-card: 0.35s ease;
   --transition-panel: 0.4s ease;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-magnetic: 0.45s var(--ease-out-expo);
+  --transition-tilt: 0.4s var(--ease-out-expo);
 
   /* --- Layout ----------------------------------------------------------------*/
   --container-max-width: 1280px;
@@ -134,4 +156,5 @@
   --z-header: 100;
   --z-assistant: 150;
   --z-skip-link: 200;
+  --z-cursor: 300;   /* custom cursor — always renders above everything else */
 }

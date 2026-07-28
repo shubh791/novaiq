@@ -145,8 +145,11 @@
       return;
     }
 
-    targets.forEach(function (el) {
+    targets.forEach(function (el, index) {
       el.classList.add('reveal');
+      if (!el.style.getPropertyValue('--reveal-index')) {
+        el.style.setProperty('--reveal-index', index);
+      }
     });
 
     var observer = new IntersectionObserver(function (entries, obs) {

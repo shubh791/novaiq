@@ -49,16 +49,51 @@
   transform: translateY(0);
 }
 
-/* Workflow cards: stagger by DOM position (cards sit at 1/3/5/7 among the
-   connector elements between them). */
-.workflow__card.reveal:nth-child(3) { transition-delay: 0.1s; }
-.workflow__card.reveal:nth-child(5) { transition-delay: 0.2s; }
-.workflow__card.reveal:nth-child(7) { transition-delay: 0.3s; }
+/* Workflow cards: stagger by DOM position. Each card is now wrapped in a
+   .workflow__card-tilt (see effects.css/index.html) so IT — not the card
+   itself — sits at position 1/3/5/7 among the connector elements between
+   them; the card's own reveal delay is set via that wrapper's position.
+   The explicit 0s reset (2-class specificity) is required so the generic
+   --reveal-index rule below — same specificity, but loads later — doesn't
+   win the cascade tie and hand "Observe" a stray multi-section-wide index
+   delay of its own. */
+.workflow__card.reveal { transition-delay: 0s; }
+.workflow__card-tilt:nth-child(3) .workflow__card.reveal { transition-delay: 0.1s; }
+.workflow__card-tilt:nth-child(5) .workflow__card.reveal { transition-delay: 0.2s; }
+.workflow__card-tilt:nth-child(7) .workflow__card.reveal { transition-delay: 0.3s; }
 
 /* Services nodes: stagger by the same --node-index used for their float
-   animation delay, so reveal order matches the diagram's visual reading order. */
+   animation delay, so reveal order matches the diagram's visual reading
+   order. --node-index is set on .services__node-position and inherits
+   straight through the .services__node-tilt wrapper in between. */
 .services__node.reveal {
   transition-delay: calc(var(--node-index, 0) * 0.08s);
+}
+
+/* --- Generalized reveal stagger ---------------------------------------------
+   js/main.js sets --reveal-index (the element's position within the whole
+   reveal target list) on every .reveal element before observing it. This
+   only affects elements that don't already declare their own delay above —
+   those rules are more specific (two classes) and always win regardless of
+   load order. */
+.reveal {
+  transition-delay: calc(var(--reveal-index, 0) * 0.08s);
+}
+
+/* --- Reveal flavor: materialize (blur-in) -----------------------------------
+   Filter-based, so it's safe to combine with any element regardless of what
+   transform it already owns elsewhere. Applied to section intros only (see
+   index.html) — redeclares the full transition list from the base
+   .section-intro.reveal rule above so adding `filter` here doesn't clobber
+   the existing opacity/transform transition. */
+.section-intro.reveal.reveal--materialize {
+  filter: blur(6px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo),
+    filter 0.7s var(--ease-out-expo);
+}
+
+.section-intro.reveal.reveal--materialize.is-visible {
+  filter: blur(0);
 }
 
 /* --- Back to top: fixed bottom-left, mirrors the AI assistant's
