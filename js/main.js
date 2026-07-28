@@ -252,6 +252,63 @@
     });
   }
 
+  /* ---------------------------------------------------------------------
+     Theme toggle (light/dark)
+     data-theme on <html> is already set before first paint by the inline
+     anti-flash script in index.html's <head> (reads localStorage, falls
+     back to prefers-color-scheme); this only wires up the click behavior
+     and keeps every [data-theme-toggle] button (desktop header + mobile
+     menu) in sync with each other and with aria-pressed/aria-label.
+  --------------------------------------------------------------------- */
+  function initThemeToggle() {
+    var toggles = document.querySelectorAll('[data-theme-toggle]');
+    if (!toggles.length) return;
+
+    var STORAGE_KEY = 'novaiq-theme';
+
+    function reflect(theme) {
+      toggles.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      });
+    }
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (err) {}
+        document.documentElement.setAttribute('data-theme', next);
+        reflect(next);
+      });
+    });
+
+    reflect(document.documentElement.getAttribute('data-theme') || 'light');
+  }
+
+  /* ---------------------------------------------------------------------
+     Boot sequence skip
+     The overlay itself plays via pure CSS (see css/components/boot-
+     sequence.css) and is already hidden outright for repeat visits by the
+     inline sessionStorage script in index.html, or instantly under
+     prefers-reduced-motion (motion.css). This only adds a manual early-out
+     for anyone who doesn't want to wait for the ~1.9s animation.
+  --------------------------------------------------------------------- */
+  function initBootSequence() {
+    var boot = document.querySelector('[data-boot]');
+    if (!boot || boot.classList.contains('boot--skip')) return;
+
+    function skip() {
+      boot.classList.add('is-skipped');
+    }
+
+    boot.addEventListener('click', skip);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') skip();
+    });
+  }
+
   function init() {
     initSmoothScroll();
     initStickyHeader();
@@ -260,6 +317,8 @@
     initAIAssistant();
     initButtonRipple();
     initBackToTop();
+    initThemeToggle();
+    initBootSequence();
   }
 
   if (document.readyState === 'loading') {

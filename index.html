@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Synchronously (before any CSS paints) sets data-theme from the
+       visitor's saved choice, falling back to their OS preference. Must run
+       before the stylesheet links below — unlike the cursor's anti-flash
+       script (harmless if late), a theme flash would be visible. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOVAIQ — Engineering Enterprise Intelligence</title>
   <meta name="description" content="NOVAIQ builds the automation and infrastructure layer enterprises use to turn signal into decisions — securely, continuously, at any scale.">
@@ -25,6 +38,8 @@
   <link rel="stylesheet" href="css/components/button.css">
   <link rel="stylesheet" href="css/components/badge.css">
   <link rel="stylesheet" href="css/components/cursor.css">
+  <link rel="stylesheet" href="css/components/theme-toggle.css">
+  <link rel="stylesheet" href="css/components/boot-sequence.css">
   <link rel="stylesheet" href="css/layout/skip-link.css">
   <link rel="stylesheet" href="css/layout/announcement-bar.css">
   <link rel="stylesheet" href="css/layout/header.css">
@@ -40,6 +55,47 @@
   <link rel="stylesheet" href="css/base/effects.css">
 </head>
 <body>
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION: BOOT SEQUENCE
+       [EDIT_GUIDE anchor: "BOOT SEQUENCE"]
+       Brief "system boot" splash, shown once per tab session before the
+       hero settles in. Pure CSS reveal (see css/components/boot-sequence.css)
+       — the script right after it only handles the sessionStorage repeat-
+       visit skip, so the overlay still plays correctly with JS disabled.
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="boot" data-boot aria-hidden="true">
+    <div class="boot__content">
+      <div class="boot__logo-wrap">
+        <span class="boot__logo-halo" aria-hidden="true"></span>
+        <svg class="boot__logo" width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="14" cy="18" r="9" fill="none" stroke="var(--color-accent-strong)" stroke-width="2"></circle>
+          <circle cx="22" cy="10" r="4" fill="var(--color-accent)"></circle>
+        </svg>
+      </div>
+      <div class="boot__lines">
+        <span class="boot__line" style="--boot-index: 0;">Initializing NOVAIQ systems</span>
+        <span class="boot__line" style="--boot-index: 1;">Authenticating secure channel</span>
+        <span class="boot__line boot__line--final" style="--boot-index: 2;">System online</span>
+      </div>
+      <div class="boot__progress">
+        <div class="boot__progress-fill"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        var boot = document.querySelector('[data-boot]');
+        if (!boot) return;
+        if (sessionStorage.getItem('novaiq-booted')) {
+          boot.classList.add('boot--skip');
+        } else {
+          sessionStorage.setItem('novaiq-booted', '1');
+        }
+      } catch (err) {}
+    })();
+  </script>
+
   <!-- Synchronously (before first paint) mirrors the pointer/reduced-motion
        check js/effects.js runs on load, so the custom cursor never flashes
        the native one for a frame while the deferred script loads. -->
@@ -117,8 +173,17 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <!-- Right side: CTA + mobile toggle -->
+        <!-- Right side: theme toggle + CTA + mobile toggle -->
         <div class="site-header__actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"></circle>
+              <path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.5M19 12h2.5M4.2 19.8l1.8-1.8M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+          </button>
           <span class="magnetic magnetic--compact"><a href="#contact" class="btn btn--primary btn--compact site-header__contact">Contact Us</a></span>
           <label for="mobile-menu-toggle" class="site-header__hamburger">
             <span class="sr-only">Open menu</span>
@@ -139,6 +204,18 @@
         <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="mobile-menu-panel__theme-row">
+        <span class="mobile-menu-panel__theme-label">Dark mode</span>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"></circle>
+            <path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.5M19 12h2.5M4.2 19.8l1.8-1.8M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1080,7 +1157,8 @@
 
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       CUSTOM CURSOR
+       SECTION: CUSTOM CURSOR
+       [EDIT_GUIDE anchor: "CUSTOM CURSOR"]
        Fixed, decorative, aria-hidden — js/effects.js only activates it (adds
        html.has-custom-cursor and attaches listeners) on fine-pointer/hover-
        capable devices with no reduced-motion preference. Otherwise it stays

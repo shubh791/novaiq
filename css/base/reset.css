@@ -21,6 +21,7 @@ body {
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background var(--transition-theme), color var(--transition-theme);
 }
 
 img,

@@ -12,7 +12,7 @@
 
 .announcement-bar {
   position: relative;
-  background: var(--color-accent-soft);
+  background: var(--color-soft-surface);
   color: var(--color-text-primary);
   display: flex;
   align-items: center;

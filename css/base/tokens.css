@@ -25,8 +25,21 @@
   --color-accent-border: oklch(68% 0.14 55 / 0.35);
   --color-highlight: oklch(70% 0.13 145);   /* secondary accent — status/success */
 
+  /* --- Color: soft accent surface (chips that host free-form text/icons —
+         announcement bar, AI assistant avatars/bubbles. Same value as
+         --color-accent-soft in light mode; redefined to a dark amber tint
+         in dark mode so paired text-primary/accent-strong content stays
+         legible instead of sitting on an unchanged light-peach patch.
+         Decorative accent-soft usages — ambient glows, icon chips — are
+         NOT switched to this token: they already read well unchanged. ---- */
+  --color-soft-surface: var(--color-accent-soft);
+
   /* --- Color: structure ----------------------------------------------------*/
   --color-border: oklch(90% 0.005 80);
+
+  /* --- Color: decorative texture (theme-dependent so it stays visible
+         against whichever surface is active) ------------------------------ */
+  --color-scanline: oklch(18% 0.006 80 / 0.05);
 
   /* --- Color: system glow (futuristic accent — cursor, tilt/hover glow,
          glitch/scanline treatments only; never a CTA or brand-fill color) --- */
@@ -146,6 +159,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-magnetic: 0.45s var(--ease-out-expo);
   --transition-tilt: 0.4s var(--ease-out-expo);
+  --transition-theme: 0.4s ease;
 
   /* --- Layout ----------------------------------------------------------------*/
   --container-max-width: 1280px;
@@ -157,4 +171,45 @@
   --z-assistant: 150;
   --z-skip-link: 200;
   --z-cursor: 300;   /* custom cursor — always renders above everything else */
+  --z-boot: 400;     /* boot-sequence overlay — above even the cursor */
+}
+
+/* =============================================================================
+   1B. DARK THEME OVERRIDES
+   Applied via [data-theme="dark"] on <html> (see js/main.js initThemeToggle
+   and the anti-FOUC script at the top of index.html's <head>). Only the
+   tokens that actually need a different value per theme are redeclared here
+   — every component/section file consumes color exclusively through these
+   custom properties, so this one block is the entire dark-mode surface.
+   Accent (amber), highlight (green), and glow (cyan) keep their light-mode
+   values: all three already read cleanly against a dark surface, so they
+   stay defined once, in the base :root block above.
+   ============================================================================= */
+:root[data-theme="dark"] {
+  --color-bg-primary: oklch(16% 0.01 265);
+  --color-bg-secondary: oklch(19% 0.012 265);
+  --color-surface: oklch(21% 0.012 265);
+  --color-glass-subtle: oklch(24% 0.012 265 / 0.55);
+  --color-glass-medium: oklch(28% 0.014 265 / 0.6);
+  --color-glass-strong: oklch(20% 0.012 265 / 0.85);
+
+  --color-text-primary: oklch(96% 0.004 265);
+  --color-text-secondary: oklch(78% 0.008 265);
+  --color-text-tertiary: oklch(60% 0.01 265);
+
+  --color-border: oklch(34% 0.014 265);
+  --color-scanline: oklch(95% 0.01 80 / 0.06);
+  --color-soft-surface: oklch(30% 0.05 55);
+
+  /* Dark shadows vanish against a dark background — every shadow token
+     becomes a near-black depth shadow plus a faint glow rim instead. */
+  --shadow-menu: 0 16px 32px oklch(0% 0 0 / 0.4);
+  --shadow-panel: 0 24px 60px oklch(0% 0 0 / 0.45), 0 0 1px oklch(100% 0 0 / 0.06);
+  --shadow-panel-hover: 0 32px 72px oklch(0% 0 0 / 0.55), 0 0 32px oklch(74% 0.17 210 / 0.1);
+  --shadow-chip: 0 8px 20px oklch(0% 0 0 / 0.3);
+  --shadow-node: 0 6px 16px oklch(0% 0 0 / 0.3);
+  --shadow-card: 0 12px 28px oklch(0% 0 0 / 0.4);
+  --shadow-card-hover: 0 20px 40px oklch(0% 0 0 / 0.5);
+  --shadow-card-accent: 0 16px 34px oklch(0% 0 0 / 0.4);
+  --shadow-card-accent-hover: 0 24px 46px oklch(0% 0 0 / 0.5);
 }

@@ -99,6 +99,29 @@
   100% { background-position: 200% 50%; }
 }
 
+/* Boot sequence: logo halo pulse, staggered line fade-in, progress fill,
+   and the final overlay wipe that reveals the hero underneath. See
+   css/components/boot-sequence.css for the element structure. */
+@keyframes boot-halo-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+
+@keyframes boot-line-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes boot-progress-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes boot-wipe {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -133,5 +156,16 @@
   .glitch-text::after {
     animation: none !important;
     opacity: 0 !important;
+  }
+
+  /* Boot sequence: skip entirely rather than collapsing to a 0.01ms flash —
+     animation-delay isn't touched by the rule above, so without this the
+     overlay would still sit on screen, fully opaque, for its whole delay
+     before vanishing in a flash. */
+  .boot {
+    animation: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }

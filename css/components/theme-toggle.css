@@ -1,0 +1,61 @@
+/* =============================================================================
+   COMPONENT — THEME TOGGLE
+   Icon button switching [data-theme] on <html> between "light" (default)
+   and "dark". Sized/bordered to match the existing hamburger button
+   (css/layout/header.css .site-header__hamburger) so it reads as part of
+   the same header control cluster rather than a bolted-on extra.
+   Depends on: tokens.css.
+   ============================================================================= */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition-base), color var(--transition-base);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.theme-toggle__icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--moon {
+  display: block;
+}
+
+/* --- Mobile menu variant: full-width row with a text label, matching the
+       mobile nav links' size/weight rather than the compact icon button --- */
+.mobile-menu-panel__theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.mobile-menu-panel__theme-label {
+  font-size: var(--text-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+}

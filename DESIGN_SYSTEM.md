@@ -6,20 +6,27 @@ Reference for every token, file, component, and structural pattern used across `
 
 ## CSS architecture
 
-The stylesheet is split into 18 files under `css/`, loaded as separate `<link rel="stylesheet">` tags in `index.html`'s `<head>`, **in cascade order** — that order matters as much as the file contents, since later files can legitimately override earlier ones at equal specificity (this is used deliberately in a couple of places, e.g. `base/interactions.css` overriding a component's own hover state once JS adds a class).
+The stylesheet is split into 22 files under `css/`, loaded as separate `<link rel="stylesheet">` tags in `index.html`'s `<head>`, **in cascade order** — that order matters as much as the file contents, since later files can legitimately override earlier ones at equal specificity (this is used deliberately in a couple of places, e.g. `base/interactions.css` overriding a component's own hover state once JS adds a class, and `base/effects.css` layering the futuristic effects on top of everything else).
 
 ```
 css/
 ├── base/
-│   ├── tokens.css         1. Every custom property (:root). Loads FIRST — everything else depends on it.
+│   ├── tokens.css         1. Every custom property (:root), plus the :root[data-theme="dark"]
+│   │                         override block. Loads FIRST — everything else depends on it.
 │   ├── reset.css          2. Browser normalization.
 │   ├── typography.css     3. Base h1/h2/h3/p/.text-mono-label element styles.
 │   ├── utilities.css      4. .container, .section, .grid-split, .stack, .cluster.
 │   ├── motion.css         16. All @keyframes, plus the global prefers-reduced-motion override.
-│   └── interactions.css   17. Loads LAST. Classes toggled by js/main.js (.reveal, .is-active, .site-header--scrolled, .back-to-top, .btn__ripple).
+│   ├── interactions.css   17. Classes toggled by js/main.js (.reveal, .is-active, .site-header--scrolled, .back-to-top, .btn__ripple).
+│   └── effects.css        18. Loads LAST. The futuristic effects layer: magnetic wrappers,
+│                              3D tilt wrappers, glitch-text, scanline/holographic accents,
+│                              scroll parallax. Layers on top of every component/section above.
 ├── components/
 │   ├── button.css         5. .btn and its variants (primary/secondary/link/compact) + ripple.
 │   ├── badge.css          6. .badge eyebrow pill, used above nearly every section heading.
+│   ├── cursor.css         The custom cursor (glow dot + trailing ring).
+│   ├── theme-toggle.css   The light/dark sun/moon toggle button.
+│   ├── boot-sequence.css  The "system boot" splash overlay.
 │   └── ai-assistant.css   15. The floating chat widget.
 ├── layout/
 │   ├── skip-link.css      7.
@@ -34,9 +41,11 @@ css/
     └── how-it-works.css   13.
 ```
 
-The numbers above are a holdover from when this was one file (`css/style.css`, section-numbered top to bottom) — they're kept in each file's own header comment so you can still find "section 12" by opening `sections/platform.css`, but they no longer imply a single reading order across files.
+The numbers above are a holdover from when this was one file (`css/style.css`, section-numbered top to bottom) — they're kept in each file's own header comment so you can still find "section 12" by opening `sections/platform.css`, but they no longer imply a single reading order across files. The newer files (cursor, theme-toggle, boot-sequence, effects) were added after that numbering scheme and don't carry a number — they're referenced by name instead.
 
-**Why split instead of one file:** each file is small enough to read end to end without scrolling past unrelated sections, a change to one section can't accidentally collide with another mid-file, and the browser fetches all 18 in parallel over HTTP — a single `<link>` tag pointed at one 2,800-line file doesn't parse or render any faster than this does.
+**Why split instead of one file:** each file is small enough to read end to end without scrolling past unrelated sections, a change to one section can't accidentally collide with another mid-file, and the browser fetches all 22 in parallel over HTTP — a single `<link>` tag pointed at one large file doesn't parse or render any faster than this does.
+
+**JavaScript is split into two files:** `js/main.js` (stable, established interactions — nav, scroll reveal, AI assistant, ripple, back-to-top, theme toggle, boot-sequence skip) and `js/effects.js` (the custom cursor, magnetic buttons, 3D tilt, and scroll parallax — a higher-risk, higher-volume layer of per-frame mouse/scroll code, isolated so it can be disabled by removing one `<script>` tag without touching anything stable). Both are separate IIFEs with their own `prefersReducedMotion` check computed once at the top.
 
 **Every file's own header comment states its dependencies** (e.g. "Depends on: tokens.css, base/motion.css (glow-pulse keyframe)") — check that comment before moving a file's load order.
 
@@ -71,12 +80,49 @@ Section backgrounds are **not** a strict alternation — the approved page order
 |---|---|---|
 | `--color-accent` | `oklch(68% 0.14 55)` | Primary button fill, checklist dots, glow gradients |
 | `--color-accent-strong` | `oklch(58% 0.16 55)` | Hover states, link color, badge text |
-| `--color-accent-soft` | `oklch(90% 0.05 55)` | Badge/icon-tile backgrounds |
+| `--color-accent-soft` | `oklch(90% 0.05 55)` | Badge/icon-tile backgrounds, ambient radial glows — decorative, never paired with body text |
 | `--color-accent-border` | `oklch(68% 0.14 55 / 0.35)` | "Automate" card border, divider gradient, button hover glow |
 | `--color-highlight` | `oklch(70% 0.13 145)` | Secondary (green) accent — status dots, card meta dots |
 | `--color-border` | `oklch(90% 0.005 80)` | Every hairline border and divider |
 
-Changing `--color-accent` and `--color-accent-strong` re-colors every button, badge, checklist marker, and link on the site in one edit — that's every file in `css/`, since they all read from `base/tokens.css`.
+Changing `--color-accent` and `--color-accent-strong` re-colors every button, badge, checklist marker, and link on the site in one edit — that's every file in `css/`, since they all read from `base/tokens.css`. These, along with `--color-highlight`, keep the **same** value in both light and dark mode — see "Theming" below for why.
+
+### Soft accent surface
+
+| Token | Value (light) | Value (dark) | Used for |
+|---|---|---|---|
+| `--color-soft-surface` | `= --color-accent-soft` | `oklch(30% 0.05 55)` | Announcement bar background, AI assistant avatars + message bubbles |
+
+**Why this exists, separately from `--color-accent-soft`:** several elements pair a soft accent-tinted background with `--color-text-primary` for free-form body text (the announcement bar's message, AI assistant chat bubbles). `--color-text-primary` flips from near-black to near-white in dark mode, but `--color-accent-soft` — a light peach — does not, since decorative uses of it (ambient glows, icon-tile chips) already look good unchanged in dark mode. Pairing near-white text with an unchanged light-peach background is nearly unreadable. `--color-soft-surface` gives those specific text-hosting chips their own token, identical to `--color-accent-soft` in light mode (zero visual change) but a dark amber tint in dark mode, so the paired text stays legible and the chip still reads as "on-theme" rather than a leftover light-mode patch. **If you add a new chip that hosts real body copy, use `--color-soft-surface`, not `--color-accent-soft` — Decorative-only backgrounds (glows, icon tiles, badges paired with `--color-accent-strong` text) should keep using `--color-accent-soft`.**
+
+### System glow (futuristic accent)
+
+| Token | Value | Used for |
+|---|---|---|
+| `--color-glow` | `oklch(74% 0.17 210)` | Custom cursor ring (active state), holographic sweep |
+| `--color-glow-strong` | `oklch(62% 0.19 210)` | Custom cursor dot |
+| `--color-glow-soft` | `oklch(92% 0.05 210)` | Reserved tint, mirrors `--color-accent-soft`'s role for the glow family |
+| `--color-glow-border` | `oklch(74% 0.17 210 / 0.35)` | Cursor ring border (idle state) |
+| `--color-glow-violet` | `oklch(60% 0.18 290)` | Internal sweep color inside `--gradient-holographic` only — never a standalone swatch |
+| `--color-scanline` | `oklch(18% 0.006 80 / 0.05)` light / `oklch(95% 0.01 80 / 0.06)` dark | Hero image scanline texture (`.hero__visual.has-scanline::after`) |
+
+This is a cool electric cyan-blue, deliberately a different hue from the warm amber brand accent — it's the "system/interaction" color (cursor, hover glows, holographic accents on neutral glass surfaces), never a CTA or brand-fill color, and never rendered edge-to-edge against amber. Same value in both themes: it already reads cleanly against both a cream and a near-black background.
+
+---
+
+## Theming: light/dark mode
+
+Light is the default and the site's primary identity; dark is an on-demand alternative, not a full redesign — toggled via a sun/moon button in the header and mobile menu (`components/theme-toggle.css`), never automatically switched except as the *first-visit* default (see below).
+
+**Mechanism:** a `data-theme="light"` / `data-theme="dark"` attribute on `<html>`, read by a single override block in `base/tokens.css`:
+```css
+:root[data-theme="dark"] { --color-bg-primary: oklch(16% 0.01 265); /* … */ }
+```
+Because every component/section file consumes color exclusively through `var(--color-*)` custom properties (no raw `oklch()`/hex anywhere else in `css/`, confirmed by grep when this was built), dark mode is almost entirely this one block — surfaces (`--color-bg-*`, `--color-glass-*`), text (`--color-text-primary/secondary/tertiary`), `--color-border`, `--color-scanline`, `--color-soft-surface`, and every `--shadow-*` token (see below) are redeclared; **accent (amber), highlight (green), and glow (cyan) are not** — all three already read cleanly against a dark surface, so they stay defined once, in the base `:root` block.
+
+**Persistence and default:** an inline script at the very top of `index.html`'s `<head>` — before any stylesheet `<link>`, so the theme is known before first paint — reads `localStorage.getItem('novaiq-theme')`; if nothing is stored yet, it falls back to `window.matchMedia('(prefers-color-scheme: dark)')`. `js/main.js`'s `initThemeToggle()` writes the visitor's explicit choice back to that same `localStorage` key on click, and keeps both toggle buttons' `aria-pressed`/`aria-label` in sync.
+
+**If you add a new component:** just use the existing color tokens and it will theme itself automatically. The one thing to check is whether it pairs a soft/light background with `--color-text-primary` body copy — if so, use `--color-soft-surface`, not `--color-accent-soft` (see above).
 
 ---
 
@@ -93,6 +139,9 @@ Each shadow token is tied to the exact element it was designed for — they inte
 | `--shadow-card` / `--shadow-card-hover` | Workflow cards 1–3 (Observe, Understand, Decide) |
 | `--shadow-card-accent` / `--shadow-card-accent-hover` | Workflow card 4 (Automate) — slightly stronger |
 | `--shadow-btn-hover` | Primary button hover glow, AI assistant send button, announcement bar CTA |
+| `--shadow-glow-sm` / `--shadow-glow-md` / `--shadow-glow-lg` | Custom cursor (idle/active), holographic hover accents — the cyan glow family, same value in both themes |
+
+**Every `--shadow-*` token except the `--shadow-glow-*` and `--shadow-btn-hover` family is redefined in the dark override block** (`:root[data-theme="dark"]` in `tokens.css`) — a soft, low-opacity *dark* shadow (the light-mode values) is invisible against a near-black background, so each dark equivalent is a near-black depth shadow plus a faint glow rim instead, rather than a reuse of the light-mode value. If you add a new `--shadow-*` token, add its dark counterpart in the same pass, or it'll silently vanish for dark-mode visitors.
 
 ---
 
@@ -166,11 +215,14 @@ Note: the Hero and footer closing-statement images deliberately use **no** radiu
 | `--transition-slow` | 0.3s ease | Button fill/transform transitions |
 | `--transition-card` | 0.35s ease | Workflow card hover, Services node hover |
 | `--transition-panel` | 0.4s ease | Orchestration panel hover, AI assistant panel open/close |
-| `--ease-out-expo` | `cubic-bezier(0.16, 1, 0.3, 1)` | Reveal-on-load and scroll-reveal animations |
+| `--ease-out-expo` | `cubic-bezier(0.16, 1, 0.3, 1)` | Reveal-on-load and scroll-reveal animations, tilt/magnetic easing |
+| `--transition-magnetic` | 0.45s ease-out-expo | Magnetic button snap-back |
+| `--transition-tilt` | 0.4s ease-out-expo | 3D tilt ease-back-to-flat |
+| `--transition-theme` | 0.4s ease | Body background/color cross-fade on theme toggle |
 
-Keyframes live in `base/motion.css`: `glow-pulse`, `reveal-up`, `float-a`/`float-b`, `dot-travel`, `core-ring`, `icon-spin`, `hero-float` (hero image idle float), `services-dash-flow` (Services connector pulse), `trust-scroll` (hero marquee), `carousel-autoplay` (Featured Capability). `btn-ripple` lives in `components/button.css` next to the `.btn__ripple` rule it belongs to, since it's only ever used there.
+Keyframes live in `base/motion.css`: `glow-pulse`, `reveal-up`, `float-a`/`float-b`, `dot-travel`, `core-ring`, `icon-spin`, `hero-float` (hero image idle float), `services-dash-flow` (Services connector pulse), `trust-scroll` (hero marquee), `carousel-autoplay` (Featured Capability), `glitch-shift-1`/`glitch-shift-2` (glitch-text RGB split), `scanline-drift` (hero/platform scanline texture), `holographic-sweep` (platform panel / Services node hover accent), `boot-halo-pulse`/`boot-line-in`/`boot-progress-fill`/`boot-wipe` (boot sequence). `btn-ripple` lives in `components/button.css` next to the `.btn__ripple` rule it belongs to, since it's only ever used there.
 
-A global `@media (prefers-reduced-motion: reduce)` block in `base/motion.css` collapses every animation and transition to near-zero duration for users who have that OS preference set — applied uniformly rather than opt-in per element. `js/main.js` additionally checks this preference before running any JS-driven animation (scroll-reveal, smooth scroll, button ripple), so the two layers agree.
+A global `@media (prefers-reduced-motion: reduce)` block in `base/motion.css` collapses every animation and transition to near-zero duration for users who have that OS preference set — applied uniformly rather than opt-in per element, with two explicit carve-outs beyond simple duration-collapse: the carousel (freezes on slide 1 rather than the keyframe's final opacity:0 frame) and `.glitch-text`'s pseudo-elements (frozen unglitched rather than mid-jitter). **The boot sequence gets a third, different kind of carve-out** (`.boot { animation: none !important; opacity: 0 !important; … }`) because collapsing its *duration* to 0.01ms isn't enough on its own — the rule doesn't touch `animation-delay`, so without this the overlay would still sit on screen for its full 1.3s delay before flashing away. `js/main.js` and `js/effects.js` each additionally check this preference once at the top of their own IIFE before running any JS-driven animation, so all three layers (CSS killswitch, main.js, effects.js) agree.
 
 ---
 
@@ -235,6 +287,36 @@ Visual details worth knowing if you touch this file:
 - The panel uses `--color-glass-strong` + `backdrop-filter: blur(20px)` and a 3px gradient stripe (`::before`) across its top edge.
 - Each message bubble is preceded by a small `.ai-assistant__message-avatar` icon — add one to any new message you add, or the layout will look unbalanced.
 
+### Custom cursor (`components/cursor.css`, `js/effects.js`)
+
+A glowing dot (follows the mouse instantly) plus a trailing ring (eased, exponential smoothing computed in JS) replace the system cursor — but only when `js/effects.js` confirms `matchMedia('(hover: hover) and (pointer: fine)')` matches *and* `prefers-reduced-motion` doesn't. If either check fails, the cursor markup (`<div class="cursor">`, statically present at the end of `<body>`) simply never gets the `html.has-custom-cursor` class, never receives listeners, and the native cursor is never hidden — touch devices are completely unaffected. A tiny synchronous inline script mirrors the same check in `<head>` so there's no one-frame flash of the native cursor while the deferred `effects.js` loads. The ring grows (`.cursor--active`) over `a, button, .btn, [data-cursor-hover]`, and hides (`.cursor--text`) over real text inputs so the native caret stays usable.
+
+### Magnetic buttons (`.magnetic` in `base/effects.css`, `js/effects.js`)
+
+Wraps a CTA in `<span class="magnetic">` so the mouse-pull transform lives on the wrapper, never on the `.btn` itself — `.btn--primary`/`.btn--secondary` already have their own `transform: translateY(-2px)` on `:hover` (`components/button.css`), and writing a second transform directly onto the same element would silently cancel it. Applied to the hero's two CTAs, the platform CTA, the footer closing CTA, and (at reduced strength, `.magnetic--compact`) the header's "Contact Us". Gated by the same pointer/reduced-motion check as the cursor.
+
+### 3D tilt (`[data-tilt]` in `base/effects.css`, `js/effects.js`)
+
+Mouse-driven `perspective()`/`rotateX()`/`rotateY()` on a dedicated wrapper element around the hero image, each Services node, each workflow card, and the capability carousel's image viewport. **Always a new wrapper, never applied to an element that already owns a transform or animation** — the hero image has `hero-float`, workflow cards have their own hover lift, the carousel has its radio-driven crossfade mechanism, and Services nodes already stack three transform-owning layers (`.services__node-position` → `.services__node-float` → `.services__node`; tilt is a fourth). Below 1280px, `.services__node-tilt` collapses to `display: contents` alongside its siblings so it doesn't add an extra box to the mobile stacked-list layout.
+
+### Scroll parallax (`[data-parallax]` in `base/effects.css`, `js/effects.js`)
+
+Subtle scroll-driven depth (±24px) on the hero visual and the decorative ambient glow blobs (Services, Platform) — deliberately **not** applied to anything that already animates its own transform, e.g. the How It Works floating dots (`float-a`/`float-b`).
+
+### Glitch text, scanline, and holographic accents (`base/effects.css`)
+
+`.glitch-text` is an RGB-channel-split hover/focus effect (two pseudo-elements clipped to horizontal bands, one-shot `steps()` jitter, not looping) applied to the hero's accent word and each section `<h2>`. `data-text` is populated by `js/effects.js` from the element's own live `textContent` at page load — never hand-authored in HTML — so it can't drift out of sync with edited copy.
+
+`.has-scanline` (on `.hero__visual` and `.platform__panel`) adds a faint repeating-line texture via a pseudo-element, using the theme-aware `--color-scanline` token. `.platform__panel` and `.services__node` also get a permanent, low-opacity gradient stripe across their top edge (`--gradient-holographic`) that brightens and animates on hover/focus — the same "top-edge accent stripe" pattern already used by `.ai-assistant__panel::before`, chosen over a border-image trick specifically so it never touches either element's own `border-color`/background transitions.
+
+### Theme toggle (`components/theme-toggle.css`)
+
+Sun/moon icon button, sized to match the existing hamburger (`layout/header.css` `.site-header__hamburger`). Two instances exist — one in `.site-header__actions`, one in `.mobile-menu-panel` — both wired to `js/main.js`'s `initThemeToggle()` via a shared `[data-theme-toggle]` attribute selector, mirroring how nav links are already duplicated for desktop/mobile. See "Theming: light/dark mode" above for the underlying mechanism.
+
+### Boot sequence (`components/boot-sequence.css`)
+
+A brief "system boot" splash (logo halo pulse, three staggered mono-font status lines, a progress bar) shown once per browser tab session before the hero settles in. **Deliberately dark-themed with hardcoded colors regardless of the active light/dark toggle** — a splash screen is its own moment, not subject to the site's chosen theme. The reveal itself is pure CSS (`animation: boot-wipe … forwards`, ending in `opacity: 0; visibility: hidden;`) so it works with JavaScript disabled; a tiny inline script right after the overlay markup only handles the `sessionStorage` repeat-visit skip (`novaiq-booted` key), and `js/main.js`'s `initBootSequence()` only adds a click/keydown early-out for anyone who doesn't want to wait. See the Motion section above for why `prefers-reduced-motion` needed an explicit carve-out here beyond the usual duration-collapse.
+
 ### Services hub-and-node diagram (`sections/services.css`)
 
 Six glass-panel service modules connected to a central "NOVAIQ" hub by animated SVG paths (`.services__line`, a static low-opacity stroke, plus `.services__pulse`, a short bright dash that marches outward on a long dash-cycle — "one soft pulse at a time," not marching ants).
@@ -290,5 +372,8 @@ Several interactive pieces are built CSS-only first, with `js/main.js` layering 
 2. **Mobile menu** — same pattern with `#mobile-menu-toggle`, toggling `.mobile-menu-panel`.
 3. **Featured Capability carousel** — five `<input type="radio" name="capability-slide">` control which slide is pinned via `:checked` selectors; without them it just auto-rotates.
 4. **AI assistant** — `#ai-assistant-toggle` checkbox controls panel visibility; JS adds outside-click/Escape-to-close on top.
+5. **Boot sequence** — the "system boot" splash plays and reveals itself via a pure CSS `animation`; the only JS involved (sessionStorage skip, click/keydown early-out) is an enhancement, not a requirement.
 
-**What genuinely requires `js/main.js`** (no CSS-only fallback exists, by nature of what they do): smooth-scroll easing on anchor links (native anchor jump still works without it), active-nav-link highlighting via `IntersectionObserver`, the sticky-header scrolled shadow, scroll-reveal fade-ins (content is still fully visible without JS — see `base/interactions.css`, `.reveal` only applies once JS adds the class), the button ripple, and the back-to-top button (doesn't exist in the DOM's visible flow without JS toggling `.is-visible`).
+**What genuinely requires `js/main.js`** (no CSS-only fallback exists, by nature of what they do): smooth-scroll easing on anchor links (native anchor jump still works without it), active-nav-link highlighting via `IntersectionObserver`, the sticky-header scrolled shadow, scroll-reveal fade-ins (content is still fully visible without JS — see `base/interactions.css`, `.reveal` only applies once JS adds the class), the button ripple, the back-to-top button (doesn't exist in the DOM's visible flow without JS toggling `.is-visible`), and the theme toggle's click behavior (without JS, the page still renders in *a* valid theme — whatever the inline `<head>` script determined from `localStorage`/`prefers-color-scheme`, since that script is tiny vanilla JS too — but clicking the button does nothing).
+
+**What genuinely requires `js/effects.js`**: the custom cursor, magnetic button pull, 3D tilt, scroll parallax, and the glitch-text `data-text` population (without it, `.glitch-text` elements have no `data-text` attribute, so their `::before`/`::after` pseudo-elements render empty — harmless, since the real text is still the actual heading). All are pointer/motion-gated regardless, so touch and reduced-motion visitors never load-bearingly depend on this file either way.
