@@ -22,6 +22,8 @@
 
     links.forEach(function (link) {
       link.addEventListener('click', function (event) {
+        if (link.classList.contains('site-header__dropdown-toggle')) return;
+
         var targetId = link.getAttribute('href');
         var target;
         try {
@@ -134,7 +136,8 @@
   function initScrollReveal() {
     var targets = document.querySelectorAll(
       '.workflow__card, .services__node, .featured-capability__intro, ' +
-      '.how-it-works .section-intro, .services .section-intro'
+      '.how-it-works .section-intro, .services .section-intro, ' +
+      '.platform__panel, .enterprise-ai__content, .enterprise-ai__visual-wrap, .enterprise-ai__selector, .carousel__tilt, .site-footer__closing'
     );
     if (!targets.length) return;
 
@@ -148,7 +151,9 @@
     targets.forEach(function (el, index) {
       el.classList.add('reveal');
       if (!el.style.getPropertyValue('--reveal-index')) {
-        el.style.setProperty('--reveal-index', index);
+        // Keep every reveal group snappy: a global index makes lower-page
+        // sections wait progressively longer as the page grows.
+        el.style.setProperty('--reveal-index', index % 4);
       }
     });
 
@@ -309,6 +314,247 @@
     });
   }
 
+  /* ---------------------------------------------------------------------
+     Capability carousel
+     One data set keeps the paired image and capability copy synchronized.
+     Static markup remains in place as a no-script fallback; these values
+     become the rendered source of truth as soon as JavaScript is available.
+  --------------------------------------------------------------------- */
+  function initCapabilityCarousel() {
+    var carousel = document.querySelector('.featured-capability__carousel');
+    if (!carousel) return;
+
+    var capabilityData = [
+      {
+        eyebrow: 'Predictive Intelligence',
+        title: 'Predictive Risk Modeling',
+        description: 'Forecast operational and financial risk before it materializes, using models that retrain continuously against live signal.',
+        bullets: ['Continuous model retraining', 'Anomaly detection at scale', 'Confidence-scored forecasts'],
+        image: 'assets/images/capabilities/predectiveriskmodeling.png',
+        alt: 'Predictive risk modeling visualization'
+      },
+      {
+        eyebrow: 'Process Automation',
+        title: 'Autonomous Workflow Orchestration',
+        description: 'Chain decisions across systems automatically, routing to a human reviewer only where policy requires it.',
+        bullets: ['Cross-system orchestration', 'Policy-based escalation', 'Zero-touch execution'],
+        image: 'assets/images/capabilities/autonomousworkflowo.png',
+        alt: 'Autonomous workflow orchestration visualization'
+      },
+      {
+        eyebrow: 'Governance',
+        title: 'Real-Time Compliance Monitoring',
+        description: 'Every model decision is logged, explainable, and auditable against your compliance framework as it happens.',
+        bullets: ['Full decision audit trail', 'Explainable model outputs', 'Automated policy checks'],
+        image: 'assets/images/capabilities/realtimecompilance.png',
+        alt: 'Real-time compliance monitoring visualization'
+      },
+      {
+        eyebrow: 'Demand Intelligence',
+        title: 'Adaptive Demand Forecasting',
+        description: 'Blend market signal and internal telemetry into forecasts that update continuously as conditions change.',
+        bullets: ['Real-time signal blending', 'Self-adjusting forecast models', 'Scenario-based planning'],
+        image: 'assets/images/capabilities/adaptivedemand.png',
+        alt: 'Adaptive demand forecasting visualization'
+      },
+      {
+        eyebrow: 'Cloud Infrastructure',
+        title: 'Secure Multi-Cloud Deployment',
+        description: 'Deploy the same governed model pipeline across any cloud provider, with no vendor lock-in.',
+        bullets: ['Provider-agnostic pipelines', 'Consistent governance controls', 'Portable model deployment'],
+        image: 'assets/images/capabilities/multiclouddeployment.png',
+        alt: 'Secure multi-cloud deployment visualization'
+      }
+    ];
+
+    var images = carousel.querySelectorAll('.carousel__image');
+    var panels = carousel.querySelectorAll('.carousel__slide');
+    var radios = carousel.querySelectorAll('.carousel__radio');
+    var controls = carousel.querySelectorAll('.carousel__arrow, .carousel__dot');
+    var preloaded = {};
+    var autoIndex = 0;
+
+    capabilityData.forEach(function (capability, index) {
+      var image = images[index];
+      var panel = panels[index];
+      if (image) {
+        image.src = capability.image;
+        image.alt = capability.alt;
+        image.width = 1536;
+        image.height = 1024;
+      }
+      if (!panel) return;
+      panel.setAttribute('aria-label', 'Slide ' + (index + 1) + ' of ' + capabilityData.length + ': ' + capability.title);
+      panel.querySelector('.carousel__slide-badge').lastChild.nodeValue = '\n                    ' + capability.eyebrow + '\n                  ';
+      panel.querySelector('.carousel__slide-title').textContent = capability.title;
+      panel.querySelector('.carousel__slide-body').textContent = capability.description;
+      panel.querySelector('.carousel__slide-features').innerHTML = capability.bullets.map(function (bullet) {
+        return '<li>' + bullet + '</li>';
+      }).join('');
+    });
+
+    function preload(index) {
+      var capability = capabilityData[index];
+      if (!capability || preloaded[capability.image]) return;
+      var nextImage = new Image();
+      nextImage.decoding = 'async';
+      nextImage.src = capability.image;
+      preloaded[capability.image] = true;
+    }
+
+    function setActive(index) {
+      panels.forEach(function (panel, panelIndex) {
+        panel.setAttribute('aria-hidden', panelIndex === index ? 'false' : 'true');
+      });
+      controls.forEach(function (control) {
+        var target = control.getAttribute('for');
+        if (target) control.setAttribute('aria-current', target === 'capability-slide-' + (index + 1) ? 'true' : 'false');
+      });
+      preload((index + 1) % capabilityData.length);
+      preload((index + capabilityData.length - 1) % capabilityData.length);
+    }
+
+    radios.forEach(function (radio, index) {
+      radio.addEventListener('change', function () { setActive(index); });
+    });
+
+    controls.forEach(function (control) {
+      control.setAttribute('tabindex', '0');
+      control.setAttribute('role', 'button');
+      control.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        var target = document.getElementById(control.getAttribute('for'));
+        if (target) target.click();
+      });
+    });
+
+    setActive(0);
+
+    if (!prefersReducedMotion) {
+      window.setInterval(function () {
+        if (carousel.matches(':hover, :focus-within') || carousel.querySelector('.carousel__radio:checked')) return;
+        autoIndex = (autoIndex + 1) % capabilityData.length;
+        setActive(autoIndex);
+      }, 4000);
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Mega-Menu Tab Hover Switcher
+     Switches the active preview panel when hovering over any service tab
+  --------------------------------------------------------------------- */
+  function initMegaMenuTabs() {
+    var tabs = document.querySelectorAll('.megamenu__tab');
+    var panels = document.querySelectorAll('.megamenu__panel');
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach(function (tab) {
+      function activateTab() {
+        var targetId = tab.getAttribute('data-service-tab');
+        if (!targetId) return;
+
+        tabs.forEach(function (t) { t.classList.remove('is-active'); });
+        panels.forEach(function (p) { p.classList.remove('is-active'); });
+
+        tab.classList.add('is-active');
+        var targetPanel = document.getElementById(targetId);
+        if (targetPanel) targetPanel.classList.add('is-active');
+      }
+
+      tab.addEventListener('mouseenter', activateTab);
+      tab.addEventListener('focus', activateTab);
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Enterprise AI indexed selector
+     Keeps the architectural visual and the accessible selector in sync.
+  --------------------------------------------------------------------- */
+  function initEnterpriseAiSelector() {
+    var section = document.getElementById('enterprise-ai');
+    if (!section) return;
+
+    var choices = section.querySelectorAll('.enterprise-ai__choice');
+    var nodes = section.querySelectorAll('[data-enterprise-node]');
+    var title = section.querySelector('[data-enterprise-title]');
+    var description = section.querySelector('[data-enterprise-description]');
+    if (!choices.length || !title || !description) return;
+
+    function activate(choice) {
+      var area = choice.getAttribute('data-enterprise-area');
+      choices.forEach(function (item) {
+        var active = item === choice;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      nodes.forEach(function (node) {
+        node.classList.toggle('is-active', node.getAttribute('data-enterprise-node') === area);
+      });
+      title.textContent = choice.getAttribute('data-title');
+      description.textContent = choice.getAttribute('data-description');
+    }
+
+    choices.forEach(function (choice, index) {
+      choice.addEventListener('click', function () { activate(choice); });
+      choice.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        var next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % choices.length;
+        if (event.key === 'ArrowLeft') next = (index + choices.length - 1) % choices.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = choices.length - 1;
+        choices[next].focus();
+        activate(choices[next]);
+      });
+    });
+
+    activate(choices[0]);
+  }
+
+  /* ---------------------------------------------------------------------
+     Desktop dropdown navigation
+     Top-level links act as click disclosures: first click opens, second
+     click closes. Submenu links retain their normal in-page navigation.
+  --------------------------------------------------------------------- */
+  function initDropdownNavigation() {
+    var items = document.querySelectorAll('.site-header__dropdown-item');
+    if (!items.length) return;
+
+    function setOpen(item, open) {
+      var toggle = item.querySelector('.site-header__dropdown-toggle');
+      item.classList.toggle('is-open', open);
+      if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    function closeAll(except) {
+      items.forEach(function (item) {
+        if (item !== except) setOpen(item, false);
+      });
+    }
+
+    items.forEach(function (item) {
+      var toggle = item.querySelector('.site-header__dropdown-toggle');
+      if (!toggle) return;
+
+      toggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        var willOpen = !item.classList.contains('is-open');
+        closeAll(item);
+        setOpen(item, willOpen);
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.site-header__dropdown-item')) closeAll();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeAll();
+    });
+  }
+
   function init() {
     initSmoothScroll();
     initStickyHeader();
@@ -319,6 +565,10 @@
     initBackToTop();
     initThemeToggle();
     initBootSequence();
+    initCapabilityCarousel();
+    initMegaMenuTabs();
+    initEnterpriseAiSelector();
+    initDropdownNavigation();
   }
 
   if (document.readyState === 'loading') {

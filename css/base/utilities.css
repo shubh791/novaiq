@@ -54,6 +54,21 @@
   align-items: center;
 }
 
+/* A shared 12-column grid gives every desktop split the same edges and
+   gutters. Section rules below only choose how many of those columns each
+   existing content block occupies; no markup or behavior needs to change. */
+@media (min-width: 900px) {
+  .grid-split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    row-gap: var(--space-content-gap);
+  }
+
+  .grid-split > * {
+    grid-column: span 6;
+  }
+}
+
 /* Grid items default to `min-width: auto`, meaning a column refuses to
    shrink below the widest UNSHRINKABLE thing inside it (e.g. the hero
    trust-marquee's `width: max-content` track, needed for its seamless

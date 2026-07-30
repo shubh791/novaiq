@@ -116,7 +116,7 @@
 
         var maxDistance = item.compact ? 60 : 90;
         var pullFactor = item.compact ? 0.2 : 0.3;
-        var cap = item.compact ? 8 : 16;
+        var cap = item.compact ? 6 : 12;
 
         if (dist < maxDistance) {
           var pull = 1 - dist / maxDistance;
@@ -154,7 +154,7 @@
   function initTilt() {
     if (!effectsEnabled) return;
 
-    var maxTilt = 9;
+    var maxTilt = 6;
     var targets = document.querySelectorAll('[data-tilt]');
 
     targets.forEach(function (el) {

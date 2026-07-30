@@ -10,11 +10,24 @@
        the base rule's appearance is untouched until scroll actually adds
        the modifier class below. --- */
 .site-header {
-  transition: box-shadow var(--transition-slow);
+  transition: background var(--transition-panel), border-color var(--transition-panel),
+    box-shadow var(--transition-panel), backdrop-filter var(--transition-panel);
 }
 
 .site-header--scrolled {
-  box-shadow: var(--shadow-menu);
+  background: color-mix(in oklch, var(--color-glass-strong), transparent 8%);
+  border-color: color-mix(in oklch, var(--color-border), transparent 8%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--shadow-menu), 0 1px 0 oklch(100% 0 0 / 0.28) inset;
+}
+
+:root[data-theme="dark"] .site-header--scrolled {
+  background: color-mix(in oklch, var(--color-bg-card), transparent 6%);
+  border-color: color-mix(in oklch, var(--color-glow), transparent 70%);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: var(--shadow-menu), 0 1px 0 oklch(100% 0 0 / 0.08) inset;
 }
 
 /* --- Active nav link: matches the existing hover treatment ---------------- */
@@ -46,6 +59,21 @@
 }
 
 .section-intro.reveal.is-visible {
+  transform: translateY(0);
+}
+
+/* Larger visual blocks use the same quiet fade-up, while their existing
+   hover/tilt transforms remain on their own nested elements. */
+.platform__panel.reveal,
+.carousel__tilt.reveal,
+.site-footer__closing.reveal {
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+
+.platform__panel.reveal.is-visible,
+.carousel__tilt.reveal.is-visible,
+.site-footer__closing.reveal.is-visible {
   transform: translateY(0);
 }
 
@@ -106,17 +134,19 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: linear-gradient(135deg, var(--color-accent-strong), var(--color-accent) 55%, var(--color-glow-strong));
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: var(--shadow-panel);
+  border: 1px solid color-mix(in oklch, var(--color-accent), white 18%);
+  box-shadow: 0 10px 24px color-mix(in oklch, var(--color-accent), transparent 65%), 0 1px 0 oklch(100% 0 0 / 0.3) inset;
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
   transition: opacity var(--transition-slow), transform var(--transition-slow),
-    visibility var(--transition-slow), background var(--transition-slow);
+    visibility var(--transition-slow), background-position 0.45s var(--ease-out-expo), box-shadow var(--transition-slow);
+  background-size: 150% 150%;
 }
 
 .back-to-top.is-visible {
@@ -126,13 +156,30 @@
 }
 
 .back-to-top:hover {
-  background: var(--color-accent-strong);
-  transform: translateY(-2px);
+  background-position: 100% 50%;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px color-mix(in oklch, var(--color-accent), transparent 52%), 0 1px 0 oklch(100% 0 0 / 0.35) inset;
 }
 
 .back-to-top:focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 3px;
+}
+
+:root[data-theme="dark"] .back-to-top {
+  color: var(--color-text-on-accent);
+  border-color: color-mix(in oklch, var(--color-glow), white 14%);
+  box-shadow: 0 10px 24px oklch(56% 0.19 278 / 0.28), 0 0 16px oklch(68% 0.18 215 / 0.1),
+    0 1px 0 oklch(100% 0 0 / 0.3) inset;
+}
+
+:root[data-theme="dark"] .back-to-top:hover {
+  box-shadow: 0 16px 30px oklch(56% 0.19 278 / 0.36), 0 0 22px oklch(68% 0.18 215 / 0.15),
+    0 1px 0 oklch(100% 0 0 / 0.36) inset;
+}
+
+:root[data-theme="dark"] .back-to-top:focus-visible {
+  outline-color: var(--color-glow);
 }
 
 @media (max-width: 480px) {

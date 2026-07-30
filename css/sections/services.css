@@ -131,6 +131,31 @@
   animation: services-dash-flow 3.4s linear infinite;
 }
 
+/* SVG connector gradients are token-driven already; dark mode only raises
+   their quiet baseline contrast so the network remains legible on navy. */
+:root[data-theme="dark"] .services__stop-a {
+  stop-color: var(--color-glow);
+  stop-opacity: 0.78;
+}
+
+:root[data-theme="dark"] .services__stop-b {
+  stop-color: var(--color-accent-strong);
+  stop-opacity: 0.08;
+}
+
+:root[data-theme="dark"] .services__line {
+  opacity: 0.46;
+}
+
+:root[data-theme="dark"] .services__pulse {
+  filter: drop-shadow(0 0 4px oklch(68% 0.18 215 / 0.38));
+}
+
+:root[data-theme="dark"] .services__hub-core,
+:root[data-theme="dark"] .services__node-icon {
+  border-color: color-mix(in oklch, var(--color-glow), transparent 62%);
+}
+
 /* --- Hub: pulsing ring + glass core, styled after .platform__core-ring ----- */
 .services__hub-ring {
   position: absolute;
@@ -215,16 +240,38 @@
   pointer-events: none;
 }
 
+.services__node-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
 .services__node-icon {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-md);
   background: var(--color-accent-soft);
+  border: 1px solid color-mix(in oklch, var(--color-accent), transparent 75%);
   flex-shrink: 0;
+}
+
+.services__node-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: var(--ls-label-md);
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+  background: color-mix(in oklch, var(--color-accent-soft), transparent 30%);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 60%);
 }
 
 .services__node-title {
@@ -236,6 +283,32 @@
   position: relative;
   font-size: var(--text-xs);
   line-height: var(--lh-body-sm);
+}
+
+.services__node-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent-strong);
+  text-decoration: none;
+  margin-top: 0.25rem;
+  transition: color var(--transition-base), transform var(--transition-base);
+}
+
+.services__node-link span {
+  transition: transform var(--transition-base);
+}
+
+.services__node:hover .services__node-link {
+  color: var(--color-glow);
+}
+
+.services__node:hover .services__node-link span {
+  transform: translateX(4px);
 }
 
 /* Three independent transform layers, each owning one concern, so none of

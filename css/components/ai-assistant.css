@@ -44,14 +44,17 @@
   padding: 0 1.1rem 0 0.9rem;
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-strong) 100%);
-  box-shadow: var(--shadow-panel);
+  border: 1px solid color-mix(in oklch, var(--color-accent), white 18%);
+  box-shadow: 0 12px 28px color-mix(in oklch, var(--color-accent), transparent 62%), 0 1px 0 oklch(100% 0 0 / 0.3) inset;
+  background-size: 150% 150%;
   cursor: pointer;
   transition: transform var(--transition-slow), box-shadow var(--transition-slow), filter var(--transition-slow);
 }
 
 .ai-assistant__button:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: var(--shadow-panel-hover);
+  transform: translateY(-3px) scale(1.015);
+  background-position: 100% 50%;
+  box-shadow: 0 18px 36px color-mix(in oklch, var(--color-accent), transparent 48%), 0 1px 0 oklch(100% 0 0 / 0.36) inset;
   filter: brightness(1.06);
 }
 
@@ -221,12 +224,13 @@
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background var(--transition-base), color var(--transition-base);
+  transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base);
 }
 
 .ai-assistant__close:hover {
   background: var(--color-border);
   color: var(--color-text-primary);
+  transform: rotate(8deg) scale(1.06);
 }
 
 .ai-assistant__body {
@@ -309,20 +313,85 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: linear-gradient(135deg, var(--color-accent-strong), var(--color-accent), var(--color-glow-strong));
+  background-size: 150% 150%;
   flex-shrink: 0;
-  transition: background var(--transition-slow), transform var(--transition-slow), box-shadow var(--transition-slow);
+  transition: background-position var(--transition-slow), transform var(--transition-slow), box-shadow var(--transition-slow);
 }
 
 .ai-assistant__send:not(:disabled):hover {
-  background: var(--color-accent-strong);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-btn-hover);
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px color-mix(in oklch, var(--color-accent), transparent 58%);
 }
 
 .ai-assistant__send:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+:root[data-theme="dark"] .ai-assistant__button {
+  color: var(--color-text-on-accent);
+  background: linear-gradient(135deg, oklch(57% 0.2 278), oklch(64% 0.2 278) 55%, oklch(67% 0.17 215));
+  border-color: color-mix(in oklch, var(--color-glow), white 14%);
+  box-shadow: 0 12px 28px oklch(56% 0.19 278 / 0.3), 0 0 20px oklch(68% 0.18 215 / 0.1),
+    0 1px 0 oklch(100% 0 0 / 0.3) inset;
+}
+
+:root[data-theme="dark"] .ai-assistant__button:hover {
+  box-shadow: 0 18px 36px oklch(56% 0.19 278 / 0.38), 0 0 26px oklch(68% 0.18 215 / 0.16),
+    0 1px 0 oklch(100% 0 0 / 0.36) inset;
+}
+
+:root[data-theme="dark"] .ai-assistant__toggle-input:focus-visible ~ .ai-assistant__button,
+:root[data-theme="dark"] .ai-assistant__close:focus-visible {
+  outline-color: var(--color-glow);
+}
+
+:root[data-theme="dark"] .ai-assistant__close:hover {
+  background: oklch(100% 0 0 / 0.09);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .ai-assistant__send:not(:disabled) {
+  background: linear-gradient(135deg, var(--color-accent-strong), var(--color-accent), var(--color-glow));
+  box-shadow: 0 8px 18px oklch(56% 0.19 278 / 0.24);
+}
+
+:root[data-theme="dark"] .ai-assistant__send:not(:disabled):focus-visible {
+  outline: 2px solid var(--color-glow);
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] .ai-assistant__send:disabled {
+  background: oklch(25% 0.026 264 / 0.76);
+  color: var(--color-text-tertiary);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  opacity: 0.72;
+}
+
+:root[data-theme="dark"] .ai-assistant__input {
+  color: var(--color-text-primary);
+  background: var(--color-bg-input);
+  border-color: color-mix(in oklch, var(--color-glow), transparent 70%);
+  box-shadow: 0 1px 0 oklch(100% 0 0 / 0.05) inset;
+}
+
+:root[data-theme="dark"] .ai-assistant__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+:root[data-theme="dark"] .ai-assistant__input:focus-visible {
+  border-color: var(--color-glow);
+  box-shadow: 0 0 0 3px oklch(68% 0.18 215 / 0.14);
+}
+
+:root[data-theme="dark"] .ai-assistant__input:disabled {
+  color: var(--color-text-secondary);
+  background: oklch(16% 0.027 264 / 0.86);
+  border-color: color-mix(in oklch, var(--color-border), transparent 14%);
+  opacity: 0.82;
 }
 
 @media (max-width: 480px) {

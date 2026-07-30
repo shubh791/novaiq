@@ -312,6 +312,20 @@
   font-size: var(--text-base);
 }
 
+:root[data-theme="dark"] .workflow__connector-line {
+  background: color-mix(in oklch, var(--color-glow), transparent 76%);
+}
+
+:root[data-theme="dark"] .workflow__connector-dot {
+  background: var(--color-glow);
+  box-shadow: 0 0 7px oklch(68% 0.18 215 / 0.42);
+}
+
+:root[data-theme="dark"] .workflow__connector-arrow {
+  color: var(--color-glow);
+  text-shadow: 0 0 8px oklch(68% 0.18 215 / 0.28);
+}
+
 .workflow__footer {
   display: flex;
   justify-content: center;

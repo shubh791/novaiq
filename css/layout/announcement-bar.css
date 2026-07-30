@@ -119,3 +119,53 @@
     font-size: var(--text-xs);
   }
 }
+
+/* Dark-mode announcement surface uses the same cool glass language as the
+   navbar, while keeping every existing control and dismissal behavior. */
+:root[data-theme="dark"] .announcement-bar {
+  background: linear-gradient(100deg, oklch(19% 0.045 278 / 0.9), oklch(15% 0.036 230 / 0.92));
+  color: var(--color-text-primary);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-glow), transparent 76%);
+  box-shadow: 0 1px 0 oklch(100% 0 0 / 0.055) inset;
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+:root[data-theme="dark"] .announcement-bar__status {
+  background: var(--color-glow);
+  box-shadow: 0 0 10px var(--color-glow);
+}
+
+:root[data-theme="dark"] .announcement-bar__text {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .announcement-bar__link {
+  background: color-mix(in oklch, var(--color-bg-card), transparent 16%);
+  border-color: color-mix(in oklch, var(--color-glow), transparent 58%);
+  color: var(--color-glow);
+  box-shadow: 0 1px 0 oklch(100% 0 0 / 0.08) inset;
+}
+
+:root[data-theme="dark"] .announcement-bar__link:hover,
+:root[data-theme="dark"] .announcement-bar__link:focus-visible {
+  background: color-mix(in oklch, var(--color-accent), var(--color-glow) 24%);
+  border-color: var(--color-glow);
+  color: var(--color-text-on-accent);
+  box-shadow: 0 8px 18px oklch(68% 0.18 215 / 0.22);
+  outline: none;
+}
+
+:root[data-theme="dark"] .announcement-bar__close {
+  opacity: 0.82;
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .announcement-bar__close:hover {
+  background: oklch(100% 0 0 / 0.09);
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .announcement-dismiss:focus-visible ~ .announcement-bar .announcement-bar__close {
+  outline-color: var(--color-glow);
+}

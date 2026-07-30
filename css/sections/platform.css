@@ -18,7 +18,15 @@
 
 @media (min-width: 900px) {
   .platform .grid-split {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .platform .grid-split > :first-child {
+    grid-column: span 5;
+  }
+
+  .platform .grid-split > :last-child {
+    grid-column: span 7;
   }
 }
 
@@ -374,4 +382,28 @@
 
 .platform__chip--compliance .platform__chip-dot {
   background: var(--color-accent-strong);
+}
+
+/* Keep the technical diagram visible in dark mode without changing its
+   geometry, labels or animated data dots. */
+:root[data-theme="dark"] .platform__connector {
+  background: color-mix(in oklch, var(--color-glow), transparent 72%);
+}
+
+:root[data-theme="dark"] .platform__connector-dot,
+:root[data-theme="dark"] .platform__node-dot {
+  background: var(--color-glow);
+  box-shadow: 0 0 7px oklch(68% 0.18 215 / 0.42);
+}
+
+:root[data-theme="dark"] .platform__core,
+:root[data-theme="dark"] .platform__node {
+  border-color: color-mix(in oklch, var(--color-glow), var(--color-accent) 32%);
+}
+
+:root[data-theme="dark"] .platform__core-label,
+:root[data-theme="dark"] .platform__node-label,
+:root[data-theme="dark"] .platform__chip-label,
+:root[data-theme="dark"] .platform__status-label {
+  color: var(--color-text-primary);
 }
