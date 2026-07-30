@@ -22,7 +22,7 @@
 
     links.forEach(function (link) {
       link.addEventListener('click', function (event) {
-        if (link.classList.contains('site-header__dropdown-toggle')) return;
+        if (link.classList.contains('site-header__dropdown-toggle') || link.classList.contains('megamenu__tab')) return;
 
         var targetId = link.getAttribute('href');
         var target;
@@ -555,6 +555,116 @@
     });
   }
 
+  /* Independent Product Engineering mega menu. This deliberately has no
+     connection to the Home-page Services section or its legacy selectors. */
+  function initProductEngineeringMenu() {
+    var item = document.querySelector('.product-engineering-nav');
+    if (!item) return;
+    var trigger = item.querySelector('#product-engineering-trigger');
+    var menu = item.querySelector('#product-engineering-menu');
+    var categories = item.querySelectorAll('[data-product-category]');
+    var panels = item.querySelectorAll('[data-product-panel]');
+    var closeTimer;
+
+    function setOpen(open) {
+      item.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'product-engineering' }));
+    }
+    function activate(name) {
+      categories.forEach(function (category) {
+        var active = category.dataset.productCategory === name;
+        category.classList.toggle('is-active', active);
+        category.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(function (panel) { panel.classList.toggle('is-active', panel.dataset.productPanel === name); });
+    }
+    trigger.addEventListener('click', function (event) { event.preventDefault(); setOpen(!item.classList.contains('is-open')); });
+    categories.forEach(function (category) {
+      ['mouseenter', 'focus'].forEach(function (type) { category.addEventListener(type, function () { activate(category.dataset.productCategory); }); });
+      category.addEventListener('click', function () { activate(category.dataset.productCategory); });
+    });
+    item.addEventListener('mouseenter', function () { clearTimeout(closeTimer); setOpen(true); });
+    item.addEventListener('mouseleave', function () { closeTimer = setTimeout(function () { setOpen(false); }, 130); });
+    document.addEventListener('click', function (event) { if (!item.contains(event.target)) setOpen(false); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { setOpen(false); trigger.focus(); } });
+    document.addEventListener('novaiq-mega-open', function (event) { if (event.detail !== 'product-engineering') setOpen(false); });
+    menu.addEventListener('keydown', function (event) { if (event.key === 'Escape') setOpen(false); });
+  }
+
+  function initDataAiMenu() {
+    var item = document.querySelector('.data-ai-nav');
+    if (!item) return;
+    var trigger = item.querySelector('#data-ai-trigger');
+    var categories = item.querySelectorAll('[data-data-ai-category]');
+    var panels = item.querySelectorAll('[data-data-ai-panel]');
+    var timer;
+    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'data-ai' })); }
+    function activate(name) { categories.forEach(function (node) { var active = node.dataset.dataAiCategory === name; node.classList.toggle('is-active', active); node.setAttribute('aria-selected', String(active)); }); panels.forEach(function (panel) { panel.classList.toggle('is-active', panel.dataset.dataAiPanel === name); }); }
+    trigger.addEventListener('click', function (event) { event.preventDefault(); open(!item.classList.contains('is-open')); });
+    categories.forEach(function (node) { ['mouseenter', 'focus'].forEach(function (type) { node.addEventListener(type, function () { activate(node.dataset.dataAiCategory); }); }); node.addEventListener('click', function () { activate(node.dataset.dataAiCategory); }); });
+    item.addEventListener('mouseenter', function () { clearTimeout(timer); open(true); });
+    item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 130); });
+    document.addEventListener('click', function (event) { if (!item.contains(event.target)) open(false); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { open(false); trigger.focus(); } });
+    document.addEventListener('novaiq-mega-open', function (event) { if (event.detail !== 'data-ai') open(false); });
+  }
+
+  function initEnterprisePracticesMenu() {
+    var item = document.querySelector('.enterprise-practices-nav');
+    if (!item) return;
+    var trigger = item.querySelector('#enterprise-practices-trigger');
+    var categories = item.querySelectorAll('[data-practices-category]');
+    var panels = item.querySelectorAll('[data-practices-panel]');
+    var timer;
+    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'enterprise-practices' })); }
+    function activate(name) { categories.forEach(function (node) { var active = node.dataset.practicesCategory === name; node.classList.toggle('is-active', active); node.setAttribute('aria-selected', String(active)); }); panels.forEach(function (node) { node.classList.toggle('is-active', node.dataset.practicesPanel === name); }); }
+    trigger.addEventListener('click', function (event) { event.preventDefault(); open(!item.classList.contains('is-open')); });
+    categories.forEach(function (node) { ['mouseenter', 'focus'].forEach(function (type) { node.addEventListener(type, function () { activate(node.dataset.practicesCategory); }); }); node.addEventListener('click', function () { activate(node.dataset.practicesCategory); }); });
+    item.addEventListener('mouseenter', function () { clearTimeout(timer); open(true); }); item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 130); });
+    document.addEventListener('click', function (event) { if (!item.contains(event.target)) open(false); }); document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { open(false); trigger.focus(); } }); document.addEventListener('novaiq-mega-open', function (event) { if (event.detail !== 'enterprise-practices') open(false); });
+  }
+
+  function initContactForm() {
+    var form = document.querySelector('.contact-form');
+    if (!form) return;
+    var status = form.querySelector('.contact-form__status');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var valid = true;
+      form.querySelectorAll('[required]').forEach(function (field) {
+        var fieldValid = field.type === 'checkbox' ? field.checked : field.value.trim() !== '';
+        if (field.type === 'email' && field.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) fieldValid = false;
+        if (field.name === 'phone' && field.value && !/^[+()\-\s0-9]{7,}$/.test(field.value)) fieldValid = false;
+        field.classList.toggle('is-invalid', !fieldValid); valid = valid && fieldValid;
+      });
+      if (!valid) { status.textContent = 'Please complete the highlighted fields.'; return; }
+      // Connect the future contact API endpoint here.
+      form.querySelector('button[type="submit"]').disabled = true;
+      status.textContent = 'Thank you — your inquiry is ready for our team.';
+      form.reset();
+    });
+  }
+
+  function initIndustriesMenu() {
+    var item = document.querySelector('.industries-nav');
+    if (!item) return;
+    var legacyIndustriesRail = item.querySelector('.industries-menu__rail');
+    if (legacyIndustriesRail) legacyIndustriesRail.remove();
+    item.querySelector('.industries-menu__content').innerHTML = '<div class="industries-menu__grid"><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>HRTech Visual</span></div><div><h3>HRTech</h3><p>Empowering workforce transformation through intelligent HR platforms and connected employee experiences.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>FinTech Visual</span></div><div><h3>FinTech</h3><p>Building secure, agile financial systems designed for scalability, automation, and trusted decision-making.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>RetailTech Visual</span></div><div><h3>RetailTech</h3><p>Driving retail growth through customer-focused technology, forecasting, and intelligent operations.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>InsurTech Visual</span></div><div><h3>InsurTech</h3><p>Modernizing insurance workflows with agile technology for risk assessment, policy management, and claims.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>CleanTech Visual</span></div><div><h3>CleanTech</h3><p>Advancing sustainability through intelligent software for energy, emissions, and operational optimization.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>Manufacturing Visual</span></div><div><h3>Manufacturing</h3><p>Improving production workflows with intelligent systems that increase quality, efficiency, and visibility.</p></div></article></div>';
+    var simpleTrigger = item.querySelector('#industries-trigger'), simpleTimer;
+    function simpleOpen(state) { item.classList.toggle('is-open', state); simpleTrigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'industries' })); }
+    simpleTrigger.addEventListener('click', function (event) { event.preventDefault(); simpleOpen(!item.classList.contains('is-open')); });
+    item.addEventListener('mouseenter', function () { clearTimeout(simpleTimer); simpleOpen(true); }); item.addEventListener('mouseleave', function () { simpleTimer = setTimeout(function () { simpleOpen(false); }, 130); });
+    document.addEventListener('click', function (event) { if (!item.contains(event.target)) simpleOpen(false); }); document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { simpleOpen(false); simpleTrigger.focus(); } }); document.addEventListener('novaiq-mega-open', function (event) { if (event.detail !== 'industries') simpleOpen(false); });
+    return;
+    var trigger = item.querySelector('#industries-trigger'), categories = item.querySelectorAll('[data-industry]'), image = item.querySelector('[data-industry-image]'), title = item.querySelector('[data-industry-title]'), description = item.querySelector('[data-industry-description]'), links = item.querySelector('[data-industry-links]'), cta = item.querySelector('[data-industry-cta]'), copy = item.querySelector('.industries-menu__copy'), timer;
+    var data = { hrtech:['HRTech','Build intelligent workforce systems that improve hiring, employee experience, skills visibility, and operational decision-making.','assets/images/ai/ai-dashboard.png',['Workforce Intelligence','Talent Analytics','Employee Experience Platforms']], fintech:['FinTech','Build trusted financial intelligence for risk, fraud, and compliance operations.','assets/images/capabilities/predectiveriskmodeling.png',['Risk Intelligence','Fraud Detection','Compliance Automation']], retail:['RetailTech','Connect demand, customer, and inventory intelligence across retail operations.','assets/images/capabilities/adaptivedemand.png',['Demand Forecasting','Personalization','Inventory Intelligence']], insur:['InsurTech','Modernize insurance decisions with governed risk and policy intelligence.','assets/images/capabilities/realtimecompilance.png',['Claims Automation','Risk Modeling','Policy Intelligence']], clean:['CleanTech','Use connected intelligence to improve energy and sustainability outcomes.','assets/images/ai/data-streams.png',['Energy Analytics','Sustainability Intelligence','Operational Optimization']], manufacturing:['Manufacturing','Make production systems more resilient, visible, and predictive.','assets/images/ai/automation-network.png',['Predictive Maintenance','Production Intelligence','Quality Monitoring']] };
+    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if(state) document.dispatchEvent(new CustomEvent('novaiq-mega-open',{detail:'industries'})); }
+    function activate(key) { var info=data[key]; categories.forEach(function(n){n.classList.toggle('is-active',n.dataset.industry===key);}); copy.classList.add('is-updating'); setTimeout(function(){image.src=info[2]; title.textContent=info[0]; description.textContent=info[1]; links.innerHTML=info[3].map(function(label){return '<a href="#">'+label+'</a>';}).join(''); cta.innerHTML='Explore '+info[0]+' <span>→</span>'; copy.classList.remove('is-updating');},90); }
+    trigger.addEventListener('click',function(e){e.preventDefault();open(!item.classList.contains('is-open'));}); categories.forEach(function(n){['mouseenter','focus'].forEach(function(t){n.addEventListener(t,function(){activate(n.dataset.industry);});});n.addEventListener('click',function(){activate(n.dataset.industry);});}); item.addEventListener('mouseenter',function(){clearTimeout(timer);open(true);});item.addEventListener('mouseleave',function(){timer=setTimeout(function(){open(false);},130);});document.addEventListener('click',function(e){if(!item.contains(e.target))open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);trigger.focus();}});document.addEventListener('novaiq-mega-open',function(e){if(e.detail!=='industries')open(false);});
+  }
+
   function init() {
     initSmoothScroll();
     initStickyHeader();
@@ -567,6 +677,11 @@
     initBootSequence();
     initCapabilityCarousel();
     initMegaMenuTabs();
+    initProductEngineeringMenu();
+    initDataAiMenu();
+    initEnterprisePracticesMenu();
+    initContactForm();
+    initIndustriesMenu();
     initEnterpriseAiSelector();
     initDropdownNavigation();
   }

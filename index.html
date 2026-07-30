@@ -157,7 +157,7 @@
       <nav class="site-header__nav" aria-label="Primary">
 
         <!-- Logo lockup -->
-        <a class="site-header__logo" href="#home" aria-label="NOVAIQ home">
+        <a class="site-header__logo" href="index.html" aria-label="NOVAIQ home">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <circle cx="14" cy="18" r="9" fill="none" stroke="var(--color-accent-strong)" stroke-width="2"></circle>
             <circle cx="22" cy="10" r="4" fill="var(--color-accent)"></circle>
@@ -170,22 +170,42 @@
 
         <!-- Primary nav links (desktop, shown ≥1100px) -->
         <ul class="site-header__links">
-          <li><a href="#home">Home</a></li>
+          <li class="product-engineering-nav" data-menu="product-engineering">
+            <a id="product-engineering-trigger" href="#" class="product-engineering-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="product-engineering-menu">Product Engineering <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <section id="product-engineering-menu" class="product-engineering-menu" aria-label="Product Engineering services">
+              <div class="product-engineering-menu__rail" role="tablist" aria-label="Product Engineering categories">
+                <span class="product-engineering-menu__eyebrow">Product Engineering</span>
+                <button class="product-engineering-menu__category is-active" type="button" role="tab" aria-selected="true" data-product-category="lifecycle">Product Lifecycle <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="experience">Customer Experience <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="testing">Test Automation <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="modernization">Application Modernization <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="enterprise">Enterprise App <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="product-engineering-menu__content">
+                <div class="product-engineering-menu__panel is-active" data-product-panel="lifecycle"><div class="product-engineering-menu__grid"><a href="#"><strong>Product Planning &amp; Design</strong><span>Build future-ready software products with comprehensive planning and design.</span></a><a href="#"><strong>Product Development &amp; Testing</strong><span>From concept to launch, develop and test products with precision.</span></a><a href="#"><strong>Product Deployment &amp; Release</strong><span>Accelerate time-to-market through reliable deployment and release strategies.</span></a><a href="#"><strong>Product Maintenance &amp; Optimization</strong><span>Improve product performance, stability, and scalability over time.</span></a></div></div>
+                <div class="product-engineering-menu__panel" data-product-panel="experience"><div class="product-engineering-menu__grid"><a href="#"><strong>UI/UX Engineering</strong><span>Create precise, accessible product experiences.</span></a><a href="#"><strong>Omnichannel Integration</strong><span>Connect every customer touchpoint.</span></a><a href="#"><strong>Personalization Engines</strong><span>Make each interaction more relevant.</span></a><a href="#"><strong>Design Thinking</strong><span>Turn customer insight into outcomes.</span></a></div></div>
+                <div class="product-engineering-menu__panel" data-product-panel="testing"><div class="product-engineering-menu__grid"><a href="#"><strong>Functional Testing</strong><span>Validate every essential product journey.</span></a><a href="#"><strong>Integration Testing</strong><span>Assure dependable system connections.</span></a><a href="#"><strong>Regression Testing</strong><span>Protect quality through each release.</span></a><a href="#"><strong>Performance Testing</strong><span>Prove resilience under real demand.</span></a></div></div>
+                <div class="product-engineering-menu__panel" data-product-panel="modernization"><div class="product-engineering-menu__grid"><a href="#"><strong>Product Re-architecture</strong><span>Renew platforms for future scale.</span></a><a href="#"><strong>Cloud Migration</strong><span>Move workloads with confidence.</span></a><a href="#"><strong>Enterprise Integrations</strong><span>Unify the systems your teams rely on.</span></a><a href="#"><strong>UX Modernization</strong><span>Bring clarity to complex workflows.</span></a></div></div>
+                <div class="product-engineering-menu__panel" data-product-panel="enterprise"><div class="product-engineering-menu__grid"><a href="#"><strong>Native Application Development</strong><span>Build high-performance mobile experiences.</span></a><a href="#"><strong>Cross-Platform Applications</strong><span>Deliver consistently across devices.</span></a><a href="#"><strong>Progressive Web Applications</strong><span>Bring app-like performance to the web.</span></a><a href="#"><strong>Enterprise Mobility</strong><span>Enable secure work wherever it happens.</span></a></div></div>
+                <p class="product-engineering-menu__signature">Engineering digital products with clarity, precision, and enterprise scale.</p>
+              </div>
+            </section>
+          </li>
           
           <!-- Services Tabbed Mega-Menu -->
-          <li class="site-header__dropdown-item site-header__dropdown-item--megamenu">
-            <a href="#services" class="site-header__dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="services-menu">
-              Services
+          <li class="site-header__dropdown-item site-header__dropdown-item--megamenu legacy-services-navigation" aria-hidden="true">
+            <a id="legacy-services-trigger" href="#" class="site-header__dropdown-toggle" aria-hidden="true" tabindex="-1">
+              Product Engineering
               <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <div class="site-header__dropdown-menu site-header__megamenu" id="services-menu">
+            <div class="site-header__dropdown-menu site-header__megamenu" id="legacy-services-menu">
               <div class="megamenu__container">
                 
                 <!-- Left Column: Service Tab Links -->
                 <div class="megamenu__sidebar">
-                  <span class="megamenu__label">OUR CORE DISCIPLINES</span>
+                  <span class="megamenu__label">PRODUCT ENGINEERING</span>
                   
                   <a href="#services" class="megamenu__tab is-active" data-service-tab="tab-strategy">
                     <span class="megamenu__tab-icon">
@@ -195,8 +215,8 @@
                       </svg>
                     </span>
                     <div class="megamenu__tab-text">
-                      <strong>AI Strategy &amp; Consulting</strong>
-                      <span>Sequenced roadmap &amp; ROI</span>
+                      <strong>Product Lifecycle</strong>
+                      <span>Plan, build, release, and improve</span>
                     </div>
                     <span class="megamenu__tab-arrow" aria-hidden="true">&rarr;</span>
                   </a>
@@ -210,8 +230,8 @@
                       </svg>
                     </span>
                     <div class="megamenu__tab-text">
-                      <strong>Workflow Automation</strong>
-                      <span>Autonomous cross-system flow</span>
+                      <strong>Customer Experience</strong>
+                      <span>Design seamless customer journeys</span>
                     </div>
                     <span class="megamenu__tab-arrow" aria-hidden="true">&rarr;</span>
                   </a>
@@ -224,8 +244,8 @@
                       </svg>
                     </span>
                     <div class="megamenu__tab-text">
-                      <strong>Enterprise AI Integration</strong>
-                      <span>Plug into existing infrastructure</span>
+                      <strong>Test Automation</strong>
+                      <span>Quality engineered into every release</span>
                     </div>
                     <span class="megamenu__tab-arrow" aria-hidden="true">&rarr;</span>
                   </a>
@@ -237,8 +257,8 @@
                       </svg>
                     </span>
                     <div class="megamenu__tab-text">
-                      <strong>Data Intelligence</strong>
-                      <span>Governed signal truth</span>
+                      <strong>Application Modernization</strong>
+                      <span>Modernize critical digital systems</span>
                     </div>
                     <span class="megamenu__tab-arrow" aria-hidden="true">&rarr;</span>
                   </a>
@@ -251,8 +271,8 @@
                       </svg>
                     </span>
                     <div class="megamenu__tab-text">
-                      <strong>AI Infrastructure</strong>
-                      <span>High-scale compute &amp; security</span>
+                      <strong>Enterprise App</strong>
+                      <span>Scalable business applications</span>
                     </div>
                     <span class="megamenu__tab-arrow" aria-hidden="true">&rarr;</span>
                   </a>
@@ -388,12 +408,24 @@
             </div>
           </li>
 
-          <li><a href="#enterprise-ai">Enterprise AI</a></li>
-
-          <!-- Capabilities Dropdown (All 5 Services) -->
-          <li class="site-header__dropdown-item">
-            <a href="#capabilities" class="site-header__dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="capabilities-menu">
-              Capabilities
+          <!-- Independent Data & AI mega menu -->
+          <li class="data-ai-nav" data-menu="data-ai">
+            <a id="data-ai-trigger" href="#" class="data-ai-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="data-ai-menu">Data &amp; AI <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <section id="data-ai-menu" class="data-ai-menu" aria-label="Data and AI services">
+              <div class="data-ai-menu__rail" role="tablist" aria-label="Data and AI categories"><span class="data-ai-menu__eyebrow">Data &amp; AI</span><button class="data-ai-menu__category is-active" type="button" role="tab" aria-selected="true" data-data-ai-category="agents">AI Agents Development <span aria-hidden="true">→</span></button><button class="data-ai-menu__category" type="button" role="tab" aria-selected="false" data-data-ai-category="development">AI Development <span aria-hidden="true">→</span></button><button class="data-ai-menu__category" type="button" role="tab" aria-selected="false" data-data-ai-category="mlops">MLOps <span aria-hidden="true">→</span></button><button class="data-ai-menu__category" type="button" role="tab" aria-selected="false" data-data-ai-category="data">Data Engineering <span aria-hidden="true">→</span></button></div>
+              <div class="data-ai-menu__content">
+                <div class="data-ai-menu__panel is-active" data-data-ai-panel="agents"><div class="data-ai-menu__grid"><a href="#"><strong>AI Agents Consulting</strong><span>Plan secure enterprise AI agents around real workflows, permissions, and measurable outcomes.</span></a><a href="#"><strong>Conversational AI Development</strong><span>Build intelligent assistants grounded in enterprise knowledge and approved data.</span></a><a href="#"><strong>AI Agent Integration</strong><span>Connect AI agents with existing applications, APIs, databases, and operational systems.</span></a><a href="#"><strong>Agent as a Service</strong><span>Deploy scalable AI agents without managing the complete underlying infrastructure.</span></a></div></div>
+                <div class="data-ai-menu__panel" data-data-ai-panel="development"><div class="data-ai-menu__grid"><a href="#"><strong>Enterprise AI Solutions</strong><span>Build AI systems around operational goals.</span></a><a href="#"><strong>Deep Learning Systems</strong><span>Develop models for complex enterprise signals.</span></a><a href="#"><strong>Data Science</strong><span>Turn data into measurable decisions.</span></a><a href="#"><strong>Computer Vision</strong><span>Apply visual intelligence where it matters.</span></a></div></div>
+                <div class="data-ai-menu__panel" data-data-ai-panel="mlops"><div class="data-ai-menu__grid"><a href="#"><strong>Automated Model Deployment</strong><span>Release validated models with control.</span></a><a href="#"><strong>Model Monitoring</strong><span>Track quality, drift, and reliability.</span></a><a href="#"><strong>Infrastructure Management</strong><span>Operate efficient AI infrastructure.</span></a><a href="#"><strong>Model Governance &amp; Compliance</strong><span>Keep model use explainable and governed.</span></a></div></div>
+                <div class="data-ai-menu__panel" data-data-ai-panel="data"><div class="data-ai-menu__grid"><a href="#"><strong>Data Strategy &amp; Architecture</strong><span>Design foundations for trusted intelligence.</span></a><a href="#"><strong>DataOps</strong><span>Deliver reliable data products continuously.</span></a><a href="#"><strong>Data Analytics &amp; Visualization</strong><span>Make insight accessible to decision makers.</span></a><a href="#"><strong>Data Security</strong><span>Protect information across every layer.</span></a></div></div>
+                <p class="data-ai-menu__signature">Building secure AI agents that reason, connect, and operate at enterprise scale.</p>
+              </div>
+            </section>
+          </li>
+          <!-- Retired capabilities dropdown: hidden to remove Data & AI section connections. -->
+          <li class="site-header__dropdown-item legacy-data-ai-navigation" aria-hidden="true">
+            <a href="#" class="site-header__dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="capabilities-menu">
+              Data &amp; AI
               <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -434,9 +466,13 @@
             </div>
           </li>
 
-          <li class="site-header__dropdown-item">
-            <a href="#platform" class="site-header__dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="platform-menu">
-              AI Platform
+          <li class="enterprise-practices-nav" data-menu="enterprise-practices">
+            <a id="enterprise-practices-trigger" href="#" class="enterprise-practices-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="enterprise-practices-menu">Enterprise Practices <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <section id="enterprise-practices-menu" class="enterprise-practices-menu" aria-label="Enterprise Practices services"><div class="enterprise-practices-menu__rail" role="tablist"><span class="enterprise-practices-menu__eyebrow">Enterprise Practices</span><button class="enterprise-practices-menu__category is-active" type="button" data-practices-category="gen">Generative AI <span>→</span></button><button class="enterprise-practices-menu__category" type="button" data-practices-category="iot">IoT <span>→</span></button><button class="enterprise-practices-menu__category" type="button" data-practices-category="blockchain">Blockchain <span>→</span></button><button class="enterprise-practices-menu__category" type="button" data-practices-category="implementation">Implementation <span>→</span></button><button class="enterprise-practices-menu__category" type="button" data-practices-category="nvidia">NVIDIA <span>→</span></button></div><div class="enterprise-practices-menu__content"><div class="enterprise-practices-menu__panel is-active" data-practices-panel="gen"><div class="enterprise-practices-menu__grid"><a href="#"><strong>Generative AI Model Design</strong><span>Design secure generative AI systems around enterprise knowledge, workflows, and business goals.</span></a><a href="#"><strong>Generative AI Integrations</strong><span>Connect generative AI with applications, APIs, data, and operational systems.</span></a><a href="#"><strong>Generative AI Audit &amp; Maintenance</strong><span>Evaluate quality, safety, reliability, and performance through the lifecycle.</span></a><a href="#"><strong>Generative AI Model Deployment</strong><span>Deploy scalable systems with controlled access, monitoring, and governance.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="iot"><div class="enterprise-practices-menu__grid"><a href="#"><strong>IoT Consulting &amp; Audit</strong><span>Plan trusted connected ecosystems.</span></a><a href="#"><strong>Industrial IoT Solutions</strong><span>Modernize operational environments.</span></a><a href="#"><strong>IoT Data Analytics</strong><span>Turn device signals into insight.</span></a><a href="#"><strong>IoT Managed Services</strong><span>Operate reliable connected systems.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="blockchain"><div class="enterprise-practices-menu__grid"><a href="#"><strong>Blockchain Strategy</strong><span>Identify durable decentralized opportunities.</span></a><a href="#"><strong>Decentralized Application Development</strong><span>Build secure distributed applications.</span></a><a href="#"><strong>Smart Contract Engineering</strong><span>Automate trusted transactions.</span></a><a href="#"><strong>Digital Wallet Services</strong><span>Enable secure digital asset access.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="implementation"><div class="enterprise-practices-menu__grid"><a href="#"><strong>Enterprise Platform Implementation</strong><span>Launch platforms with clarity.</span></a><a href="#"><strong>Workflow Integration</strong><span>Connect work across core systems.</span></a><a href="#"><strong>Process Modernization</strong><span>Improve how teams operate.</span></a><a href="#"><strong>Managed Enterprise Support</strong><span>Maintain progress after launch.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="nvidia"><div class="enterprise-practices-menu__grid"><a href="#"><strong>NVIDIA AI Migration</strong><span>Move workloads with confidence.</span></a><a href="#"><strong>NVIDIA Consulting Services</strong><span>Plan accelerated AI platforms.</span></a><a href="#"><strong>Accelerated AI Infrastructure</strong><span>Build scalable compute foundations.</span></a><a href="#"><strong>GPU Workload Optimization</strong><span>Get more from AI resources.</span></a></div></div><p class="enterprise-practices-menu__signature">Engineering enterprise technologies that connect intelligence, systems, and scale.</p></div></section>
+          </li>
+          <li class="site-header__dropdown-item legacy-enterprise-practices-navigation" aria-hidden="true">
+            <a href="#" class="site-header__dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="platform-menu">
+              Enterprise Practices
               <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -459,8 +495,7 @@
             </div>
           </li>
 
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li class="industries-nav" data-menu="industries"><a id="industries-trigger" href="#" class="industries-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="industries-menu">Industries <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><section id="industries-menu" class="industries-menu" aria-label="Industries"><div class="industries-menu__rail" role="tablist"><span class="industries-menu__eyebrow">Industries</span><button class="industries-menu__category is-active" type="button" data-industry="hrtech">HRTech <span>→</span></button><button class="industries-menu__category" type="button" data-industry="fintech">FinTech <span>→</span></button><button class="industries-menu__category" type="button" data-industry="retail">RetailTech <span>→</span></button><button class="industries-menu__category" type="button" data-industry="insur">InsurTech <span>→</span></button><button class="industries-menu__category" type="button" data-industry="clean">CleanTech <span>→</span></button><button class="industries-menu__category" type="button" data-industry="manufacturing">Manufacturing <span>→</span></button></div><div class="industries-menu__content"><div class="industries-menu__visual"><img src="assets/images/ai/ai-dashboard.png" alt="" data-industry-image></div><div class="industries-menu__copy"><h3 data-industry-title>HRTech</h3><p data-industry-description>Build intelligent workforce systems that improve hiring, employee experience, skills visibility, and operational decision-making.</p><div class="industries-menu__links" data-industry-links><a href="#">Workforce Intelligence</a><a href="#">Talent Analytics</a><a href="#">Employee Experience Platforms</a></div><a href="#" class="industries-menu__cta" data-industry-cta>Explore HRTech <span>→</span></a><p class="industries-menu__signature">Industry intelligence engineered for real operational impact.</p></div></div></section></li>
         </ul>
 
         <!-- Right side: theme toggle + CTA + mobile toggle -->
@@ -474,7 +509,7 @@
               <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
             </svg>
           </button>
-          <span class="magnetic magnetic--compact"><a href="#contact" class="btn btn--primary btn--compact site-header__contact">Contact Us</a></span>
+          <span class="magnetic magnetic--compact"><a href="contact.html" class="btn btn--primary btn--compact site-header__contact">Contact Us</a></span>
           <label for="mobile-menu-toggle" class="site-header__hamburger">
             <span class="sr-only">Open menu</span>
             <span class="site-header__hamburger-bar" aria-hidden="true"></span>
@@ -487,13 +522,11 @@
     <!-- Mobile menu panel: revealed by #mobile-menu-toggle checkbox, no JS -->
     <div class="mobile-menu-panel">
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#enterprise-ai">Enterprise AI</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
-        <li><a href="#platform">AI Platform</a></li>
-        <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li class="mobile-product-engineering"><details><summary>Product Engineering</summary><div class="mobile-product-engineering__content"><strong>Product Lifecycle</strong><a href="#">Product Planning &amp; Design</a><a href="#">Product Development &amp; Testing</a><a href="#">Product Deployment &amp; Release</a><a href="#">Product Maintenance &amp; Optimization</a><strong>Customer Experience</strong><a href="#">UI/UX Engineering</a><a href="#">Omnichannel Integration</a><strong>Test Automation</strong><a href="#">Functional Testing</a><a href="#">Performance Testing</a><strong>Application Modernization</strong><a href="#">Product Re-architecture</a><a href="#">Cloud Migration</a><strong>Enterprise App</strong><a href="#">Native Application Development</a><a href="#">Cross-Platform Applications</a></div></details></li>
+        <li class="mobile-data-ai"><details><summary>Data &amp; AI</summary><div class="mobile-product-engineering__content"><strong>AI Agents Development</strong><a href="#">AI Agents Consulting</a><a href="#">Conversational AI Development</a><a href="#">AI Agent Integration</a><a href="#">Agent as a Service</a><strong>AI Development</strong><a href="#">Enterprise AI Solutions</a><a href="#">Deep Learning Systems</a><strong>MLOps</strong><a href="#">Automated Model Deployment</a><a href="#">Model Monitoring</a><strong>Data Engineering</strong><a href="#">Data Strategy &amp; Architecture</a><a href="#">DataOps</a></div></details></li>
+        <li class="mobile-data-ai mobile-enterprise-practices"><details><summary>Enterprise Practices</summary><div class="mobile-product-engineering__content"><strong>Generative AI</strong><a href="#">Generative AI Model Design</a><a href="#">Generative AI Integrations</a><a href="#">Generative AI Audit &amp; Maintenance</a><a href="#">Generative AI Model Deployment</a><strong>IoT</strong><a href="#">IoT Consulting &amp; Audit</a><a href="#">Industrial IoT Solutions</a><strong>Blockchain</strong><a href="#">Blockchain Strategy</a><a href="#">Smart Contract Engineering</a><strong>Implementation</strong><a href="#">Enterprise Platform Implementation</a><a href="#">Workflow Integration</a><strong>NVIDIA</strong><a href="#">NVIDIA AI Migration</a><a href="#">GPU Workload Optimization</a></div></details></li>
+        <li class="mobile-data-ai"><details><summary>Industries</summary><div class="mobile-product-engineering__content"><strong>HRTech</strong><a href="#">Workforce Intelligence</a><a href="#">Talent Analytics</a><strong>FinTech</strong><a href="#">Risk Intelligence</a><a href="#">Fraud Detection</a><strong>RetailTech</strong><a href="#">Demand Forecasting</a><a href="#">Inventory Intelligence</a><strong>InsurTech</strong><a href="#">Claims Automation</a><a href="#">Risk Modeling</a><strong>CleanTech</strong><a href="#">Energy Analytics</a><a href="#">Sustainability Intelligence</a><strong>Manufacturing</strong><a href="#">Predictive Maintenance</a><a href="#">Quality Monitoring</a></div></details></li>
+        <li><a href="contact.html">Contact Us</a></li>
       </ul>
       <div class="mobile-menu-panel__theme-row">
         <span class="mobile-menu-panel__theme-label">Dark mode</span>
@@ -541,7 +574,7 @@
 
             <div class="cluster hero__actions">
               <span class="magnetic">
-                <a class="btn btn--primary" href="#contact">
+                <a class="btn btn--primary" href="contact.html">
                   Book Consultation <span aria-hidden="true">&rarr;</span>
                 </a>
               </span>
@@ -754,7 +787,7 @@
                   </div>
                   <h3 class="services__node-title">AI Strategy &amp; Consulting</h3>
                   <p class="services__node-body">A sequenced roadmap for where to automate first, and how to measure what it returns.</p>
-                  <a href="#contact" class="services__node-link">
+                  <a href="contact.html" class="services__node-link">
                     Explore Strategy <span aria-hidden="true">&rarr;</span>
                   </a>
                 </article>
@@ -781,7 +814,7 @@
                   </div>
                   <h3 class="services__node-title">Workflow Automation</h3>
                   <p class="services__node-body">Chain decisions across systems automatically, routing exceptions to a human only where policy demands it.</p>
-                  <a href="#contact" class="services__node-link">
+                  <a href="contact.html" class="services__node-link">
                     Explore Workflows <span aria-hidden="true">&rarr;</span>
                   </a>
                 </article>
@@ -807,7 +840,7 @@
                   </div>
                   <h3 class="services__node-title">Enterprise AI Integration</h3>
                   <p class="services__node-body">Plug intelligence into the systems you already run, without ripping out what already works.</p>
-                  <a href="#contact" class="services__node-link">
+                  <a href="contact.html" class="services__node-link">
                     Explore Integration <span aria-hidden="true">&rarr;</span>
                   </a>
                 </article>
@@ -831,7 +864,7 @@
                   </div>
                   <h3 class="services__node-title">Data Intelligence</h3>
                   <p class="services__node-body">Turn fragmented, high-volume signal into a governed source of truth your models can trust.</p>
-                  <a href="#contact" class="services__node-link">
+                  <a href="contact.html" class="services__node-link">
                     Explore Intelligence <span aria-hidden="true">&rarr;</span>
                   </a>
                 </article>
@@ -858,7 +891,7 @@
                   </div>
                   <h3 class="services__node-title">AI Infrastructure</h3>
                   <p class="services__node-body">The compute, security, and observability layer your models run on &mdash; built to scale ahead of demand.</p>
-                  <a href="#contact" class="services__node-link">
+                  <a href="contact.html" class="services__node-link">
                     Explore Compute <span aria-hidden="true">&rarr;</span>
                   </a>
                 </article>
@@ -883,7 +916,7 @@
                   </div>
                   <h3 class="services__node-title">Custom AI Solutions</h3>
                   <p class="services__node-body">Purpose-built models and interfaces for the workflows off-the-shelf tools can&rsquo;t reach.</p>
-                  <a href="#contact" class="services__node-link">
+                  <a href="contact.html" class="services__node-link">
                     Explore Solutions <span aria-hidden="true">&rarr;</span>
                   </a>
                 </article>
@@ -1369,7 +1402,7 @@
             </p>
             <div class="cluster site-footer__closing-actions">
               <span class="magnetic">
-                <a class="btn btn--primary" href="#contact">
+                <a class="btn btn--primary" href="contact.html">
                   Build With NOVAIQ <span aria-hidden="true">&rarr;</span>
                 </a>
               </span>
