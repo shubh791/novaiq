@@ -6,6 +6,7 @@
    ============================================================================= */
 /* Fixed floating chat widget, CSS-only checkbox toggle. Depends on: tokens.css, base/motion.css (glow-pulse keyframe). */
 .ai-assistant {
+  display: none !important;
   position: fixed;
   right: var(--space-6);
   bottom: var(--space-6);
