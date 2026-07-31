@@ -118,7 +118,8 @@ a.btn,
 /* Mobile Header Actions & Hamburger Alignment (<1100px) */
 @media (max-width: 1099px) {
   .site-header {
-    top: 8px !important;
+    --site-header-edge: 8px;
+    top: var(--site-header-top, var(--site-header-edge)) !important;
     width: min(calc(100% - 16px), 1200px) !important;
   }
   

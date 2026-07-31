@@ -7,7 +7,8 @@
 /* Floating nav + CSS-only mobile menu. Depends on: tokens.css. */
 .site-header {
   position: fixed;
-  top: 12px;
+  --site-header-edge: 12px;
+  top: var(--site-header-top, var(--site-header-edge));
   left: 50%;
   z-index: var(--z-header);
   width: min(calc(100% - 24px), calc(var(--container-max-width) + 88px));

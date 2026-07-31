@@ -61,6 +61,7 @@
     var header = document.querySelector('.site-header');
     if (!header) return;
 
+    var announcementBar = document.querySelector('.announcement-bar');
     var lastScrollY = Math.max(window.scrollY, 0);
     var hideAfter = 80;
 
@@ -69,6 +70,14 @@
       var delta = currentScrollY - lastScrollY;
       var isNearTop = currentScrollY <= 24;
       var isMenuOpen = Boolean(header.querySelector('.is-open, .mobile-menu-toggle:checked'));
+
+      // Keep the fixed header below the announcement while it is visible,
+      // then return it to the viewport edge once the bar has scrolled away.
+      if (announcementBar) {
+        var edge = parseFloat(window.getComputedStyle(header).getPropertyValue('--site-header-edge')) || 12;
+        var headerTop = Math.max(edge, announcementBar.getBoundingClientRect().bottom + edge);
+        header.style.setProperty('--site-header-top', headerTop + 'px');
+      }
 
       header.classList.toggle('site-header--scrolled', !isNearTop);
 
@@ -84,6 +93,13 @@
     }
 
     window.addEventListener('scroll', update, { passive: true });
+
+    var announcementDismiss = document.getElementById('announcement-dismiss');
+    if (announcementDismiss) {
+      announcementDismiss.addEventListener('change', function () {
+        window.requestAnimationFrame(update);
+      });
+    }
 
     update();
   }
