@@ -1,5 +1,5 @@
 /*!
- * NOVAIQ — effects.js
+ * NeuroSoft — effects.js
  * Vanilla JS only. A second, independent IIFE from main.js: everything here
  * is a higher-risk, higher-volume layer of mouse/scroll-driven futuristic
  * effects (custom cursor, magnetic buttons, 3D tilt, scroll parallax, glitch

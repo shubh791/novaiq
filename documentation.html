@@ -5,7 +5,7 @@
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem('novaiq-theme');
+        var stored = localStorage.getItem('NeuroSoft-theme');
         var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       } catch (err) {}
@@ -168,8 +168,8 @@
               <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — PYTHON SDK]</span>
               <img src="assets/images/ai/ai-infrastructure.png" alt="Python SDK Documentation">
             </div>
-            <h3>Python SDK (`novaiq-python`)</h3>
-            <p>`pip install novaiq`. Full async/await support, Pydantic model validation, and LangChain/LlamaIndex integration adapters.</p>
+            <h3>Python SDK (`NeuroSoft-python`)</h3>
+            <p>`pip install NeuroSoft`. Full async/await support, Pydantic model validation, and LangChain/LlamaIndex integration adapters.</p>
           </div>
 
           <div class="cx-bento-card">
@@ -178,7 +178,7 @@
               <img src="assets/images/ai/data-streams.png" alt="TypeScript / Node.js SDK">
             </div>
             <h3>TypeScript / Node.js SDK</h3>
-            <p>`npm install @novaiq/sdk`. Zero-dependency TypeScript library with native fetch, WebStreams, and React Hooks integration.</p>
+            <p>`npm install @NeuroSoft/sdk`. Zero-dependency TypeScript library with native fetch, WebStreams, and React Hooks integration.</p>
           </div>
 
           <div class="cx-bento-card">
@@ -186,8 +186,8 @@
               <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — GO SDK]</span>
               <img src="assets/images/capabilities/autonomousworkflowo.png" alt="Go Client Library">
             </div>
-            <h3>Go Client Package (`go-novaiq`)</h3>
-            <p>`go get github.com/novaiq/sdk-go`. High-concurrency gRPC &amp; HTTP client tuned for microservice performance.</p>
+            <h3>Go Client Package (`go-NeuroSoft`)</h3>
+            <p>`go get github.com/NeuroSoft/sdk-go`. High-concurrency gRPC &amp; HTTP client tuned for microservice performance.</p>
           </div>
 
           <div class="cx-bento-card">
@@ -219,15 +219,15 @@
             <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
               <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 0.75rem;">// PYTHON INFERENCE INITIALIZATION CODE</div>
               <pre style="margin: 0; color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; overflow-x: auto;">
-import novaiq
+import NeuroSoft
 
-client = novaiq.Client(
+client = NeuroSoft.Client(
     api_key="nq_live_84920491...",
     environment="private_cloud"
 )
 
 response = await client.models.generate_stream(
-    model="novaiq-reasoning-v3",
+    model="NeuroSoft-reasoning-v3",
     prompt="Audit financial transaction ledger...",
     temperature=0.2
 )

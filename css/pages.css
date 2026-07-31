@@ -1,11 +1,7 @@
-/* Shared layout for NOVAIQ's standalone company pages. */
+/* Shared layout for NeuroSoft's standalone company pages. */
 .page-main { min-height: 68vh; padding: clamp(3rem, 6vw, 6rem) 0; content-visibility: auto; contain-intrinsic-size: auto 720px; }
-.site-header__logo[href="index.html"]::before { content: ''; width: 30px; height: 30px; flex: 0 0 30px; background: url('../favicon.ico') center / contain no-repeat; }
-.site-header__logo[href="index.html"]::after { content: 'Engineering Enterprise Intelligence'; position: absolute; left: 46px; top: calc(50% + 8px); font: var(--fw-medium) var(--text-label-xs) var(--font-mono); letter-spacing: var(--ls-label-lg); color: var(--color-text-tertiary); white-space: nowrap; }
-.site-header__logo[href="index.html"] { position: relative; }
-.contact-document .site-header__logo[href="index.html"]::before,.contact-document .site-header__logo[href="index.html"]::after { content:none; }
 .contact-document .site-header__logo[href="index.html"] { position:static; }
-.shared-production-header .site-header__logo[href="index.html"]::before,.shared-production-header .site-header__logo[href="index.html"]::after { content:none; }.shared-production-header .site-header__logo[href="index.html"] { position:static; }
+.shared-production-header .site-header__logo[href="index.html"] { position:static; }
 
 /* Subpage Hero */
 .subpage-hero {

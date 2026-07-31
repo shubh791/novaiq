@@ -9,7 +9,7 @@
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem('novaiq-theme');
+        var stored = localStorage.getItem('NeuroSoft-theme');
         var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       } catch (err) {}
@@ -94,10 +94,10 @@
       try {
         var boot = document.querySelector('[data-boot]');
         if (!boot) return;
-        if (sessionStorage.getItem('novaiq-booted')) {
+        if (sessionStorage.getItem('NeuroSoft-booted')) {
           boot.classList.add('boot--skip');
         } else {
-          sessionStorage.setItem('novaiq-booted', '1');
+          sessionStorage.setItem('NeuroSoft-booted', '1');
         }
       } catch (err) {}
     })();
@@ -125,27 +125,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
 
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECTION: ANNOUNCEMENT BAR
-       [EDIT_GUIDE anchor: "ANNOUNCEMENT BAR"]
-       Dismissible with no JavaScript, using a hidden checkbox + label.
-  ═══════════════════════════════════════════════════════════════════════ -->
-  <div>
-    <input type="checkbox" id="announcement-dismiss" class="announcement-dismiss">
-    <div class="announcement-bar" role="region" aria-label="Announcement">
-      <span class="announcement-bar__status" aria-hidden="true"></span>
-      <span class="announcement-bar__text">2026 Enterprise AI Outlook is live.</span>
-      <a class="btn btn--link announcement-bar__link" href="#">
-        Download Report <span aria-hidden="true">&rarr;</span>
-      </a>
-      <label class="announcement-bar__close" for="announcement-dismiss" aria-label="Dismiss announcement">
-        <span class="announcement-bar__close-icon" aria-hidden="true">
-          <span></span>
-          <span></span>
-        </span>
-      </label>
-    </div>
-  </div>
+
 
 
   <!-- ═══════════════════════════════════════════════════════════════════════
