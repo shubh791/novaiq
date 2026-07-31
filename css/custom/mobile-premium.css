@@ -166,6 +166,58 @@ a.btn,
   .site-header__contact {
     display: none !important;
   }
+
+  .mobile-menu-panel {
+    max-height: calc(100dvh - 84px) !important;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Keep the shared header usable on compact phones: the menu still exposes
+   the theme control, so only the duplicate header control is hidden here. */
+@media (max-width: 480px) {
+  .site-header {
+    width: calc(100% - 12px) !important;
+  }
+
+  .site-header__nav {
+    min-height: 50px !important;
+    padding: 0.35rem 0.5rem !important;
+    gap: 0.4rem !important;
+  }
+
+  .site-header__logo {
+    min-width: 0;
+    gap: 0.4rem !important;
+  }
+
+  .site-brand__mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .site-header__wordmark {
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .site-header__actions > .theme-toggle {
+    display: none !important;
+  }
+
+  .site-header__hamburger {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .mobile-menu-panel {
+    top: calc(100% + 6px) !important;
+    padding: 1rem !important;
+    border-radius: var(--radius-lg) !important;
+  }
 }
 
 /* Mobile Drawer Navigation Panel (Opaque & High Contrast) */

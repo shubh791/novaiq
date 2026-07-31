@@ -1,38 +1,52 @@
-# NOVAIQ edit guide
+# NeuroSoft Editing Guide
 
-## Homepage content
+## Shared layout source
 
-All homepage content is in `index.html`. Use the section comments or IDs to locate edits:
+`index.html` is the source of truth for the shared header, mobile drawer, shared footer, and AI assistant. `js/components.js` loads those sections into standalone pages when the site is served from a web server.
 
-| Search | Area |
-|---|---|
-| `SECTION: HERO` | Hero |
-| `SECTION: SERVICES` | Services |
-| `id="enterprise-ai"` | Enterprise AI Development |
-| `SECTION: FEATURED CAPABILITY` | Capabilities carousel |
-| `SECTION: PLATFORM OVERVIEW` | Platform |
-| `SECTION: FOOTER` | Closing CTA and footer links |
+Do not duplicate shared-layout edits across every page. Make them in `index.html`, then test a standalone page such as `about.html` or `contact.html` through a local server.
 
-Preserve classes, IDs, and `aria-*` attributes when changing copy.
+## Header and mobile navigation
 
-## Enterprise AI chapter
+- Desktop navigation: `.site-header__links`
+- Mobile drawer: `.mobile-menu-panel`
+- Header styles: `css/layout/header.css`
+- Mobile overrides: `css/custom/mobile-premium.css`
 
-The selector buttons use `data-enterprise-area`, `data-title`, and `data-description`. Keep these in sync with the matching `data-enterprise-node` in the visual. `js/main.js → initEnterpriseAiSelector()` controls activation. Edit visual layout only in `css/sections/enterprise-ai.css`.
+When adding a navigation route, add it to both desktop and mobile navigation. Keep the mobile drawer working at 320px, 375px, 480px, 768px, and 1024px.
 
-## Capabilities carousel
+## Footer and contact details
 
-`capabilityData` in `js/main.js` is the runtime source of truth. Update `eyebrow`, `title`, `description`, `bullets`, `image`, and `alt` together. Preserve the five radio IDs and direct image stage markup.
+Update these two files together whenever contact information changes:
 
-## Navbar
+- `index.html`: shared footer
+- `contact.html`: contact-page office and email details
 
-Add a homepage anchor to both `.site-header__links` and `.mobile-menu-panel`. Dropdown top-level links require the existing `site-header__dropdown-toggle` class and matching `aria-controls`. Do not bypass `initDropdownNavigation()` with custom click handlers.
+Current values:
 
-## Footer and standalone pages
+- Head office: 1284, 2nd Floor, 5th Block, HBR Layout, Service Road, Outer Ring Road, Bengaluru, Karnataka 560043, India.
+- Gurgaon office: Unitech Cyber Park 2, 3rd Floor, Tower-B, Unitech Cyber Park, Sector - 39, Gurgaon 122002.
+- Support: `support@neurosoft.co.in`
 
-Company links point to `about.html`, `careers.html`, `contact.html`, and `privacy.html`. Legal links point to `privacy.html`, `terms.html`, `cookies.html`, and `accessibility.html`.
+The footer uses `.site-footer__office`, `.site-footer__contact`, and `.site-footer__contact-icon`. Preserve its semantic `address` elements and the `mailto:` support link.
 
-Standalone pages share `css/pages.css`. Keep their existing foundation/header/footer/premium stylesheet links and their `favicon.ico` brand treatment. Keep page changes lightweight; do not load homepage-only assets or add a framework.
+## Brand settings
 
-## Verification
+- Wordmark: `NeuroSoft`
+- Tagline: `Engineering Enterprise Intelligence`
+- Favicon and shared icon: `/favicon.ico`
+- Assistant name: `NeuroSoft AI`
 
-Test desktop, tablet, and mobile widths; light and dark modes; keyboard operation; and `prefers-reduced-motion`. For JavaScript edits run `node --check js/main.js`. Confirm no horizontal scrolling and that footer links resolve to local pages.
+Update user-facing brand copy, page titles, meta descriptions, and accessible labels together. Do not rename existing local-storage or custom-event keys unless the related JavaScript migration is planned and tested.
+
+## Assets
+
+Assets in `assets/images/` are shared across industry, capability, resource, and mega-menu pages. Before removing any asset, search every `.html`, `.css`, and `.js` file for its path. Do not remove a file merely because it is not visible on the homepage.
+
+## Verification before release
+
+1. Serve from the project root using a static server.
+2. Visit `index.html`, `contact.html`, and at least one industry/resource page.
+3. Check shared header/footer, mobile drawer, support link, favicon, and light/dark modes.
+4. Test keyboard navigation and reduced-motion behavior.
+5. Run `git diff --check`.

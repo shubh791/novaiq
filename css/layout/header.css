@@ -56,6 +56,12 @@
   flex-shrink: 0;
 }
 
+.site-brand__mark {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
 .site-header__logo-text {
   display: flex;
   flex-direction: column;

@@ -1,73 +1,56 @@
-# NOVAIQ — Design System & Architectural Standards
+# NeuroSoft Design System
 
-> Complete design system specification, color token hierarchy, component architecture, and interaction standards for the NOVAIQ platform.
+## Brand foundations
 
----
+- **Brand name:** NeuroSoft
+- **Positioning:** Engineering Enterprise Intelligence
+- **Primary support contact:** `support@neurosoft.co.in`
+- **Brand mark:** `favicon.ico`, reused in the shared header and footer.
 
-## 🎨 1. Core Color System (OKLCH Tokens)
+The product uses the existing OKLCH token system in `css/base/tokens.css`. Use token variables instead of introducing hard-coded colors, sizes, or shadows.
 
-The NOVAIQ platform leverages the `oklch()` color space in `css/base/tokens.css` for wide-gamut vibrancy, smooth gradients, and predictable contrast compliance:
+## Layout system
 
-```css
-:root {
-  /* Dark Mode Surfaces */
-  --color-bg-primary: oklch(14% 0.02 278);
-  --color-bg-secondary: oklch(18% 0.025 278);
-  --color-surface: oklch(22% 0.03 278);
-  --color-glass-strong: color-mix(in oklch, var(--color-surface), transparent 12%);
+- Use `.container` for content alignment and the project’s existing fluid gutter tokens.
+- Use CSS Grid for page-level column arrangements and Flexbox for component alignment.
+- Keep responsive layouts single-column first, then add columns at the existing breakpoints.
+- Prevent horizontal overflow at all viewport widths.
 
-  /* Brand Accent Tokens */
-  --color-accent: oklch(64% 0.22 278);          /* Electric Purple / Indigo */
-  --color-accent-strong: oklch(72% 0.24 278);   /* Bright Violet Glow */
-  --color-glow: oklch(75% 0.18 215);            /* Cyan Telemetry Glow */
-  --color-highlight: oklch(70% 0.2 150);        /* Emerald Green Status */
+## Shared header
 
-  /* Text & Border Tokens */
-  --color-text-primary: oklch(98% 0.005 278);
-  --color-text-secondary: oklch(78% 0.015 278);
-  --color-border: color-mix(in oklch, var(--color-accent), transparent 82%);
-}
-```
+- The shared header source is in `index.html`; standalone pages receive it through `js/components.js`.
+- Desktop navigation is visible from `1100px` upward.
+- Below `1100px`, use the hamburger and the `.mobile-menu-panel` drawer.
+- Below `480px`, keep the wordmark, favicon mark, and hamburger visible; hide only the duplicate header theme control because the drawer includes a theme control.
+- The drawer must remain scrollable within the viewport and preserve keyboard access.
 
----
+## Shared footer
 
-## 📐 2. Layout & Container Standards
+The shared footer contains four sections:
 
-- **Max Container Width**: `1280px` (`max-width: var(--container-max-width, 1280px)`).
-- **Gutter Padding**: `clamp(1rem, 4vw, 2.5rem)`.
-- **Single Picture Container Standard**: All image containers (`.industry-hero-visual`, `.industry-picture-frame`, `.practice-visual`) use a single glassmorphism frame:
-  - `padding: 0;`
-  - `overflow: hidden;`
-  - `border-radius: var(--radius-xl, 16px);`
-  - `border: 1px solid var(--color-border);`
-- **Placeholder Badges**: Text placeholder badges (`.picture-placeholder-tag`) are hidden globally (`display: none !important;`).
+1. NeuroSoft brand mark and enterprise-intelligence description.
+2. Head office address in Bengaluru.
+3. Gurgaon office address.
+4. Contact card with the support email.
 
----
+Use the location and email SVG icons already in the footer markup. On desktop, address/contact columns use a left divider; on smaller screens they stack without dividers. The support email must remain a semantic `mailto:` link and wrap safely on narrow screens.
 
-## ⚡ 3. Component Architecture
+## Interaction and accessibility
 
-### Buttons (`.btn`, `.btn--primary`, `.btn--secondary`)
-- **Clip Safety**: All `.btn` elements enforce `position: relative !important; overflow: hidden !important; width: auto; max-width: max-content; align-self: inline-flex; flex: 0 0 auto; box-sizing: border-box;`.
-- **Ripple Interaction**: `.btn__ripple` is created on click and clipped strictly inside the button boundary, automatically removed via JS timer.
+- Preserve semantic landmarks, headings, labels, and existing `aria-*` attributes.
+- All interactive controls require visible keyboard focus.
+- Respect `prefers-reduced-motion` and avoid motion that is necessary to understand content.
+- Use touch targets of at least 38px in the mobile navigation.
+- Images require meaningful `alt` text; decorative images use empty `alt` text.
 
-### Sticky Sub-Navigation Bar (`.lifecycle-subnav-sticky`)
-- Sticky position `top: 72px` with `backdrop-filter: blur(16px)` and active hash link tracking (`#solutions`, `#capabilities`, `#architecture`, `#impact`).
+## Theme rules
 
----
+- Maintain parity between light and dark themes.
+- Use token-driven `color-mix()` and existing accent variables for new states.
+- Verify footer text, dividers, icons, and contact card contrast in both themes.
 
-## 🔄 4. Shared Dynamic Component Engine (`js/components.js`)
+## Asset policy
 
-All 32 HTML pages import `js/components.js`, which dynamically mounts:
-1. **Announcement Bar**: Key announcements and status badges.
-2. **Site Header**: Includes Azilen-style mega menu dropdowns for Product Engineering (Sunflower SVG card), Data & AI, Enterprise Practices (Mound SVG card), Industries, and Resources.
-3. **Mobile Drawer Navigation**: Touch-friendly navigation drawer.
-4. **Global Footer**: Comprehensive site map, practice links, and copyright.
-
----
-
-## 📊 5. Interactive SVG Technical Architecture Pipeline Standard (PART 03)
-
-Every industry practice page embeds a responsive SVG architecture diagram:
-- Standard ViewBox: `viewBox="0 0 800 340"` with `width="100%"` and `height="auto"`.
-- Real-time keyframe signal flow lines using `stroke-dasharray: 8, 8;` and CSS animation (`@keyframes flowDash*`).
-- Central glowing AI core node with pulsing outer glow (`@keyframes *Glow`).
+- Do not delete an asset based only on a single-page scan.
+- Search all `.html`, `.css`, and `.js` files before removing an asset.
+- Keep `favicon.ico` at the repository root; it is used as both the browser favicon and shared brand mark.
