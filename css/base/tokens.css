@@ -182,8 +182,8 @@
   --z-header: 100;
   --z-assistant: 150;
   --z-skip-link: 200;
-  --z-cursor: 300;   /* custom cursor — always renders above everything else */
-  --z-boot: 400;     /* boot-sequence overlay — above even the cursor */
+  --z-cursor: 1200;  /* custom cursor — remains visible above navigation overlays */
+  --z-boot: 1300;    /* boot-sequence overlay — above even the cursor */
 }
 
 /* =============================================================================

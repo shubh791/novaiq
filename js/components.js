@@ -24,6 +24,11 @@
         themeStyles.rel = 'stylesheet'; themeStyles.href = 'css/components/theme-toggle.css';
         document.head.appendChild(themeStyles);
       }
+      if (!document.querySelector('link[href="css/components/cursor.css"]')) {
+        var cursorStyles = document.createElement('link');
+        cursorStyles.rel = 'stylesheet'; cursorStyles.href = 'css/components/cursor.css';
+        document.head.appendChild(cursorStyles);
+      }
       if (!document.querySelector('link[href="css/custom/mobile-premium.css"]')) {
         var mobileCss = document.createElement('link');
         mobileCss.rel = 'stylesheet'; mobileCss.href = 'css/custom/mobile-premium.css';
@@ -45,6 +50,13 @@
       headerMount.replaceWith(header);
       footerMount.replaceWith(footer);
       header.querySelectorAll('a[href="#contact"]').forEach(function (link) { link.href = 'contact.html'; });
+      if (!document.querySelector('.cursor')) {
+        var cursor = document.createElement('div');
+        cursor.className = 'cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        cursor.innerHTML = '<span class="cursor__dot"></span><span class="cursor__ring"></span>';
+        document.body.appendChild(cursor);
+      }
       var practicePages = ['generative-ai.html', 'iot.html', 'blockchain.html', 'implementation.html', 'nvidia.html'];
       if (practicePages.indexOf(location.pathname.split('/').pop()) !== -1) {
         var practice = document.createElement('script');
@@ -55,6 +67,12 @@
       main.src = 'js/main.js';
       main.defer = true;
       document.body.appendChild(main);
+      if (!document.querySelector('script[src="js/effects.js"]')) {
+        var effects = document.createElement('script');
+        effects.src = 'js/effects.js';
+        effects.defer = true;
+        document.body.appendChild(effects);
+      }
       document.documentElement.classList.remove('is-loading-shared-layout');
       document.dispatchEvent(new CustomEvent('NeuroSoft:shared-layout-ready'));
     });

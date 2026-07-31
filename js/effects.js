@@ -63,9 +63,11 @@
       }
     });
 
+    var interactiveSelector = 'a, button, .btn, [data-cursor-hover]';
+
     document.addEventListener('pointerover', function (event) {
       if (!event.target.closest) return;
-      if (event.target.closest('a, button, .btn, [data-cursor-hover]')) {
+      if (event.target.closest(interactiveSelector)) {
         cursor.classList.add('cursor--active');
       }
       if (event.target.closest('input, textarea, select')) {
@@ -75,7 +77,9 @@
 
     document.addEventListener('pointerout', function (event) {
       if (!event.target.closest) return;
-      if (event.target.closest('a, button, .btn, [data-cursor-hover]')) {
+      var interactive = event.target.closest(interactiveSelector);
+      var nextTarget = event.relatedTarget;
+      if (interactive && !(nextTarget && interactive.contains(nextTarget))) {
         cursor.classList.remove('cursor--active');
       }
       if (event.target.closest('input, textarea, select')) {
