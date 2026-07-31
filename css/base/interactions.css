@@ -11,7 +11,8 @@
        the modifier class below. --- */
 .site-header {
   transition: background var(--transition-panel), border-color var(--transition-panel),
-    box-shadow var(--transition-panel), backdrop-filter var(--transition-panel);
+    box-shadow var(--transition-panel), backdrop-filter var(--transition-panel),
+    transform 0.2s var(--ease-out-expo);
 }
 
 .site-header--scrolled {

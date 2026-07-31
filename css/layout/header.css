@@ -1,16 +1,17 @@
 /* =============================================================================
    9. SITE — HEADER & NAVIGATION
-   Sticky header with a CSS-only mobile menu (checkbox hack). No JavaScript.
+   Viewport-anchored header with a CSS-only mobile menu (checkbox hack).
    Nav links and hamburger switch at 1100px; the tagline switches separately
    at 1250px, exactly as approved.
    ============================================================================= */
 /* Floating nav + CSS-only mobile menu. Depends on: tokens.css. */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 12px;
+  left: 50%;
   z-index: var(--z-header);
   width: min(calc(100% - 24px), calc(var(--container-max-width) + 88px));
-  margin-inline: auto;
+  margin-inline: 0;
   background: color-mix(in oklch, var(--color-glass-strong), transparent 16%);
   border: 1px solid color-mix(in oklch, var(--color-border), transparent 18%);
   border-radius: 999px;
@@ -18,7 +19,22 @@
   -webkit-backdrop-filter: blur(16px) saturate(130%);
   box-shadow: 0 8px 24px color-mix(in oklch, var(--color-shadow), transparent 92%), 0 1px 0 color-mix(in oklch, white, transparent 45%) inset;
   transition: background var(--transition-panel), border-color var(--transition-panel),
-    box-shadow var(--transition-panel), backdrop-filter var(--transition-panel);
+    box-shadow var(--transition-panel), backdrop-filter var(--transition-panel),
+    transform 0.2s var(--ease-out-expo);
+  transform: translateX(-50%);
+  will-change: transform;
+}
+
+/* The shared scroll controller applies this only after a meaningful downward
+   scroll. Keeping the nav in the document flow avoids any layout shift. */
+.site-header.site-header--hidden {
+  transform: translate(-50%, calc(-100% - 24px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition-duration: 0.01ms;
+  }
 }
 
 .site-header__nav {

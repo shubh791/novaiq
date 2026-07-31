@@ -50,29 +50,40 @@
 
   /* ---------------------------------------------------------------------
      Sticky navbar + background/shadow transition on scroll
-     The header is already CSS `position: sticky`; this only adds a
-     lifted-shadow state once the page has actually scrolled, so the
-     stuck header reads as elevated above the content sliding under it.
-     rAF-throttled so the scroll listener never runs more than once per
-     paint.
+     The viewport-anchored header elevates after the page has scrolled, hides
+     on intentional downward movement, and returns as soon as the visitor
+     scrolls upward. This shared initializer also runs after js/components.js
+     mounts the production header on subpages.
+     The direction check runs in the passive scroll event so an upward gesture
+     reveals the header on its first scroll update.
   --------------------------------------------------------------------- */
   function initStickyHeader() {
     var header = document.querySelector('.site-header');
     if (!header) return;
 
-    var ticking = false;
+    var lastScrollY = Math.max(window.scrollY, 0);
+    var hideAfter = 80;
 
     function update() {
-      header.classList.toggle('site-header--scrolled', window.scrollY > 24);
-      ticking = false;
+      var currentScrollY = Math.max(window.scrollY, 0);
+      var delta = currentScrollY - lastScrollY;
+      var isNearTop = currentScrollY <= 24;
+      var isMenuOpen = Boolean(header.querySelector('.is-open, .mobile-menu-toggle:checked'));
+
+      header.classList.toggle('site-header--scrolled', !isNearTop);
+
+      // Show on *any* upward movement. A threshold here can miss slow
+      // trackpad/touch scrolling, which leaves a hidden header inaccessible.
+      if (isNearTop || isMenuOpen || delta < 0) {
+        header.classList.remove('site-header--hidden');
+      } else if (currentScrollY > hideAfter && delta > 0) {
+        header.classList.add('site-header--hidden');
+      }
+
+      lastScrollY = currentScrollY;
     }
 
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    }, { passive: true });
+    window.addEventListener('scroll', update, { passive: true });
 
     update();
   }
