@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Documentation & API References — NOVAIQ</title>
+  <meta name="description" content="Explore NOVAIQ developer documentation, gRPC/REST API references, Python/TypeScript SDK guides, and private cloud deployment Helm charts.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">DEVELOPER &amp; SYSTEM DOCUMENTATION</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">APIs, SDKs &amp; Architecture Documentation</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Comprehensive technical documentation for integrating NOVAIQ agentic AI models, vector stores, real-time data pipelines, and private cloud microservices.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="#quickstart" class="btn btn--primary">View API Reference &rarr;</a>
+            <a href="#sdks" class="btn btn--secondary">Explore Client SDKs</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage (Image Placeholder) -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — DEVELOPER PORTAL INTERFACE]</span>
+            <img src="assets/images/ai/ai-dashboard.png" alt="NOVAIQ Developer Portal Interface">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            API v3.2 Production Active
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">&lt;15ms</div>
+            <div class="industry-floating-stat__lbl">Latency</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">99.999%</div>
+          <div class="stat-label">API Uptime Reliability</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&lt;15ms</div>
+          <div class="stat-label">Model Query Latency</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">OpenAPI 3.0 Compliant</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">SDKs in 5</div>
+          <div class="stat-label">Native Languages</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="Documentation Sections">
+        <a href="#quickstart" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Quickstart
+        </a>
+        <a href="#sdks" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> Client SDKs
+        </a>
+        <a href="#architecture-docs" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture Docs
+        </a>
+        <a href="#security-compliance" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Security Specs
+        </a>
+      </nav>
+
+      <!-- PART 01: Quickstart & API Reference -->
+      <section id="quickstart" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — QUICKSTART &amp; APIS</span>
+          <h2 class="lifecycle-phase__title">REST &amp; gRPC API Reference Specs</h2>
+          <p class="lifecycle-phase__desc">High-concurrency model inference and vector retrieval endpoints with native TLS 1.3 encryption and OAuth2 bearer authentication.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — API SWAGGER INTERFACE]</span>
+            <img src="assets/images/ai/data-streams.png" alt="OpenAPI Swagger Interface">
+          </div>
+          <div>
+            <span class="subpage-badge">REST &amp; GRPC APIS</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">High-Throughput Model Inference API</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Stream model completions, vector embeddings, and autonomous agent tool calls via HTTP/2 REST or low-overhead gRPC streams.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Streaming SSE (Server-Sent Events) for real-time token delivery
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Automatic payload compression and rate-limiting headers
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">DEPLOYMENT GUIDE</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Helm Charts &amp; Kubernetes Operator</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Deploy NOVAIQ microservices inside your private AWS EKS, Azure AKS, or Google GKE cluster using declarative Helm values.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Horizontal Pod Autoscaling (HPA) configured for GPU utilization
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Air-gapped deployment values for zero external network calls
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — KUBERNETES DEPLOYMENT DIAGRAM]</span>
+            <img src="assets/images/capabilities/multiclouddeployment.png" alt="Kubernetes Helm Deployment">
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 02: Client SDKs & Libraries -->
+      <section id="sdks" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — CLIENT LIBRARIES</span>
+          <h2 class="lifecycle-phase__title">Official Client SDKs &amp; Packages</h2>
+          <p class="lifecycle-phase__desc">Idiomatic client libraries with built-in retry logic, exponential backoff, and strongly typed response schemas.</p>
+        </div>
+
+        <div class="cx-bento-grid">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — PYTHON SDK]</span>
+              <img src="assets/images/ai/ai-infrastructure.png" alt="Python SDK Documentation">
+            </div>
+            <h3>Python SDK (`novaiq-python`)</h3>
+            <p>`pip install novaiq`. Full async/await support, Pydantic model validation, and LangChain/LlamaIndex integration adapters.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — NODE SDK]</span>
+              <img src="assets/images/ai/data-streams.png" alt="TypeScript / Node.js SDK">
+            </div>
+            <h3>TypeScript / Node.js SDK</h3>
+            <p>`npm install @novaiq/sdk`. Zero-dependency TypeScript library with native fetch, WebStreams, and React Hooks integration.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — GO SDK]</span>
+              <img src="assets/images/capabilities/autonomousworkflowo.png" alt="Go Client Library">
+            </div>
+            <h3>Go Client Package (`go-novaiq`)</h3>
+            <p>`go get github.com/novaiq/sdk-go`. High-concurrency gRPC &amp; HTTP client tuned for microservice performance.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — JAVA SDK]</span>
+              <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="Java / Spring Boot SDK">
+            </div>
+            <h3>Java &amp; Spring Boot Starter</h3>
+            <p>Maven/Gradle artifact with reactive Spring WebClient support and automated Jackson serialization.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture & Security Docs -->
+      <section id="architecture-docs" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — TECHNICAL SPECIFICATIONS</span>
+          <h2 class="lifecycle-phase__title">System Code Examples &amp; Security Specs</h2>
+          <p class="lifecycle-phase__desc">Sample code snippet illustrating gRPC client initialization and streaming token reception.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — SECURITY ARCHITECTURE DIAGRAM]</span>
+            <img src="assets/images/capabilities/realtimecompilance.png" alt="Security Architecture Diagram">
+          </div>
+          <div>
+            <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 0.75rem;">// PYTHON INFERENCE INITIALIZATION CODE</div>
+              <pre style="margin: 0; color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; overflow-x: auto;">
+import novaiq
+
+client = novaiq.Client(
+    api_key="nq_live_84920491...",
+    environment="private_cloud"
+)
+
+response = await client.models.generate_stream(
+    model="novaiq-reasoning-v3",
+    prompt="Audit financial transaction ledger...",
+    temperature=0.2
+)
+
+async for chunk in response:
+    print(chunk.text, end="")
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">BUILD WITH NOVAIQ APIS</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Request Sandbox Developer API Keys</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Get access to our private cloud sandbox environment, postman collections, and dedicated developer support channel.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Request Sandbox API Keys &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

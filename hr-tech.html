@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRTech Software Engineering & AI Solutions — NOVAIQ</title>
+  <meta name="description" content="Build enterprise HRTech platforms, AI talent acquisition engines, workforce analytics, and automated payroll systems with NOVAIQ software engineering.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Azilen-Style Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">ENTERPRISE HRTECH PRACTICE</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">HRTech Software Engineering &amp; AI Solutions</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Architecting intelligent human capital platforms, autonomous talent matching engines, workforce analytics pipelines, and secure HRIS telemetry for global enterprises.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="contact.html" class="btn btn--primary">Schedule HRTech Briefing &rarr;</a>
+            <a href="#solutions" class="btn btn--secondary">Explore HR Solutions</a>
+          </div>
+        </div>        <!-- Hero Picture Visual Stage -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <img src="assets/images/industries/hrtech.jpg" alt="HRTech Platform Dashboard">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            Workforce AI Engine Active
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">+85%</div>
+            <div class="industry-floating-stat__lbl">Hiring Speed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">+85%</div>
+          <div class="stat-label">Faster Talent Acquisition</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">99.9%</div>
+          <div class="stat-label">Payroll Calculation Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4.2M+</div>
+          <div class="stat-label">Employee Profiles Processed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">SOC 2</div>
+          <div class="stat-label">Type II &amp; GDPR Compliant</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="HRTech Practice Sections">
+        <a href="#solutions" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Core Solutions
+        </a>
+        <a href="#capabilities" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> AI Capabilities
+        </a>
+        <a href="#architecture" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture
+        </a>
+        <a href="#impact" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Enterprise ROI
+        </a>
+      </nav>
+
+      <!-- PART 01: Core Domain Solutions (Visual Split Showcase 1) -->
+      <section id="solutions" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — DOMAIN ENGINEERING</span>
+          <h2 class="lifecycle-phase__title">Enterprise HRTech Platforms &amp; Software Solutions</h2>
+          <p class="lifecycle-phase__desc">Purpose-built software architectures engineered to modernize human capital management, talent pipelines, and workforce operations.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <img src="assets/images/industries/hrtech/aitalentaquisition.png" alt="AI Talent Acquisition Interface">
+          </div>
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 01</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">AI Talent Acquisition &amp; Matching Engine</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Automated resume parsing, vector-based skill taxonomy matching, and bias-sanitized candidate scoring engines that accelerate hiring velocity.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Vector embeddings for instant candidate-to-job profile matching
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Automated interview scheduling and candidate pipeline tracking
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                EEOC &amp; GDPR compliant bias sanitization audit trails
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 02</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Workforce Intelligence &amp; Predictive Analytics</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Predictive flight-risk modeling, attrition forecasting, compensation benchmarking, and real-time headcount planning dashboards.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Proactive retention scoring to identify top talent flight risk
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Real-time market compensation benchmarking data feeds
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="Workforce Intelligence and Predictive Analytics">
+          </div>
+        </div>
+
+        <!-- Bento Grid with Media Slots -->
+        <div class="cx-bento-grid" style="margin-top: 2rem;">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/hrtech/payrollandcompilance.png" alt="Automated Payroll Engine">
+            </div>
+            <h3>Automated Payroll &amp; Compliance</h3>
+            <p>Multi-jurisdiction tax calculation engines, automated benefit deduction processing, and real-time labor law audit logging.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/hrtech/employecopilot.png" alt="Employee Experience Copilot">
+            </div>
+            <h3>Employee Experience Copilots</h3>
+            <p>Self-service conversational HR copilots, automated onboarding workflows, and real-time organizational sentiment analytics.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 02: AI Capabilities & Integrations -->
+      <section id="capabilities" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — CAPABILITIES &amp; INTEGRATIONS</span>
+          <h2 class="lifecycle-phase__title">Seamless HRIS Integrations &amp; Technical Capabilities</h2>
+          <p class="lifecycle-phase__desc">Connecting disparate enterprise systems, legacy payroll software, and modern HCM platforms into a single intelligent operating layer.</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Universal HRIS &amp; ERP Connectors</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Bi-directional bi-sync integrations for Workday, SAP SuccessFactors, BambooHR, ADP, and Oracle HCM Cloud with zero schema drift.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Real-Time Performance Telemetry</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Continuous 360-degree feedback ingestion, OKR tracking pipelines, and automated performance appraisal summaries powered by fine-tuned LLMs.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Equal Employment &amp; DE&amp;I Governance</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Automated pay-equity audit tools, EEOC reporting generators, and algorithmic bias auditing to maintain strict regulatory compliance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture & Integration Pipeline -->
+      <section id="architecture" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — TECHNICAL PIPELINE</span>
+          <h2 class="lifecycle-phase__title">Enterprise HRTech Reference Architecture</h2>
+          <p class="lifecycle-phase__desc">Air-gapped data processing pipelines designed for zero data leaks, encrypted profile storage, and sub-100ms API query performance.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame" style="padding: 0; overflow: hidden; background: color-mix(in oklch, var(--color-bg-secondary), var(--color-surface) 80%); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 16px); box-shadow: var(--shadow-card, 0 12px 30px rgba(0,0,0,0.12));">
+            <svg viewBox="0 0 800 340" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%;">
+              <style>
+                .hr-flow-line { stroke-dasharray: 8, 8; animation: flowDash 2.5s linear infinite; }
+                .hr-flow-line-rev { stroke-dasharray: 8, 8; animation: flowDashRev 3s linear infinite; }
+                .hr-node-glow { animation: nodeGlowPulse 3s ease-in-out infinite; }
+                .hr-particle { animation: floatParticle 3s ease-in-out infinite; }
+                @keyframes flowDash { to { stroke-dashoffset: -32; } }
+                @keyframes flowDashRev { to { stroke-dashoffset: 32; } }
+                @keyframes nodeGlowPulse { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+                @keyframes floatParticle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+              </style>
+              <defs>
+                <linearGradient id="hr-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="hr-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="hr-grad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#ec4899" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="hr-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Subtle Background Grid -->
+              <pattern id="hr-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--color-border)" stroke-width="0.75" opacity="0.3"/>
+              </pattern>
+              <rect width="800" height="340" fill="url(#hr-grid)"/>
+
+              <!-- Connecting Animated Streams -->
+              <!-- Input 1 -> Core Engine -->
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="url(#hr-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="hr-flow-line" opacity="0.9"/>
+
+              <!-- Input 2 -> Core Engine -->
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="url(#hr-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="hr-flow-line-rev" opacity="0.9"/>
+
+              <!-- Core Engine -> Output 1 -->
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="url(#hr-grad-2)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="#ffffff" stroke-width="2" fill="none" class="hr-flow-line" opacity="0.9"/>
+
+              <!-- Core Engine -> Output 2 -->
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="url(#hr-grad-3)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="#ffffff" stroke-width="2" fill="none" class="hr-flow-line-rev" opacity="0.9"/>
+
+              <!-- Stage 1 Nodes (Left Data Ingestion) -->
+              <!-- Node A: ATS & Resume Streams -->
+              <g transform="translate(40, 60)" filter="url(#hr-shadow)" class="hr-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="var(--color-accent-strong)" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, var(--color-accent-strong), transparent 85%)"/>
+                <path d="M22 30h12M28 24v12" stroke="var(--color-accent-strong)" stroke-width="2" stroke-linecap="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">ATS Pools</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Resume Ingest</text>
+              </g>
+
+              <!-- Node B: HRIS Telemetry -->
+              <g transform="translate(40, 220)" filter="url(#hr-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#6366f1" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #6366f1, transparent 85%)"/>
+                <rect x="22" y="24" width="12" height="12" rx="3" stroke="#6366f1" stroke-width="1.8"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">HRIS Sync</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Workday / SAP</text>
+              </g>
+
+              <!-- Central AI Core Engine (Center Stage) -->
+              <g transform="translate(340, 120)" filter="url(#hr-shadow)">
+                <rect width="140" height="100" rx="16" fill="var(--color-bg-primary)" stroke="url(#hr-grad-2)" stroke-width="2.2"/>
+                <circle cx="70" cy="38" r="22" fill="url(#hr-grad-1)" class="hr-node-glow"/>
+                <path d="M63 38l5 5 10-10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="70" y="74" fill="var(--color-text-primary)" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif">AI MATCHING CORE</text>
+                <text x="70" y="88" fill="var(--color-accent-strong)" font-size="10" font-weight="600" text-anchor="middle" font-family="sans-serif">&lt;100ms Vector Search</text>
+              </g>
+
+              <!-- Stage 3 Nodes (Right Action & Analytics Outputs) -->
+              <!-- Output A: Talent Scoring & Shortlist -->
+              <g transform="translate(620, 60)" filter="url(#hr-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#8b5cf6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #8b5cf6, transparent 85%)"/>
+                <path d="M22 34l4-8 4 4 4-6" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Ranked List</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Bias-Free Score</text>
+              </g>
+
+              <!-- Output B: Real-Time HR Dashboards -->
+              <g transform="translate(620, 220)" filter="url(#hr-shadow)" class="hr-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#ec4899" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #ec4899, transparent 85%)"/>
+                <circle cx="28" cy="30" r="6" stroke="#ec4899" stroke-width="1.8"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">HR Analytics</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Live Dashboard</text>
+              </g>
+
+              <!-- Floating Live Signal Pulses -->
+              <circle cx="270" cy="130" r="4" fill="#3b82f6"/>
+              <circle cx="530" cy="130" r="4" fill="#8b5cf6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 1rem;">// ARCHITECTURE INGESTION &amp; AI PIPELINE</div>
+              <div style="display: grid; gap: 0.85rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                <div><strong style="color: var(--color-text-primary);">[1. Ingestion]</strong> Workday API, Slack HR bots &amp; ATS candidate pools.</div>
+                <div><strong style="color: var(--color-text-primary);">[2. Sanitization]</strong> PII obfuscation &amp; SOC 2 AES-256 field encryption.</div>
+                <div><strong style="color: var(--color-text-primary);">[3. AI Enrichment]</strong> Fine-tuned model evaluates skills &amp; compensation.</div>
+                <div><strong style="color: var(--color-text-primary);">[4. Output &amp; Action]</strong> Slack notification, SAP sync &amp; executive reports.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 04: ROI Impact & Security -->
+      <section id="impact" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 04 — ENTERPRISE IMPACT</span>
+          <h2 class="lifecycle-phase__title">Measurable Business Outcomes &amp; Security</h2>
+          <p class="lifecycle-phase__desc">Transforming HR from an administrative overhead center into a strategic, data-driven growth engine.</p>
+        </div>
+
+        <div class="ta-perf-bento">
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">65%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Reduction in HR Admin Time</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Automate repetitive employee ticketing, document verification, and leave requests.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">3.4x</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Internal Mobility Retention</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Proactively identify and recommend internal promotion paths for high-performing talent.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">100%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Air-Gapped Privacy</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Deploy HR models inside your private cloud boundary with guaranteed zero model training on your data.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">BUILD YOUR HRTECH VISION WITH NOVAIQ</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Talk with an HRTech Solutions Architect</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule a technical consultation to design custom HCM platforms, workforce analytics engines, or automated HRIS integrations.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Request HRTech Architecture Briefing &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

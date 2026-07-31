@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise AI Case Studies & Customer ROI Stories — NOVAIQ</title>
+  <meta name="description" content="Explore real-world enterprise AI case studies, customer ROI metrics, and software engineering success stories from NOVAIQ deployments.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">ENTERPRISE CASE STUDIES &amp; ROI IMPACT</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">Proven Enterprise Transformation Success Stories</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Real-world case studies demonstrating how Fortune 500 enterprises and hyper-growth scaleups accelerate engineering velocity, eliminate manual overhead, and secure production AI with NOVAIQ.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="#fintech-case" class="btn btn--primary">View Flagship Case Study &rarr;</a>
+            <a href="#retail-case" class="btn btn--secondary">Browse Industry Stories</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage (Image Placeholder) -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — GLOBAL BANKING CASE STUDY DASHBOARD]</span>
+            <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="Global Banking Fraud Detection Case Study">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            Tier-1 Bank Transformation
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">$42M</div>
+            <div class="industry-floating-stat__lbl">Annual Savings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">$140M+</div>
+          <div class="stat-label">Total Client Savings Generated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">99.99%</div>
+          <div class="stat-label">Production SLA Uptime</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">85%</div>
+          <div class="stat-label">Average Processing Speedup</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">SOC 2 Type II Audited</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="Case Study Sections">
+        <a href="#fintech-case" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> FinTech Case Study
+        </a>
+        <a href="#manufacturing-case" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> Manufacturing
+        </a>
+        <a href="#retail-case" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Retail &amp; E-Commerce
+        </a>
+        <a href="#insurtech-case" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> InsurTech
+        </a>
+      </nav>
+
+      <!-- PART 01: Flagship FinTech Case Study -->
+      <section id="fintech-case" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — FINTECH SUCCESS STORY</span>
+          <h2 class="lifecycle-phase__title">Global Neo-Bank Reduces Fraud Latency to &lt;4ms</h2>
+          <p class="lifecycle-phase__desc">How a leading global payment processor scaled real-time transaction screening across 50,000+ TPS with zero false positive spikes.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — FINTECH SYSTEM ARCHITECTURE DASHBOARD]</span>
+            <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="FinTech Real-Time Fraud Platform">
+          </div>
+          <div>
+            <span class="subpage-badge">FINANCIAL SERVICES</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Sub-Millisecond Fraud Screening for $12B+ Annual Volume</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">By replacing legacy rule engines with TensorRT-optimized GPU inference models, the client eliminated $42M in annual fraud losses while dropping false positive customer declines by 94%.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Evaluates 60-second window transaction velocity in &lt;4ms
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Zero-downtime active-active deployment across 3 AWS regions
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 02: Manufacturing Industry 4.0 Case Study -->
+      <section id="manufacturing-case" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — MANUFACTURING SUCCESS STORY</span>
+          <h2 class="lifecycle-phase__title">Automotive OEM Cuts Assembly Line Scrap by 42%</h2>
+          <p class="lifecycle-phase__desc">Deploying NVIDIA Jetson edge AI vision models to inspect body-panel welds at 1,000 frames per second.</p>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">SMART FACTORY INDUSTRY 4.0</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Edge Computer Vision Quality Inspection</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Automating sub-surface micro-crack detection directly on conveyor lines enabled instant pneumatic rejection of defective parts before final vehicle painting.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                99.4% first-pass defect detection accuracy
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Bi-directional SAP ERP maintenance work-order integration
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — SMART FACTORY EDGE VISION]</span>
+            <img src="assets/images/capabilities/autonomousworkflowo.png" alt="Smart Factory Computer Vision Inspection">
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Industry Success Stories Grid -->
+      <section id="retail-case" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — MORE IMPACT STORIES</span>
+          <h2 class="lifecycle-phase__title">Enterprise ROI Across Core Industries</h2>
+          <p class="lifecycle-phase__desc">Explore measurable business impact delivered across retail, insurance, clean energy, and human capital platforms.</p>
+        </div>
+
+        <div class="cx-bento-grid">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — RETAIL CASE STUDY]</span>
+              <img src="assets/images/capabilities/adaptivedemand.png" alt="Retail Demand Forecasting Case Study">
+            </div>
+            <h3>Retail: 92% Demand Forecast Accuracy</h3>
+            <p>Global e-commerce brand reduced warehouse holding costs by 35% using time-series AI replenishment models.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — INSURTECH CASE STUDY]</span>
+              <img src="assets/images/capabilities/realtimecompilance.png" alt="InsurTech Automated Claims Case Study">
+            </div>
+            <h3>InsurTech: 75% Faster Claims Settlement</h3>
+            <p>P&amp;C carrier automated First Notice of Loss (FNOL) processing with zero-touch approval for 88% of routine claims.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — CLEANTECH CASE STUDY]</span>
+              <img src="assets/images/capabilities/multiclouddeployment.png" alt="CleanTech Smart Grid Case Study">
+            </div>
+            <h3>CleanTech: 4.2GW Grid Dispatch</h3>
+            <p>Energy operator optimized battery BESS storage discharge to eliminate $18M in peak grid congestion penalties.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — HRTECH CASE STUDY]</span>
+              <img src="assets/images/ai/ai-dashboard.png" alt="HRTech Talent Acquisition Case Study">
+            </div>
+            <h3>HRTech: 85% Faster Talent Matching</h3>
+            <p>Global enterprise automated resume parsing and internal mobility recommendations for 4.2M+ employee profiles.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">ACHIEVE MEASURABLE ENTERPRISE ROI</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Design Your Custom Transformation Roadmap</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule an executive session with our engineering leads to benchmark your current systems and estimate potential ROI.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Schedule ROI &amp; Architecture Briefing &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

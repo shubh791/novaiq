@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Experience Engineering — NOVAIQ</title>
+  <meta name="description" content="Transform digital customer touchpoints with NOVAIQ Customer Experience Engineering. UI/UX design systems, omnichannel integration, real-time personalization engines, and design thinking.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+</head>
+<body>
+  
+  <!-- Site Header -->
+  <header class="site-header">
+    <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle">
+    <div class="container">
+      <nav class="site-header__nav" aria-label="Primary">
+
+        <!-- Logo lockup -->
+        <a class="site-header__logo" href="index.html" aria-label="NOVAIQ home">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="18" r="9" fill="none" stroke="var(--color-accent-strong)" stroke-width="2"></circle>
+            <circle cx="22" cy="10" r="4" fill="var(--color-accent)"></circle>
+          </svg>
+          <span class="site-header__logo-text">
+            <span class="site-header__wordmark">NOVAIQ</span>
+            <span class="site-header__tagline">Engineering Enterprise Intelligence</span>
+          </span>
+        </a>
+
+        <!-- Primary nav links -->
+        <ul class="site-header__links">
+          <li class="product-engineering-nav" data-menu="product-engineering">
+            <a id="product-engineering-trigger" href="#" class="product-engineering-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="product-engineering-menu">Product Engineering <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <section id="product-engineering-menu" class="product-engineering-menu" aria-label="Product Engineering services">
+              <div class="product-engineering-menu__rail" role="tablist" aria-label="Product Engineering categories">
+                <span class="product-engineering-menu__eyebrow">Product Engineering</span>
+                <button class="product-engineering-menu__category is-active" type="button" role="tab" aria-selected="true" data-product-category="lifecycle">Product Lifecycle <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="experience">Customer Experience <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="testing">Test Automation <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="modernization">Application Modernization <span aria-hidden="true">→</span></button>
+                <button class="product-engineering-menu__category" type="button" role="tab" aria-selected="false" data-product-category="enterprise">Enterprise App <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="product-engineering-menu__content">
+                <div class="product-engineering-menu__panel is-active" data-product-panel="lifecycle">
+                  <div class="product-engineering-menu__grid">
+                    <a href="product-lifecycle.html#planninganddesign"><strong>Product Planning &amp; Design</strong><span>Build future-ready software products with comprehensive planning and design.</span></a>
+                    <a href="product-lifecycle.html#developmenttesting"><strong>Product Development &amp; Testing</strong><span>From concept to launch, develop and test products with precision.</span></a>
+                    <a href="product-lifecycle.html#deploymentrelease"><strong>Product Deployment &amp; Release</strong><span>Accelerate time-to-market through reliable deployment and release strategies.</span></a>
+                    <a href="product-lifecycle.html#maintenanceoptimization"><strong>Product Maintenance &amp; Optimization</strong><span>Improve product performance, stability, and scalability over time.</span></a>
+                  </div>
+                </div>
+                <div class="product-engineering-menu__panel" data-product-panel="experience">
+                  <div class="product-engineering-menu__grid">
+                    <a href="customer-experience.html#uiux"><strong>UI/UX Engineering</strong><span>Create precise, accessible product experiences.</span></a>
+                    <a href="customer-experience.html#omnichannel"><strong>Omnichannel Integration</strong><span>Connect every customer touchpoint.</span></a>
+                    <a href="customer-experience.html#personalization"><strong>Personalization Engines</strong><span>Make each interaction more relevant.</span></a>
+                    <a href="customer-experience.html#designthinking"><strong>Design Thinking</strong><span>Turn customer insight into outcomes.</span></a>
+                  </div>
+                </div>
+                <div class="product-engineering-menu__panel" data-product-panel="testing">
+                  <div class="product-engineering-menu__grid">
+                    <a href="test-automation.html#functional"><strong>Functional Testing</strong><span>Validate every essential product journey.</span></a>
+                    <a href="test-automation.html#integration"><strong>Integration Testing</strong><span>Assure dependable system connections.</span></a>
+                    <a href="test-automation.html#regression"><strong>Regression Testing</strong><span>Protect quality through each release.</span></a>
+                    <a href="test-automation.html#performance"><strong>Performance Testing</strong><span>Prove resilience under real demand.</span></a>
+                  </div>
+                </div>
+                <div class="product-engineering-menu__panel" data-product-panel="modernization">
+                  <div class="product-engineering-menu__grid">
+                    <a href="application-modernization.html#rearchitecture"><strong>Product Re-architecture</strong><span>Renew platforms for future scale.</span></a>
+                    <a href="application-modernization.html#cloudmigration"><strong>Cloud Migration</strong><span>Move workloads with confidence.</span></a>
+                    <a href="application-modernization.html#integrations"><strong>Enterprise Integrations</strong><span>Unify the systems your teams rely on.</span></a>
+                    <a href="application-modernization.html#uxmodernization"><strong>UX Modernization</strong><span>Bring clarity to complex workflows.</span></a>
+                  </div>
+                </div>
+                <div class="product-engineering-menu__panel" data-product-panel="enterprise">
+                  <div class="product-engineering-menu__grid">
+                    <a href="enterprise-app.html#nativeapp"><strong>Native Application Development</strong><span>Build high-performance mobile experiences.</span></a>
+                    <a href="enterprise-app.html#crossplatform"><strong>Cross-Platform Applications</strong><span>Deliver consistently across devices.</span></a>
+                    <a href="enterprise-app.html#pwa"><strong>Progressive Web Applications</strong><span>Bring app-like performance to the web.</span></a>
+                    <a href="enterprise-app.html#mobility"><strong>Enterprise Mobility</strong><span>Enable secure work wherever it happens.</span></a>
+                  </div>
+                </div>
+                <p class="product-engineering-menu__signature">&ldquo;Product engineering: End-to-end lifecycle for global enterprise scale.&rdquo;</p>
+              </div>
+            </section>
+          </li>
+
+          <!-- Independent Data & AI mega menu -->
+          <li class="data-ai-nav" data-menu="data-ai">
+            <a id="data-ai-trigger" href="#" class="data-ai-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="data-ai-menu">Data &amp; AI <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <section id="data-ai-menu" class="data-ai-menu" aria-label="Data and AI services">
+              <div class="data-ai-menu__rail" role="tablist" aria-label="Data and AI categories">
+                <span class="data-ai-menu__eyebrow">Data &amp; AI</span>
+                <button class="data-ai-menu__category is-active" type="button" role="tab" aria-selected="true" data-data-ai-category="agents">AI Agents Development <span aria-hidden="true">→</span></button>
+                <button class="data-ai-menu__category" type="button" role="tab" aria-selected="false" data-data-ai-category="development">AI Development <span aria-hidden="true">→</span></button>
+                <button class="data-ai-menu__category" type="button" role="tab" aria-selected="false" data-data-ai-category="mlops">MLOps <span aria-hidden="true">→</span></button>
+                <button class="data-ai-menu__category" type="button" role="tab" aria-selected="false" data-data-ai-category="data">Data Engineering <span aria-hidden="true">→</span></button>
+                <div class="data-ai-menu__illustration" aria-hidden="true">
+                  <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="22" fill="#5c3a1e"/>
+                    <circle cx="60" cy="60" r="18" fill="#3d2411" stroke="#e59819" stroke-width="2"/>
+                    <g fill="#ffc107">
+                      <ellipse cx="60" cy="22" rx="7" ry="18"/>
+                      <ellipse cx="60" cy="98" rx="7" ry="18"/>
+                      <ellipse cx="22" cy="60" rx="18" ry="7"/>
+                      <ellipse cx="98" cy="60" rx="18" ry="7"/>
+                      <ellipse cx="33" cy="33" rx="8" ry="18" transform="rotate(-45 33 33)"/>
+                      <ellipse cx="87" cy="87" rx="8" ry="18" transform="rotate(-45 87 87)"/>
+                      <ellipse cx="87" cy="33" rx="8" ry="18" transform="rotate(45 87 33)"/>
+                      <ellipse cx="33" cy="87" rx="8" ry="18" transform="rotate(45 33 87)"/>
+                    </g>
+                    <g fill="#ff9800">
+                      <ellipse cx="60" cy="26" rx="5" ry="14"/>
+                      <ellipse cx="60" cy="94" rx="5" ry="14"/>
+                      <ellipse cx="26" cy="60" rx="14" ry="5"/>
+                      <ellipse cx="94" cy="60" rx="14" ry="5"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="data-ai-menu__content">
+                <div class="data-ai-menu__panel is-active" data-data-ai-panel="agents"><div class="data-ai-menu__grid"><a href="ai-agents-development.html"><strong>AI Agents Consulting</strong><span>Strategic Guidance To Design, Plan, And Deploy AI Agents.</span></a><a href="ai-agents-development.html"><strong>Conversational AI Development</strong><span>Build Smart, Human-Like Conversational Experiences.</span></a><a href="ai-agents-development.html"><strong>AI Agent Integration</strong><span>Embed Autonomous AI Agents Into Your Existing Systems .</span></a><a href="ai-agents-development.html"><strong>Agent As A Service</strong><span>Ready-To-Deploy AI Agents Without The Complexity Of Building.</span></a></div></div>
+                <div class="data-ai-menu__panel" data-data-ai-panel="development"><div class="data-ai-menu__grid"><a href="ai-development.html"><strong>Enterprise AI Solutions</strong><span>Build AI systems around operational goals.</span></a><a href="ai-development.html"><strong>Deep Learning Systems</strong><span>Develop models for complex enterprise signals.</span></a><a href="ai-development.html"><strong>Data Science</strong><span>Turn data into measurable decisions.</span></a><a href="ai-development.html"><strong>Computer Vision</strong><span>Apply visual intelligence where it matters.</span></a></div></div>
+                <div class="data-ai-menu__panel" data-data-ai-panel="mlops"><div class="data-ai-menu__grid"><a href="mlops.html"><strong>Automated Model Deployment</strong><span>Release validated models with control.</span></a><a href="mlops.html"><strong>Model Monitoring</strong><span>Track quality, drift, and reliability.</span></a><a href="mlops.html"><strong>Infrastructure Management</strong><span>Operate efficient AI infrastructure.</span></a><a href="mlops.html"><strong>Model Governance &amp; Compliance</strong><span>Keep model use explainable and governed.</span></a></div></div>
+                <div class="data-ai-menu__panel" data-data-ai-panel="data"><div class="data-ai-menu__grid"><a href="data-engineering.html"><strong>Data Strategy &amp; Architecture</strong><span>Design foundations for trusted intelligence.</span></a><a href="data-engineering.html"><strong>DataOps</strong><span>Deliver reliable data products continuously.</span></a><a href="data-engineering.html"><strong>Data Analytics &amp; Visualization</strong><span>Make insight accessible to decision makers.</span></a><a href="data-engineering.html"><strong>Data Security</strong><span>Protect information across every layer.</span></a></div></div>
+                <p class="data-ai-menu__signature">&ldquo;Data &amp; AI - your Sunflower to resilience and growth.&rdquo;</p>
+              </div>
+            </section>
+          </li>
+
+          <li class="enterprise-practices-nav" data-menu="enterprise-practices">
+            <a id="enterprise-practices-trigger" href="#" class="enterprise-practices-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="enterprise-practices-menu">Enterprise Practices <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <section id="enterprise-practices-menu" class="enterprise-practices-menu" aria-label="Enterprise Practices services">
+              <div class="enterprise-practices-menu__rail" role="tablist">
+                <span class="enterprise-practices-menu__eyebrow">Enterprise Practices</span>
+                <button class="enterprise-practices-menu__category is-active" type="button" data-practices-category="gen">Gen AI <span>→</span></button>
+                <button class="enterprise-practices-menu__category" type="button" data-practices-category="iot">IoT <span>→</span></button>
+                <button class="enterprise-practices-menu__category" type="button" data-practices-category="blockchain">Blockchain <span>→</span></button>
+                <button class="enterprise-practices-menu__category" type="button" data-practices-category="implementation">Implementation <span>→</span></button>
+                <button class="enterprise-practices-menu__category" type="button" data-practices-category="nvidia">Nvidia <span>→</span></button>
+                <div class="enterprise-practices-menu__illustration" aria-hidden="true">
+                  <svg width="110" height="90" viewBox="0 0 120 100" fill="none">
+                    <path d="M10 90 L45 25 L65 60 L80 40 L110 90 Z" fill="color-mix(in oklch, var(--color-accent-soft), transparent 40%)" stroke="var(--color-accent-strong)" stroke-width="2"/>
+                    <path d="M45 25 L55 45 M80 40 L88 58" stroke="var(--color-accent-strong)" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="enterprise-practices-menu__content"><div class="enterprise-practices-menu__panel is-active" data-practices-panel="gen"><div class="enterprise-practices-menu__grid"><a href="enterprise-practices.html#gen"><strong>Gen AI Models Design</strong><span>Unlock New Possibilities With Custom-Built Generative AI Models.</span></a><a href="enterprise-practices.html#gen"><strong>Gen AI Integrations</strong><span>Add Next-Gen Intelligence To Your Product Through Generative AI Integrations.</span></a><a href="enterprise-practices.html#gen"><strong>Gen AI Audit And Maintenance</strong><span>Sustained GenAI Models Accuracy Through AI Audit Cycles.</span></a><a href="enterprise-practices.html#gen"><strong>Gen AI Model Deployment</strong><span>Bring Generative AI Models To Life Instantly With Smooth Deployment.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="iot"><div class="enterprise-practices-menu__grid"><a href="enterprise-practices.html#iot"><strong>IoT Consulting &amp; Audit</strong><span>Plan trusted connected ecosystems.</span></a><a href="enterprise-practices.html#iot"><strong>Industrial IoT Solutions</strong><span>Modernize operational environments.</span></a><a href="enterprise-practices.html#iot"><strong>IoT Data Analytics</strong><span>Turn device signals into insight.</span></a><a href="enterprise-practices.html#iot"><strong>IoT Managed Services</strong><span>Operate reliable connected systems.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="blockchain"><div class="enterprise-practices-menu__grid"><a href="enterprise-practices.html#blockchain"><strong>Blockchain Strategy</strong><span>Identify durable decentralized opportunities.</span></a><a href="enterprise-practices.html#blockchain"><strong>Decentralized Application Development</strong><span>Build secure distributed applications.</span></a><a href="enterprise-practices.html#blockchain"><strong>Smart Contract Engineering</strong><span>Automate trusted transactions.</span></a><a href="enterprise-practices.html#blockchain"><strong>Digital Wallet Services</strong><span>Enable secure digital asset access.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="implementation"><div class="enterprise-practices-menu__grid"><a href="enterprise-practices.html#implementation"><strong>Enterprise Platform Implementation</strong><span>Launch platforms with clarity.</span></a><a href="enterprise-practices.html#implementation"><strong>Workflow Integration</strong><span>Connect work across core systems.</span></a><a href="enterprise-practices.html#implementation"><strong>Process Modernization</strong><span>Improve how teams operate.</span></a><a href="enterprise-practices.html#implementation"><strong>Managed Enterprise Support</strong><span>Maintain progress after launch.</span></a></div></div><div class="enterprise-practices-menu__panel" data-practices-panel="nvidia"><div class="enterprise-practices-menu__grid"><a href="enterprise-practices.html#nvidia"><strong>Nvidia AI Migration</strong><span>Move workloads with confidence.</span></a><a href="enterprise-practices.html#nvidia"><strong>Nvidia Consulting Services</strong><span>Plan accelerated AI platforms.</span></a><a href="enterprise-practices.html#nvidia"><strong>Accelerated AI Infrastructure</strong><span>Build scalable compute foundations.</span></a><a href="enterprise-practices.html#nvidia"><strong>GPU Workload Optimization</strong><span>Get more from AI resources.</span></a></div></div><p class="enterprise-practices-menu__signature">&ldquo;Enterprise practices: Firmly rooted in innovation, like a Mound.&rdquo;</p></div></section>
+          </li>
+
+          <li class="industries-nav" data-menu="industries">
+            <a id="industries-trigger" href="#" class="industries-nav__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="industries-menu">
+              Industries 
+              <svg class="site-header__dropdown-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <section id="industries-menu" class="industries-menu" aria-label="Industries">
+              <div class="industries-menu__grid">
+                <a href="contact.html" class="industries-menu__card">
+                  <div class="industries-menu__card-img"><img src="assets/images/capabilities/autonomousworkflowo.png" alt="HRTech software engineering"></div>
+                  <div class="industries-menu__card-content"><h4>HRTech</h4><p>Empowering HR Transformations And HR Product Visions With Innovative Software Solutions.</p></div>
+                </a>
+                <a href="contact.html" class="industries-menu__card">
+                  <div class="industries-menu__card-img"><img src="assets/images/capabilities/predectiveriskmodeling.png" alt="FinTech software engineering"></div>
+                  <div class="industries-menu__card-content"><h4>FinTech</h4><p>Building Secure And Agile Software Solutions For The Future Of Finance With Unmatched Scalability.</p></div>
+                </a>
+                <a href="contact.html" class="industries-menu__card">
+                  <div class="industries-menu__card-img"><img src="assets/images/capabilities/adaptivedemand.png" alt="RetailTech software engineering"></div>
+                  <div class="industries-menu__card-content"><h4>RetailTech</h4><p>Driving Retail Success Through Agile, Customer-Focused Technology Solutions.</p></div>
+                </a>
+                <a href="contact.html" class="industries-menu__card">
+                  <div class="industries-menu__card-img"><img src="assets/images/capabilities/realtimecompilance.png" alt="InsurTech software engineering"></div>
+                  <div class="industries-menu__card-content"><h4>InsurTech</h4><p>Modernizing Insurance With Agile Technology To Optimize Risk Assessment &amp; Claims.</p></div>
+                </a>
+                <a href="contact.html" class="industries-menu__card">
+                  <div class="industries-menu__card-img"><img src="assets/images/capabilities/multiclouddeployment.png" alt="CleanTech software engineering"></div>
+                  <div class="industries-menu__card-content"><h4>CleanTech</h4><p>Leading The Way In Sustainability With Software That Powers Clean Energy Solutions.</p></div>
+                </a>
+                <a href="contact.html" class="industries-menu__card">
+                  <div class="industries-menu__card-img"><img src="assets/images/capabilities/autonomousworkflowo.png" alt="Manufacturing software engineering"></div>
+                  <div class="industries-menu__card-content"><h4>Manufacturing</h4><p>Optimizing Production Workflows With Intelligent Software That Drives Operational Success.</p></div>
+                </a>
+              </div>
+            </section>
+          </li>
+        </ul>
+
+        <div class="site-header__actions">
+          <a href="contact.html" class="btn btn--primary btn--compact site-header__contact">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- Sticky Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="Customer Experience Disciplines">
+        <a href="#uiux" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> UI/UX Engineering
+        </a>
+        <a href="#omnichannel" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> Omnichannel Integration
+        </a>
+        <a href="#personalization" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Personalization Engines
+        </a>
+        <a href="#designthinking" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Design Thinking &amp; Strategy
+        </a>
+      </nav>
+
+      <!-- SECTION 01: UI/UX Engineering — Design System Split Canvas -->
+      <section id="uiux" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">DISCIPLINE 01 — VISUAL &amp; INTERACTION DESIGN</span>
+          <h2 class="lifecycle-phase__title">UI/UX Engineering &amp; Design Systems</h2>
+          <p class="lifecycle-phase__desc">Crafting precise, accessible, and high-performance digital interfaces engineered for maximum user engagement and operational clarity.</p>
+        </div>
+
+        <div class="cx-split-canvas">
+          
+          <!-- Left Preview Panel -->
+          <div class="cx-preview-panel">
+            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-accent-strong); letter-spacing: var(--ls-label-md); text-transform: uppercase;">DESIGN SYSTEM ENGINE</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: var(--fw-bold); margin: 0.5rem 0 0.85rem; color: var(--color-text-primary);">Atomic Token Architecture</h3>
+            <p style="font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55; margin: 0;">Our component libraries utilize perceptual OKLCH color spaces, WCAG 2.1 AA contrast compliance, and sub-millisecond DOM render updates.</p>
+            
+            <div class="cx-swatch-row">
+              <div class="cx-swatch" style="background: var(--color-accent-strong);">PRIMARY</div>
+              <div class="cx-swatch" style="background: var(--color-glow-strong);">CYAN</div>
+              <div class="cx-swatch" style="background: var(--color-glow-violet);">VIOLET</div>
+            </div>
+          </div>
+
+          <!-- Right Feature Stack -->
+          <div class="cx-feature-stack">
+            <div class="cx-stack-item">
+              <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Enterprise Design Tokens &amp; Figma Sync</h4>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Synchronized design token pipelines keeping Figma component libraries aligned 1:1 with production CSS token variables.</p>
+            </div>
+
+            <div class="cx-stack-item">
+              <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">WCAG 2.1 AA Accessibility Standards</h4>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Enforced 4.5:1 text contrast ratios, complete keyboard focus management, and native screen reader VoiceOver/NVDA landmarks.</p>
+            </div>
+
+            <div class="cx-stack-item">
+              <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">High-Density Data Visualization Dashboards</h4>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Real-time chart streaming, customizable grid widgets, and zero-latency executive command center layouts.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 02: Omnichannel Integration — Connected Pipeline Flow -->
+      <section id="omnichannel" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">DISCIPLINE 02 — UNIFIED TOUCHPOINTS</span>
+          <h2 class="lifecycle-phase__title">Omnichannel Customer Integration</h2>
+          <p class="lifecycle-phase__desc">Connecting web, mobile, self-service portals, and support touchpoints into a unified, zero-friction customer experience.</p>
+        </div>
+
+        <div class="cx-pipeline-flow">
+          <div class="cx-flow-node">
+            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-accent-strong);">NODE 01</span>
+            <h4 style="margin: 0.5rem 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Web &amp; Mobile UI</h4>
+            <p style="margin: 0; font-size: 0.8rem; color: var(--color-text-secondary);">Cross-device client touchpoints</p>
+          </div>
+
+          <div class="cx-flow-node">
+            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-accent-strong);">NODE 02</span>
+            <h4 style="margin: 0.5rem 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Event Stream</h4>
+            <p style="margin: 0; font-size: 0.8rem; color: var(--color-text-secondary);">Kafka / NATS sub-ms ingestion</p>
+          </div>
+
+          <div class="cx-flow-node">
+            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-accent-strong);">NODE 03</span>
+            <h4 style="margin: 0.5rem 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Federated API</h4>
+            <p style="margin: 0; font-size: 0.8rem; color: var(--color-text-secondary);">GraphQL schema gateway</p>
+          </div>
+
+          <div class="cx-flow-node">
+            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-accent-strong);">NODE 04</span>
+            <h4 style="margin: 0.5rem 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Enterprise ERP</h4>
+            <p style="margin: 0; font-size: 0.8rem; color: var(--color-text-secondary);">Unified customer master record</p>
+          </div>
+        </div>
+
+        <div style="padding: 1.5rem; border-radius: var(--radius-lg); background: color-mix(in oklch, var(--color-glass-strong), transparent 10%); border: 1px solid var(--color-border);">
+          <h4 style="margin: 0 0 0.5rem; font-family: var(--font-heading); color: var(--color-text-primary);">Persistent Cross-Channel Session Context</h4>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6;">Trace customer intent, pending transactions, and service history seamlessly across desktop browsers, mobile native apps, email alerts, and live agent helpdesks without user session loss.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 03: Personalization Engines — Bento Box Grid -->
+      <section id="personalization" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">DISCIPLINE 03 — CONTEXTUAL RELEVANCE</span>
+          <h2 class="lifecycle-phase__title">Real-Time Personalization Engines</h2>
+          <p class="lifecycle-phase__desc">Delivering tailored product recommendations, dynamic content modules, and context-aware user flows driven by machine learning.</p>
+        </div>
+
+        <div class="cx-bento-grid">
+          
+          <div class="cx-bento-card cx-bento-card--large">
+            <div class="cx-bento-stat">&lt;18ms</div>
+            <h3 style="margin: 0 0 0.5rem; font-family: var(--font-heading); color: var(--color-text-primary);">Real-Time Recommendation Inference</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Sub-20 millisecond recommendation algorithms analyzing live user telemetry and historical affinity to suggest relevant next best actions.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <h4 style="margin: 0 0 0.5rem; font-family: var(--font-heading); color: var(--color-text-primary);">Micro-Segment Targeting</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.5;">Automated assignment into dynamic behavioral clusters to personalize navigation and CTA triggers.</p>
+          </div>
+
+          <div class="cx-bento-card cx-bento-card--wide">
+            <h4 style="margin: 0 0 0.5rem; font-family: var(--font-heading); color: var(--color-text-primary);">Privacy-Preserving Edge Personalization</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Execute ML models on edge nodes or client-side without harvesting sensitive customer PII, maintaining 100% GDPR &amp; CCPA compliance.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 04: Design Thinking & Strategy — Progressive Discovery Timeline -->
+      <section id="designthinking" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">DISCIPLINE 04 — STRATEGY &amp; METHODOLOGY</span>
+          <h2 class="lifecycle-phase__title">Design Thinking &amp; Product Strategy</h2>
+          <p class="lifecycle-phase__desc">Transforming complex enterprise challenges into clear, measurable product outcomes through structured design research and iterative validation.</p>
+        </div>
+
+        <div class="cx-timeline-list">
+          
+          <div class="cx-timeline-step" data-step="01">
+            <h3 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Human-Centric Discovery &amp; Persona Mapping</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Collaborative discovery sessions mapping key enterprise personas, operational bottlenecks, business KPIs, and target product value drivers.</p>
+          </div>
+
+          <div class="cx-timeline-step" data-step="02">
+            <h3 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Rapid Usability &amp; Interactive Prototype Audits</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Structured usability testing sessions with target users using click heatmaps and prototype telemetry to resolve friction before coding.</p>
+          </div>
+
+          <div class="cx-timeline-step" data-step="03">
+            <h3 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Product Value Proposition Alignment</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Ensuring every UI component directly drives quantifiable metrics such as user retention, task completion velocity, and operational efficiency.</p>
+          </div>
+
+          <div class="cx-timeline-step" data-step="04">
+            <h3 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Continuous Feedback Loop Telemetry</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Embedding in-app micro-feedback triggers and analytics instrumentation to inform ongoing UX refinements and quarterly experience audits.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Executive Consultation Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin-top: 4rem;">
+        <span class="subpage-badge">ELEVATE YOUR DIGITAL CUSTOMER EXPERIENCE</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Let's Transform Your Customer Touchpoints</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Consult with our Lead UI/UX Engineers and Customer Experience Architects.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Schedule Experience Consultation &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__bottom">
+      <span class="site-footer__copyright">&copy; 2026 NOVAIQ. All Rights Reserved.</span>
+      <ul class="site-footer__legal">
+        <li><a href="about.html">About</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script><script src="js/main.js" defer></script>
+</body>
+</html>

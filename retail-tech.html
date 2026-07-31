@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailTech Software Engineering & AI Solutions — NOVAIQ</title>
+  <meta name="description" content="Build autonomous demand forecasting, omnichannel inventory intelligence, hyper-personalized recommendation engines, and modern retail platforms with NOVAIQ.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">ENTERPRISE RETAILTECH PRACTICE</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">RetailTech Software Engineering &amp; Autonomous Commerce</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Architecting adaptive demand forecasting models, omnichannel inventory synchronization engines, dynamic pricing algorithms, and real-time customer personalization pipelines.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="contact.html" class="btn btn--primary">Schedule RetailTech Briefing &rarr;</a>
+            <a href="#solutions" class="btn btn--secondary">Explore Retail Solutions</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <img src="assets/images/industries/retailtech.jpg" alt="Retail Commerce Platform">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            Inventory Engine Live
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">+92%</div>
+            <div class="industry-floating-stat__lbl">Forecast Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">+92%</div>
+          <div class="stat-label">Demand Forecast Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">-35%</div>
+          <div class="stat-label">Inventory Holding Costs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">18.4M+</div>
+          <div class="stat-label">SKUs Synced Real-Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3.8x</div>
+          <div class="stat-label">Personalization Conversion Lift</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="RetailTech Practice Sections">
+        <a href="#solutions" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Core Solutions
+        </a>
+        <a href="#capabilities" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> AI Capabilities
+        </a>
+        <a href="#architecture" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture
+        </a>
+        <a href="#impact" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Enterprise ROI
+        </a>
+      </nav>
+
+      <!-- PART 01: Core Domain Solutions -->
+      <section id="solutions" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — DOMAIN ENGINEERING</span>
+          <h2 class="lifecycle-phase__title">Omnichannel Retail Systems &amp; Autonomous Commerce</h2>
+          <p class="lifecycle-phase__desc">Modern software architectures engineered for global retail brands, e-commerce marketplaces, and supply chain operators.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <img src="assets/images/capabilities/adaptivedemand.png" alt="Adaptive Demand Forecasting">
+          </div>
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 01</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Adaptive Demand Forecasting &amp; Replenishment</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Predictive time-series models that ingest local weather trends, promotional events, and macroeconomic signals to optimize stock replenishment.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Multi-echelon inventory optimization across regional hubs
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Automated PO generation with supplier lead-time forecasting
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 02</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Omnichannel Inventory Synchronization</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Real-time SKU availability sync across e-commerce storefronts, physical retail stores, regional distribution hubs, and third-party logistics.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Sub-15ms SKU availability locks across all sales channels
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                BOPIS (Buy Online, Pick Up In Store) fulfillment automation
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <img src="assets/images/industries/retailtech/omnichanelinventorymanagemet.png" alt="Omnichannel Inventory Dashboard">
+          </div>
+        </div>
+
+        <!-- Bento Grid with Media Slots -->
+        <div class="cx-bento-grid" style="margin-top: 2rem;">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/retailtech/markdownengine.jpg" alt="Dynamic Pricing Engine">
+            </div>
+            <h3>Dynamic Pricing &amp; Markdown Engines</h3>
+            <p>Algorithmic price optimization engines that evaluate competitor pricing, inventory shelf-life, and localized price elasticity in real time.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/ai/ai-dashboard.png" alt="Recommendation Engine">
+            </div>
+            <h3>Personalization &amp; Recommendation Engines</h3>
+            <p>Vector-search product recommendations, personalized search re-ranking, and automated cross-sell product bundling.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 02: AI Capabilities & Integrations -->
+      <section id="capabilities" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — CAPABILITIES &amp; INTEGRATIONS</span>
+          <h2 class="lifecycle-phase__title">Headless Commerce &amp; Retail POS Connectors</h2>
+          <p class="lifecycle-phase__desc">Unifying headless commerce engines, POS terminals, and warehouse management systems (WMS) into a cohesive architecture.</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Headless Composable Commerce API</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Decoupled frontend storefronts integrated with Shopify Plus, commercetools, SAP Commerce Cloud, and Salesforce Commerce via GraphQL.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Computer Vision Store Telemetry</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Edge AI camera analytics for shelf out-of-stock detection, customer foot-traffic heatmaps, and autonomous checkout verification.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Unified Loyalty &amp; Customer Data Platform (CDP)</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Consolidate online browsing history, in-store POS receipts, and loyalty rewards into a single unified 360-degree customer record.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture & Pipeline -->
+      <section id="architecture" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — TECHNICAL PIPELINE</span>
+          <h2 class="lifecycle-phase__title">RetailTech Reference Architecture</h2>
+          <p class="lifecycle-phase__desc">High-concurrency e-commerce event streaming pipeline built to handle Cyber Monday peak surges with zero dropouts.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame" style="padding: 0; overflow: hidden; background: color-mix(in oklch, var(--color-bg-secondary), var(--color-surface) 80%); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 16px); box-shadow: var(--shadow-card, 0 12px 30px rgba(0,0,0,0.12));">
+            <svg viewBox="0 0 800 340" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%;">
+              <style>
+                .ret-flow-line { stroke-dasharray: 8, 8; animation: flowDashRetail 2.2s linear infinite; }
+                .ret-flow-line-rev { stroke-dasharray: 8, 8; animation: flowDashRetailRev 2.8s linear infinite; }
+                .ret-node-glow { animation: retailGlow 2.5s ease-in-out infinite; }
+                .ret-particle { animation: floatRetailParticle 3s ease-in-out infinite; }
+                @keyframes flowDashRetail { to { stroke-dashoffset: -32; } }
+                @keyframes flowDashRetailRev { to { stroke-dashoffset: 32; } }
+                @keyframes retailGlow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+                @keyframes floatRetailParticle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+              </style>
+              <defs>
+                <linearGradient id="ret-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="ret-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="ret-grad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="ret-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Subtle Background Grid -->
+              <pattern id="ret-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--color-border)" stroke-width="0.75" opacity="0.3"/>
+              </pattern>
+              <rect width="800" height="340" fill="url(#ret-grid)"/>
+
+              <!-- Connecting Streams -->
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="url(#ret-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="ret-flow-line" opacity="0.9"/>
+
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="url(#ret-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="ret-flow-line-rev" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="url(#ret-grad-2)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="#ffffff" stroke-width="2" fill="none" class="ret-flow-line" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="url(#ret-grad-3)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="#ffffff" stroke-width="2" fill="none" class="ret-flow-line-rev" opacity="0.9"/>
+
+              <!-- Left Node A: POS & Web Cart Stream -->
+              <g transform="translate(40, 60)" filter="url(#ret-shadow)" class="ret-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#f59e0b" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #f59e0b, transparent 85%)"/>
+                <path d="M20 30h16M28 22v16" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Omni Clicks</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">POS / Web Stream</text>
+              </g>
+
+              <!-- Left Node B: WMS & 3PL Stock -->
+              <g transform="translate(40, 220)" filter="url(#ret-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#3b82f6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #3b82f6, transparent 85%)"/>
+                <rect x="22" y="24" width="12" height="12" rx="3" stroke="#3b82f6" stroke-width="1.8"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">WMS Feeds</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Hub Stock Sync</text>
+              </g>
+
+              <!-- Central AI Demand Core (Center Stage) -->
+              <g transform="translate(340, 120)" filter="url(#ret-shadow)">
+                <rect width="140" height="100" rx="16" fill="var(--color-bg-primary)" stroke="url(#ret-grad-2)" stroke-width="2.2"/>
+                <circle cx="70" cy="38" r="22" fill="url(#ret-grad-1)" class="ret-node-glow"/>
+                <path d="M62 38h16M70 30v16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="70" y="74" fill="var(--color-text-primary)" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif">AI DEMAND CORE</text>
+                <text x="70" y="88" fill="#10b981" font-size="10" font-weight="600" text-anchor="middle" font-family="sans-serif">&lt;15ms SKU Lock</text>
+              </g>
+
+              <!-- Right Node A: Dynamic Markdown & Pricing -->
+              <g transform="translate(620, 60)" filter="url(#ret-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#10b981" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #10b981, transparent 85%)"/>
+                <path d="M22 30h12M30 24l4 6-4 6" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Price Engine</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Dynamic Rates</text>
+              </g>
+
+              <!-- Right Node B: Automated PO Supplier Replenishment -->
+              <g transform="translate(620, 220)" filter="url(#ret-shadow)" class="ret-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#8b5cf6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #8b5cf6, transparent 85%)"/>
+                <path d="M22 34l4-8 4 4 4-6" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Auto-PO Sync</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Supplier Order</text>
+              </g>
+
+              <!-- Floating Live Signal Pulses -->
+              <circle cx="270" cy="130" r="4" fill="#f59e0b"/>
+              <circle cx="530" cy="130" r="4" fill="#10b981"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 1rem;">// REAL-TIME INVENTORY &amp; PERSONALIZATION PIPELINE</div>
+              <div style="display: grid; gap: 0.85rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                <div><strong style="color: var(--color-text-primary);">[1. Event Capture]</strong> Stream store POS transactions &amp; cart clicks via Kafka.</div>
+                <div><strong style="color: var(--color-text-primary);">[2. Inventory Lock]</strong> Reserve SKU inventory in distributed lock manager &lt;15ms.</div>
+                <div><strong style="color: var(--color-text-primary);">[3. AI Re-Ranking]</strong> Vector database computes personalized recommendations.</div>
+                <div><strong style="color: var(--color-text-primary);">[4. Storefront Push]</strong> Broadcast stock &amp; offers to app via WebSockets.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 04: ROI Impact & Security -->
+      <section id="impact" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 04 — ENTERPRISE IMPACT</span>
+          <h2 class="lifecycle-phase__title">Measurable Business Outcomes &amp; Growth</h2>
+          <p class="lifecycle-phase__desc">Transforming retail operations into hyper-efficient, data-driven revenue generators.</p>
+        </div>
+
+        <div class="ta-perf-bento">
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">+24%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Average Order Value (AOV)</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Drive higher basket sizes with real-time AI product recommendations and cross-sell bundles.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">99.99%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Inventory Accuracy</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Eliminate overselling and stockouts across web, mobile, and physical store locations.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">100k+</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Requests / Sec</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Handle extreme Black Friday shopping traffic surges with auto-scaling cloud microservices.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">TRANSFORM YOUR RETAIL OPERATIONS</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Talk with a RetailTech Architect</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule a technical briefing to evaluate demand forecasting models, headless commerce APIs, or inventory sync engines.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Request RetailTech Architecture Briefing &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

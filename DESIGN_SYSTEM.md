@@ -1,40 +1,73 @@
-# NOVAIQ design system
+# NOVAIQ — Design System & Architectural Standards
 
-## Architecture and cascade
+> Complete design system specification, color token hierarchy, component architecture, and interaction standards for the NOVAIQ platform.
 
-The site is static HTML. Stylesheet order in `index.html` is intentional: base tokens and primitives load first, components/layout follow, section styles load next, and `css/base/premium.css` is the final shared refinement layer.
+---
 
-| Area | Ownership |
-|---|---|
-| Foundation | `css/base/tokens.css`, reset, typography, utilities |
-| Components | `css/components/` |
-| Header and footer shell | `css/layout/` |
-| Homepage chapters | `css/sections/` |
-| Standalone company/legal pages | `css/pages.css` |
-| Stable behavior | `js/main.js` |
-| Optional pointer effects | `js/effects.js` |
+## 🎨 1. Core Color System (OKLCH Tokens)
 
-## Theme and layout
+The NOVAIQ platform leverages the `oklch()` color space in `css/base/tokens.css` for wide-gamut vibrancy, smooth gradients, and predictable contrast compliance:
 
-Use semantic token properties instead of raw colors: surfaces use `--color-bg-*`, `--color-surface`, and `--color-glass-*`; type uses `--color-text-*`; accents use `--color-accent*` and `--color-glow*`. Dark mode is `html[data-theme="dark"]` and the persisted key is `novaiq-theme`.
+```css
+:root {
+  /* Dark Mode Surfaces */
+  --color-bg-primary: oklch(14% 0.02 278);
+  --color-bg-secondary: oklch(18% 0.025 278);
+  --color-surface: oklch(22% 0.03 278);
+  --color-glass-strong: color-mix(in oklch, var(--color-surface), transparent 12%);
 
-`.container` controls width and gutters. `.grid-split` becomes a 12-column grid at 900px. Every grid child must keep `min-width: 0` to avoid horizontal overflow.
+  /* Brand Accent Tokens */
+  --color-accent: oklch(64% 0.22 278);          /* Electric Purple / Indigo */
+  --color-accent-strong: oklch(72% 0.24 278);   /* Bright Violet Glow */
+  --color-glow: oklch(75% 0.18 215);            /* Cyan Telemetry Glow */
+  --color-highlight: oklch(70% 0.2 150);        /* Emerald Green Status */
 
-## Homepage chapter ownership
+  /* Text & Border Tokens */
+  --color-text-primary: oklch(98% 0.005 278);
+  --color-text-secondary: oklch(78% 0.015 278);
+  --color-border: color-mix(in oklch, var(--color-accent), transparent 82%);
+}
+```
 
-- Hero: `css/sections/hero.css`; HTML/CSS orchestration visual with CSS dashboard modules.
-- Enterprise AI: `#enterprise-ai` and `css/sections/enterprise-ai.css`; 5/7 desktop split, architectural map, and five-button selector. `initEnterpriseAiSelector()` in `js/main.js` synchronizes active button, node, title, and description.
-- Capabilities: `#capabilities`; `css/sections/capabilities.css`; do not alter carousel markup or `initCapabilityCarousel()` data synchronization without updating both.
-- Closing CTA: `.site-footer__closing`; its illustration is inline SVG and the active illustration rules live in `css/sections/contact.css`.
+---
 
-## Navigation
+## 📐 2. Layout & Container Standards
 
-Header dropdowns use `.site-header__dropdown-item.is-open`. `initDropdownNavigation()` handles click toggling, outside-click closure, Escape, and `aria-expanded`. Add homepage links as anchors in both desktop and mobile navigation so smooth scroll and active-link tracking continue to work.
+- **Max Container Width**: `1280px` (`max-width: var(--container-max-width, 1280px)`).
+- **Gutter Padding**: `clamp(1rem, 4vw, 2.5rem)`.
+- **Single Picture Container Standard**: All image containers (`.industry-hero-visual`, `.industry-picture-frame`, `.practice-visual`) use a single glassmorphism frame:
+  - `padding: 0;`
+  - `overflow: hidden;`
+  - `border-radius: var(--radius-xl, 16px);`
+  - `border: 1px solid var(--color-border);`
+- **Placeholder Badges**: Text placeholder badges (`.picture-placeholder-tag`) are hidden globally (`display: none !important;`).
 
-## Standalone pages
+---
 
-Company pages (`about.html`, `careers.html`, `contact.html`, `privacy.html`) and legal pages (`terms.html`, `cookies.html`, `accessibility.html`) reuse foundation, header/footer, premium, and `pages.css`. Their brand treatment references `favicon.ico` from `pages.css` and includes the NOVAIQ tagline.
+## ⚡ 3. Component Architecture
 
-## Motion and accessibility
+### Buttons (`.btn`, `.btn--primary`, `.btn--secondary`)
+- **Clip Safety**: All `.btn` elements enforce `position: relative !important; overflow: hidden !important; width: auto; max-width: max-content; align-self: inline-flex; flex: 0 0 auto; box-sizing: border-box;`.
+- **Ripple Interaction**: `.btn__ripple` is created on click and clipped strictly inside the button boundary, automatically removed via JS timer.
 
-Use the transition tokens and `--ease-out-expo`. `motion.css` globally reduces nonessential motion under `prefers-reduced-motion`. Decorative visuals are `aria-hidden`; interactive selector items are native buttons with visible focus styles and keyboard support.
+### Sticky Sub-Navigation Bar (`.lifecycle-subnav-sticky`)
+- Sticky position `top: 72px` with `backdrop-filter: blur(16px)` and active hash link tracking (`#solutions`, `#capabilities`, `#architecture`, `#impact`).
+
+---
+
+## 🔄 4. Shared Dynamic Component Engine (`js/components.js`)
+
+All 32 HTML pages import `js/components.js`, which dynamically mounts:
+1. **Announcement Bar**: Key announcements and status badges.
+2. **Site Header**: Includes Azilen-style mega menu dropdowns for Product Engineering (Sunflower SVG card), Data & AI, Enterprise Practices (Mound SVG card), Industries, and Resources.
+3. **Mobile Drawer Navigation**: Touch-friendly navigation drawer.
+4. **Global Footer**: Comprehensive site map, practice links, and copyright.
+
+---
+
+## 📊 5. Interactive SVG Technical Architecture Pipeline Standard (PART 03)
+
+Every industry practice page embeds a responsive SVG architecture diagram:
+- Standard ViewBox: `viewBox="0 0 800 340"` with `width="100%"` and `height="auto"`.
+- Real-time keyframe signal flow lines using `stroke-dasharray: 8, 8;` and CSS animation (`@keyframes flowDash*`).
+- Central glowing AI core node with pulsing outer glow (`@keyframes *Glow`).

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise AI Insights & Technical Research — NOVAIQ</title>
+  <meta name="description" content="Explore executive AI strategy whitepapers, technical architecture research, MLOps benchmarks, and industry reports from NOVAIQ engineering leaders.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">EXECUTIVE AI INSIGHTS &amp; WHITEPAPERS</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">Enterprise AI Strategy &amp; Technical Research</h1>
+          <p class="subpage-lead" style="max-width: 100%;">In-depth architectural whitepapers, peer-reviewed AI benchmarks, MLOps field guides, and executive briefings authored by NOVAIQ principal engineers.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="#whitepapers" class="btn btn--primary">Download 2026 Report &rarr;</a>
+            <a href="#research" class="btn btn--secondary">Explore Technical Research</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage (Image Placeholder) -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — 2026 ENTERPRISE AI OUTLOOK WHITEPAPER]</span>
+            <img src="assets/images/capabilities/autonomousworkflowo.png" alt="2026 Enterprise AI Outlook Report">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            2026 Report Published
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">48-Pg</div>
+            <div class="industry-floating-stat__lbl">Analysis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">48-Page</div>
+          <div class="stat-label">Executive Strategy Report</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1,200+</div>
+          <div class="stat-label">Enterprise Systems Audited</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Peer-Reviewed Benchmarks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Quarterly</div>
+          <div class="stat-label">Research Release Cycles</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="Insights Sections">
+        <a href="#whitepapers" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Whitepapers
+        </a>
+        <a href="#research" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> Technical Research
+        </a>
+        <a href="#briefings" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture Briefings
+        </a>
+        <a href="#impact" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Impact Metrics
+        </a>
+      </nav>
+
+      <!-- PART 01: Featured Executive Whitepapers -->
+      <section id="whitepapers" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — FEATURED WHITEPAPERS</span>
+          <h2 class="lifecycle-phase__title">Executive AI Strategy &amp; Architecture Papers</h2>
+          <p class="lifecycle-phase__desc">Authoritative guides designed to help CTOs, CIOs, and VPs of Engineering scale production AI safely and efficiently.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — WHITEPAPER COVER 01]</span>
+            <img src="assets/images/ai/ai-infrastructure.png" alt="Scaling Generative AI in Regulated Enterprises">
+          </div>
+          <div>
+            <span class="subpage-badge">FLAGSHIP REPORT 2026</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Scaling Generative AI in Regulated Enterprise Environments</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">An architectural framework detailing private cloud LLM deployments, RAG vector optimization, SOC 2 compliance, and zero data leakage guarantees.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Comparative evaluation of open-weight LLMs vs proprietary APIs
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Air-gapped vector store security &amp; fine-tuning cost blueprints
+              </li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+              <a href="contact.html" class="btn btn--primary btn--compact">Download Whitepaper PDF &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">EXECUTIVE GUIDE</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Autonomous Agent Security &amp; Policy Governance</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">A deep dive into guardrail architecture, human-in-the-loop exception escalation, and automated compliance auditing for AI agents.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Deterministic safety boundaries for autonomous agent tool-calling
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Cryptographic execution logging for regulatory compliance
+              </li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+              <a href="contact.html" class="btn btn--primary btn--compact">Download Governance Matrix &rarr;</a>
+            </div>
+          </div>
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — GOVERNANCE MATRIX DIAGRAM]</span>
+            <img src="assets/images/capabilities/realtimecompilance.png" alt="AI Agent Governance Matrix">
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 02: Technical Industry Research -->
+      <section id="research" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — TECHNICAL RESEARCH</span>
+          <h2 class="lifecycle-phase__title">Engineering Benchmarks &amp; Field Studies</h2>
+          <p class="lifecycle-phase__desc">Empirical research and system benchmarks authored by our engineering teams across core industries.</p>
+        </div>
+
+        <div class="cx-bento-grid">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER]</span>
+              <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="Sub-Millisecond Fraud Detection Research">
+            </div>
+            <h3>FinTech: Sub-Millisecond Fraud Detection</h3>
+            <p>Evaluating TensorRT FP8 optimization on high-frequency transaction velocity streams with zero throughput loss.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER]</span>
+              <img src="assets/images/ai/data-streams.png" alt="Industrial IoT Edge Intelligence">
+            </div>
+            <h3>Manufacturing: Industrial Edge AI</h3>
+            <p>Deploying computer vision defect inspection models on NVIDIA Jetson edge hardware with sub-15ms rejection latency.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER]</span>
+              <img src="assets/images/capabilities/adaptivedemand.png" alt="Retail Demand Forecasting">
+            </div>
+            <h3>RetailTech: Multi-Echelon Forecasting</h3>
+            <p>Time-series transformer models blending weather and macroeconomic signals for 92% accurate stock replenishment.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER]</span>
+              <img src="assets/images/capabilities/multiclouddeployment.png" alt="CleanTech Smart Grid Intelligence">
+            </div>
+            <h3>CleanTech: Smart Grid Telemetry</h3>
+            <p>Ingesting 100,000 IoT Smart Meter telemetry signals/sec into TimescaleDB clusters for automated microgrid balancing.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture Briefings -->
+      <section id="briefings" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — ARCHITECTURE BRIEFINGS</span>
+          <h2 class="lifecycle-phase__title">Principal Engineer Video &amp; Audio Briefings</h2>
+          <p class="lifecycle-phase__desc">Quarterly briefings breaking down production failure modes, MLOps drift mitigation, and system refactoring.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <span class="picture-placeholder-tag">[IMAGE PLACEHOLDER — ARCHITECTURE VIDEO THUMBNAIL]</span>
+            <img src="assets/images/ai/hero-ai.png" alt="Principal Engineer Briefing Video">
+          </div>
+          <div>
+            <span class="subpage-badge">QUARTERLY BRIEFING Q3</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Mitigating LLM Hallucination in Enterprise Workflows</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Watch our lead AI systems architect demonstrate deterministic verification pipelines, cross-referencing vector stores, and automated fallback logic.</p>
+            <div style="margin-top: 1.5rem;">
+              <a href="contact.html" class="btn btn--primary btn--compact">Watch Executive Briefing Video &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">STAY AHEAD OF ENTERPRISE AI TRENDS</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Subscribe to NOVAIQ Engineering Briefings</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Receive quarterly research reports, technical whitepapers, and system architecture benchmarks directly in your inbox.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Subscribe to Executive Briefings &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

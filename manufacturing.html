@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manufacturing Industry 4.0 Software Engineering & AI — NOVAIQ</title>
+  <meta name="description" content="Build Industry 4.0 predictive maintenance, computer vision quality control, supply chain digital twins, and shop floor automation with NOVAIQ.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">ENTERPRISE MANUFACTURING PRACTICE</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">Manufacturing Industry 4.0 &amp; Smart Factory Automation</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Building IoT predictive maintenance engines, real-time computer vision quality control, supply chain digital twins, and SCADA/MES enterprise integrations for global manufacturers.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="contact.html" class="btn btn--primary">Schedule Manufacturing Briefing &rarr;</a>
+            <a href="#solutions" class="btn btn--secondary">Explore Factory Solutions</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <img src="assets/images/industries/manufacturing.jpg" alt="Smart Factory Automation Platform">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            Shop Floor IoT Stream Active
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">-42%</div>
+            <div class="industry-floating-stat__lbl">Downtime</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">-42%</div>
+          <div class="stat-label">Unplanned Machinery Downtime</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">99.4%</div>
+          <div class="stat-label">Defect Detection Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">120k+</div>
+          <div class="stat-label">Shop Floor Sensors Synced</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">ISO 9001</div>
+          <div class="stat-label">Quality Certified</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="Manufacturing Practice Sections">
+        <a href="#solutions" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Core Solutions
+        </a>
+        <a href="#capabilities" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> AI Capabilities
+        </a>
+        <a href="#architecture" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture
+        </a>
+        <a href="#impact" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Enterprise ROI
+        </a>
+      </nav>
+
+      <!-- PART 01: Core Domain Solutions -->
+      <section id="solutions" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — DOMAIN ENGINEERING</span>
+          <h2 class="lifecycle-phase__title">Smart Factory Platforms &amp; Industrial Systems</h2>
+          <p class="lifecycle-phase__desc">Modern software architectures engineered for automotive assembly, semiconductor fabrication, aerospace, and discrete manufacturing.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <img src="assets/images/capabilities/autonomousworkflowo.png" alt="IoT Predictive Maintenance Engine">
+          </div>
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 01</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">IoT Predictive Maintenance &amp; RUL Modeling</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Vibration analysis, thermal sensor modeling, and Remaining Useful Life (RUL) estimation algorithms that prevent catastrophic equipment failure.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                High-frequency vibration FFT spectral analysis in real time
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Automated SAP work-order generation before bearing failure occurs
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 02</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Computer Vision Assembly Line Quality Control</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">High-speed inline camera defect detection, surface anomaly classification, and dimensional tolerance verification on assembly lines.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Sub-15ms edge inference on NVIDIA Jetson camera hardware
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Micro-crack &amp; surface scratch classification down to 5 microns
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <img src="assets/images/industries/manufacturing/linequalitycontrol.jpg" alt="Computer Vision Quality Inspection">
+          </div>
+        </div>
+
+        <!-- Bento Grid with Media Slots -->
+        <div class="cx-bento-grid" style="margin-top: 2rem;">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/manufacturing/supplychaindigital.png" alt="Digital Twin Simulation">
+            </div>
+            <h3>Supply Chain Digital Twins</h3>
+            <p>Real-time simulation models of factory throughput, bottleneck identification, supplier lead-time risk scoring, and inventory routing.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/manufacturing/manufacturingexecution.jpg" alt="MES Control Panel">
+            </div>
+            <h3>Manufacturing Execution Systems (MES)</h3>
+            <p>Shop floor job scheduling, automated work-order dispatch, Overall Equipment Effectiveness (OEE) tracking, and yield optimization.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 02: AI Capabilities & Integrations -->
+      <section id="capabilities" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — CAPABILITIES &amp; INTEGRATIONS</span>
+          <h2 class="lifecycle-phase__title">Industrial SCADA &amp; SAP ERP Connectors</h2>
+          <p class="lifecycle-phase__desc">Bridging OT (Operational Technology) shop floor sensors with IT enterprise resource planning systems.</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">OPC UA &amp; Siemens S7 Native Connectors</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Direct integration with Siemens PLCs, Allen-Bradley controllers, and Fanuc industrial robots via OPC UA and MQTT gateways.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Edge AI Camera Deployment</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Deploy TensorRT-optimized YOLO vision models directly on NVIDIA Jetson edge devices for sub-20ms defect rejection.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">SAP S/4HANA &amp; Oracle SCM Sync</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Bi-directional inventory, maintenance work-order, and bill of materials (BOM) synchronization with enterprise ERP systems.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture & Pipeline -->
+      <section id="architecture" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — TECHNICAL PIPELINE</span>
+          <h2 class="lifecycle-phase__title">Manufacturing Industry 4.0 Architecture</h2>
+          <p class="lifecycle-phase__desc">Edge-to-cloud telemetry architecture designed for low-latency robotics control and shop floor analytics.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame" style="padding: 0; overflow: hidden; background: color-mix(in oklch, var(--color-bg-secondary), var(--color-surface) 80%); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 16px); box-shadow: var(--shadow-card, 0 12px 30px rgba(0,0,0,0.12));">
+            <svg viewBox="0 0 800 340" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%;">
+              <style>
+                .mfg-flow-line { stroke-dasharray: 8, 8; animation: flowDashMfg 2.2s linear infinite; }
+                .mfg-flow-line-rev { stroke-dasharray: 8, 8; animation: flowDashMfgRev 2.8s linear infinite; }
+                .mfg-node-glow { animation: mfgGlow 2.5s ease-in-out infinite; }
+                .mfg-particle { animation: floatMfgParticle 3s ease-in-out infinite; }
+                @keyframes flowDashMfg { to { stroke-dashoffset: -32; } }
+                @keyframes flowDashMfgRev { to { stroke-dashoffset: 32; } }
+                @keyframes mfgGlow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+                @keyframes floatMfgParticle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+              </style>
+              <defs>
+                <linearGradient id="mfg-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="mfg-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="mfg-grad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="mfg-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Subtle Background Grid -->
+              <pattern id="mfg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--color-border)" stroke-width="0.75" opacity="0.3"/>
+              </pattern>
+              <rect width="800" height="340" fill="url(#mfg-grid)"/>
+
+              <!-- Connecting Streams -->
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="url(#mfg-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="mfg-flow-line" opacity="0.9"/>
+
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="url(#mfg-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="mfg-flow-line-rev" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="url(#mfg-grad-2)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="#ffffff" stroke-width="2" fill="none" class="mfg-flow-line" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="url(#mfg-grad-3)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="#ffffff" stroke-width="2" fill="none" class="mfg-flow-line-rev" opacity="0.9"/>
+
+              <!-- Left Node A: 1000 FPS Camera Ingestion -->
+              <g transform="translate(40, 60)" filter="url(#mfg-shadow)" class="mfg-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#ef4444" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #ef4444, transparent 85%)"/>
+                <path d="M22 30h12M28 22v16" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">1000 FPS Vision</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Optical Stream</text>
+              </g>
+
+              <!-- Left Node B: PLC & SCADA Vibration -->
+              <g transform="translate(40, 220)" filter="url(#mfg-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#f59e0b" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #f59e0b, transparent 85%)"/>
+                <rect x="22" y="24" width="12" height="12" rx="3" stroke="#f59e0b" stroke-width="1.8"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">PLC &amp; Modbus</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Siemens S7 Stream</text>
+              </g>
+
+              <!-- Central Edge AI Core (Center Stage) -->
+              <g transform="translate(340, 120)" filter="url(#mfg-shadow)">
+                <rect width="140" height="100" rx="16" fill="var(--color-bg-primary)" stroke="url(#mfg-grad-2)" stroke-width="2.2"/>
+                <circle cx="70" cy="38" r="22" fill="url(#mfg-grad-1)" class="mfg-node-glow"/>
+                <path d="M62 38h16M70 30v16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="70" y="74" fill="var(--color-text-primary)" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif">EDGE AI REJECTION</text>
+                <text x="70" y="88" fill="#10b981" font-size="10" font-weight="600" text-anchor="middle" font-family="sans-serif">&lt;15ms Jetson FP8</text>
+              </g>
+
+              <!-- Right Node A: Pneumatic Robotic Arm Rejection -->
+              <g transform="translate(620, 60)" filter="url(#mfg-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#10b981" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #10b981, transparent 85%)"/>
+                <path d="M22 30h12M30 24l4 6-4 6" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Robotic Arm</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Auto-Defect Divert</text>
+              </g>
+
+              <!-- Right Node B: SAP S/4HANA & MES Ledger -->
+              <g transform="translate(620, 220)" filter="url(#mfg-shadow)" class="mfg-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#3b82f6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #3b82f6, transparent 85%)"/>
+                <path d="M22 34l4-8 4 4 4-6" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">SAP / MES Sync</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">OEE Quality Log</text>
+              </g>
+
+              <!-- Floating Live Signal Pulses -->
+              <circle cx="270" cy="130" r="4" fill="#ef4444"/>
+              <circle cx="530" cy="130" r="4" fill="#10b981"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 1rem;">// SHOP FLOOR SENSOR TELEMETRY &amp; DEFECT REJECTION</div>
+              <div style="display: grid; gap: 0.85rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                <div><strong style="color: var(--color-text-primary);">[1. Edge Telemetry]</strong> 1,000 FPS camera frames &amp; PLC vibration metrics.</div>
+                <div><strong style="color: var(--color-text-primary);">[2. Vision Inference]</strong> NVIDIA Jetson Xavier runs TensorRT model in 15ms.</div>
+                <div><strong style="color: var(--color-text-primary);">[3. Robotic Actuation]</strong> Modbus TCP pneumatic arm diverts defective part.</div>
+                <div><strong style="color: var(--color-text-primary);">[4. MES &amp; Cloud Sync]</strong> Log defect to quality ledger &amp; SAP ERP.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 04: ROI Impact & Security -->
+      <section id="impact" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 04 — ENTERPRISE IMPACT</span>
+          <h2 class="lifecycle-phase__title">Measurable Operational Outcomes &amp; OEE</h2>
+          <p class="lifecycle-phase__desc">Transforming manufacturing plants into self-optimizing smart factories.</p>
+        </div>
+
+        <div class="ta-perf-bento">
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">+18%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Overall Equipment Effectiveness (OEE)</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Maximize plant output through bottleneck elimination and predictive maintenance.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">99.4%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">First-Pass Yield (FPY)</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Catch sub-surface defects early before final assembly to eliminate costly scrap.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">&lt;20ms</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Edge Rejection Latency</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Sub-second computer vision inference on high-speed conveyor belts.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">BUILD YOUR SMART FACTORY WITH NOVAIQ</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Talk with an Industry 4.0 Architect</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule a technical briefing to evaluate predictive maintenance models, computer vision QA, or SCADA/SAP integrations.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Request Manufacturing Architecture Briefing &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

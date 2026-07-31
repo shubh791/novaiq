@@ -211,7 +211,7 @@
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function (event) {
         var rect = btn.getBoundingClientRect();
-        var size = Math.max(rect.width, rect.height) * 2;
+        var size = Math.max(rect.width, rect.height);
         var ripple = document.createElement('span');
         ripple.className = 'btn__ripple';
         ripple.style.width = size + 'px';
@@ -220,9 +220,9 @@
         ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
 
         btn.appendChild(ripple);
-        ripple.addEventListener('animationend', function () {
-          ripple.remove();
-        });
+        setTimeout(function () {
+          if (ripple.parentNode) ripple.remove();
+        }, 500);
       });
     });
   }
@@ -579,7 +579,10 @@
       });
       panels.forEach(function (panel) { panel.classList.toggle('is-active', panel.dataset.productPanel === name); });
     }
-    trigger.addEventListener('click', function (event) { event.preventDefault(); setOpen(!item.classList.contains('is-open')); });
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      setOpen(!item.classList.contains('is-open'));
+    });
     categories.forEach(function (category) {
       ['mouseenter', 'focus'].forEach(function (type) { category.addEventListener(type, function () { activate(category.dataset.productCategory); }); });
       category.addEventListener('click', function () { activate(category.dataset.productCategory); });
@@ -601,7 +604,10 @@
     var timer;
     function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'data-ai' })); }
     function activate(name) { categories.forEach(function (node) { var active = node.dataset.dataAiCategory === name; node.classList.toggle('is-active', active); node.setAttribute('aria-selected', String(active)); }); panels.forEach(function (panel) { panel.classList.toggle('is-active', panel.dataset.dataAiPanel === name); }); }
-    trigger.addEventListener('click', function (event) { event.preventDefault(); open(!item.classList.contains('is-open')); });
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(!item.classList.contains('is-open'));
+    });
     categories.forEach(function (node) { ['mouseenter', 'focus'].forEach(function (type) { node.addEventListener(type, function () { activate(node.dataset.dataAiCategory); }); }); node.addEventListener('click', function () { activate(node.dataset.dataAiCategory); }); });
     item.addEventListener('mouseenter', function () { clearTimeout(timer); open(true); });
     item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 130); });
@@ -619,10 +625,29 @@
     var timer;
     function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'enterprise-practices' })); }
     function activate(name) { categories.forEach(function (node) { var active = node.dataset.practicesCategory === name; node.classList.toggle('is-active', active); node.setAttribute('aria-selected', String(active)); }); panels.forEach(function (node) { node.classList.toggle('is-active', node.dataset.practicesPanel === name); }); }
-    trigger.addEventListener('click', function (event) { event.preventDefault(); open(!item.classList.contains('is-open')); });
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(!item.classList.contains('is-open'));
+    });
     categories.forEach(function (node) { ['mouseenter', 'focus'].forEach(function (type) { node.addEventListener(type, function () { activate(node.dataset.practicesCategory); }); }); node.addEventListener('click', function () { activate(node.dataset.practicesCategory); }); });
     item.addEventListener('mouseenter', function () { clearTimeout(timer); open(true); }); item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 130); });
     document.addEventListener('click', function (event) { if (!item.contains(event.target)) open(false); }); document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { open(false); trigger.focus(); } }); document.addEventListener('novaiq-mega-open', function (event) { if (event.detail !== 'enterprise-practices') open(false); });
+  }
+
+  function initEnterprisePracticeLinks() {
+    var routes = [
+      [/generative|gen ai/i, 'generative-ai.html'],
+      [/iot/i, 'iot.html'],
+      [/blockchain|smart contract|wallet/i, 'blockchain.html'],
+      [/implementation|workflow|modernization|managed enterprise/i, 'implementation.html'],
+      [/nvidia|gpu/i, 'nvidia.html']
+    ];
+    document.querySelectorAll('.enterprise-practices-menu a, .mobile-enterprise-practices a').forEach(function (link) {
+      var label = link.textContent || '';
+      routes.some(function (route) { if (route[0].test(label)) { link.href = route[1]; return true; } return false; });
+    });
+    var sectionRoutes = { gen:['generative-ai.html#model-design','generative-ai.html#integrations','generative-ai.html#audit-maintenance','generative-ai.html#deployment'], iot:['iot.html#consulting','iot.html#industrial','iot.html#analytics','iot.html#managed-services'], blockchain:['blockchain.html#strategy','blockchain.html#applications','blockchain.html#smart-contracts','blockchain.html#wallets'], implementation:['implementation.html#platform','implementation.html#workflow','implementation.html#modernization','implementation.html#support'], nvidia:['nvidia.html#migration','nvidia.html#consulting','nvidia.html#infrastructure','nvidia.html#optimization'] };
+    Object.keys(sectionRoutes).forEach(function (name) { document.querySelectorAll('[data-practices-panel="' + name + '"] a').forEach(function (link, index) { link.href = sectionRoutes[name][index]; }); });
   }
 
   function initContactForm() {
@@ -649,20 +674,134 @@
   function initIndustriesMenu() {
     var item = document.querySelector('.industries-nav');
     if (!item) return;
-    var legacyIndustriesRail = item.querySelector('.industries-menu__rail');
-    if (legacyIndustriesRail) legacyIndustriesRail.remove();
-    item.querySelector('.industries-menu__content').innerHTML = '<div class="industries-menu__grid"><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>HRTech Visual</span></div><div><h3>HRTech</h3><p>Empowering workforce transformation through intelligent HR platforms and connected employee experiences.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>FinTech Visual</span></div><div><h3>FinTech</h3><p>Building secure, agile financial systems designed for scalability, automation, and trusted decision-making.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>RetailTech Visual</span></div><div><h3>RetailTech</h3><p>Driving retail growth through customer-focused technology, forecasting, and intelligent operations.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>InsurTech Visual</span></div><div><h3>InsurTech</h3><p>Modernizing insurance workflows with agile technology for risk assessment, policy management, and claims.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>CleanTech Visual</span></div><div><h3>CleanTech</h3><p>Advancing sustainability through intelligent software for energy, emissions, and operational optimization.</p></div></article><article class="industries-menu__tile"><div class="industries-menu__placeholder" aria-hidden="true">▧<span>Manufacturing Visual</span></div><div><h3>Manufacturing</h3><p>Improving production workflows with intelligent systems that increase quality, efficiency, and visibility.</p></div></article></div>';
-    var simpleTrigger = item.querySelector('#industries-trigger'), simpleTimer;
-    function simpleOpen(state) { item.classList.toggle('is-open', state); simpleTrigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'industries' })); }
-    simpleTrigger.addEventListener('click', function (event) { event.preventDefault(); simpleOpen(!item.classList.contains('is-open')); });
-    item.addEventListener('mouseenter', function () { clearTimeout(simpleTimer); simpleOpen(true); }); item.addEventListener('mouseleave', function () { simpleTimer = setTimeout(function () { simpleOpen(false); }, 130); });
-    document.addEventListener('click', function (event) { if (!item.contains(event.target)) simpleOpen(false); }); document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { simpleOpen(false); simpleTrigger.focus(); } }); document.addEventListener('novaiq-mega-open', function (event) { if (event.detail !== 'industries') simpleOpen(false); });
-    return;
-    var trigger = item.querySelector('#industries-trigger'), categories = item.querySelectorAll('[data-industry]'), image = item.querySelector('[data-industry-image]'), title = item.querySelector('[data-industry-title]'), description = item.querySelector('[data-industry-description]'), links = item.querySelector('[data-industry-links]'), cta = item.querySelector('[data-industry-cta]'), copy = item.querySelector('.industries-menu__copy'), timer;
-    var data = { hrtech:['HRTech','Build intelligent workforce systems that improve hiring, employee experience, skills visibility, and operational decision-making.','assets/images/ai/ai-dashboard.png',['Workforce Intelligence','Talent Analytics','Employee Experience Platforms']], fintech:['FinTech','Build trusted financial intelligence for risk, fraud, and compliance operations.','assets/images/capabilities/predectiveriskmodeling.png',['Risk Intelligence','Fraud Detection','Compliance Automation']], retail:['RetailTech','Connect demand, customer, and inventory intelligence across retail operations.','assets/images/capabilities/adaptivedemand.png',['Demand Forecasting','Personalization','Inventory Intelligence']], insur:['InsurTech','Modernize insurance decisions with governed risk and policy intelligence.','assets/images/capabilities/realtimecompilance.png',['Claims Automation','Risk Modeling','Policy Intelligence']], clean:['CleanTech','Use connected intelligence to improve energy and sustainability outcomes.','assets/images/ai/data-streams.png',['Energy Analytics','Sustainability Intelligence','Operational Optimization']], manufacturing:['Manufacturing','Make production systems more resilient, visible, and predictive.','assets/images/ai/automation-network.png',['Predictive Maintenance','Production Intelligence','Quality Monitoring']] };
-    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if(state) document.dispatchEvent(new CustomEvent('novaiq-mega-open',{detail:'industries'})); }
-    function activate(key) { var info=data[key]; categories.forEach(function(n){n.classList.toggle('is-active',n.dataset.industry===key);}); copy.classList.add('is-updating'); setTimeout(function(){image.src=info[2]; title.textContent=info[0]; description.textContent=info[1]; links.innerHTML=info[3].map(function(label){return '<a href="#">'+label+'</a>';}).join(''); cta.innerHTML='Explore '+info[0]+' <span>→</span>'; copy.classList.remove('is-updating');},90); }
-    trigger.addEventListener('click',function(e){e.preventDefault();open(!item.classList.contains('is-open'));}); categories.forEach(function(n){['mouseenter','focus'].forEach(function(t){n.addEventListener(t,function(){activate(n.dataset.industry);});});n.addEventListener('click',function(){activate(n.dataset.industry);});}); item.addEventListener('mouseenter',function(){clearTimeout(timer);open(true);});item.addEventListener('mouseleave',function(){timer=setTimeout(function(){open(false);},130);});document.addEventListener('click',function(e){if(!item.contains(e.target))open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);trigger.focus();}});document.addEventListener('novaiq-mega-open',function(e){if(e.detail!=='industries')open(false);});
+
+    var trigger = item.querySelector('#industries-trigger');
+    var timer;
+
+    function open(state) {
+      item.classList.toggle('is-open', state);
+      if (trigger) trigger.setAttribute('aria-expanded', String(state));
+      if (state) document.dispatchEvent(new CustomEvent('novaiq-mega-open', { detail: 'industries' }));
+    }
+
+    if (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(!item.classList.contains('is-open'));
+      });
+    }
+
+    item.addEventListener('mouseenter', function () { clearTimeout(timer); open(true); });
+    item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 140); });
+    document.addEventListener('click', function (e) { if (!item.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); if (trigger) trigger.focus(); } });
+    document.addEventListener('novaiq-mega-open', function (e) { if (e.detail !== 'industries') open(false); });
+  }
+
+  /* ---------------------------------------------------------------------
+     Careers Department Filter
+     Switches the active tab and filters job cards dynamically
+  --------------------------------------------------------------------- */
+  function initCareersFilter() {
+    var tabs = document.querySelectorAll('.careers-tab');
+    var cards = document.querySelectorAll('.job-card');
+    if (!tabs.length || !cards.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var category = tab.textContent.trim();
+        tabs.forEach(function (t) { t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+
+        cards.forEach(function (card) {
+          if (category === 'All Departments') {
+            card.style.display = 'flex';
+          } else {
+            var tag = card.querySelector('.job-tag');
+            var tagText = tag ? tag.textContent.trim() : '';
+            var match = (category.includes('Systems') && tagText.includes('Systems')) ||
+                        (category.includes('AI') && tagText.includes('AI')) ||
+                        (category.includes('Security') && tagText.includes('Security')) ||
+                        (category.includes('Product') && tagText.includes('Product'));
+            card.style.display = match ? 'flex' : 'none';
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Legal Document Table of Contents Active Link Switcher
+  --------------------------------------------------------------------- */
+  function initLegalToc() {
+    var links = document.querySelectorAll('.legal-toc a');
+    if (!links.length) return;
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function () {
+        links.forEach(function (l) { l.classList.remove('is-active'); });
+        link.classList.add('is-active');
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var targets = document.querySelectorAll('.legal-content h2[id]');
+      if (!targets.length) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            links.forEach(function (link) {
+              var href = link.getAttribute('href');
+              if (href === '#' + id) {
+                links.forEach(function (l) { l.classList.remove('is-active'); });
+                link.classList.add('is-active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -60% 0px' });
+
+      targets.forEach(function (target) { observer.observe(target); });
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Product Lifecycle Sticky Sub-Navigation Switcher
+  --------------------------------------------------------------------- */
+  function initLifecycleSubnav() {
+    var items = document.querySelectorAll('.lifecycle-subnav__item');
+    if (!items.length) return;
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        items.forEach(function (i) { i.classList.remove('is-active'); });
+        item.classList.add('is-active');
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var phases = document.querySelectorAll('.lifecycle-phase[id]');
+      if (!phases.length) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            items.forEach(function (item) {
+              var href = item.getAttribute('href');
+              if (href === '#' + id) {
+                items.forEach(function (i) { i.classList.remove('is-active'); });
+                item.classList.add('is-active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -55% 0px' });
+
+      phases.forEach(function (phase) { observer.observe(phase); });
+    }
   }
 
   function init() {
@@ -680,10 +819,14 @@
     initProductEngineeringMenu();
     initDataAiMenu();
     initEnterprisePracticesMenu();
+    initEnterprisePracticeLinks();
     initContactForm();
     initIndustriesMenu();
     initEnterpriseAiSelector();
     initDropdownNavigation();
+    initCareersFilter();
+    initLegalToc();
+    initLifecycleSubnav();
   }
 
   if (document.readyState === 'loading') {

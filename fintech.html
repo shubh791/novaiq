@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTech Software Engineering & AI Solutions — NOVAIQ</title>
+  <meta name="description" content="Architect high-frequency risk modeling, real-time fraud detection, open banking APIs, and compliant algorithmic systems with NOVAIQ FinTech software engineering.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">ENTERPRISE FINTECH PRACTICE</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">FinTech Software Engineering &amp; High-Frequency AI Systems</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Building sub-millisecond predictive risk engines, real-time AML fraud detection pipelines, open banking APIs, and PCI-DSS compliant financial infrastructure.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="contact.html" class="btn btn--primary">Schedule FinTech Briefing &rarr;</a>
+            <a href="#solutions" class="btn btn--secondary">Explore FinTech Solutions</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <img src="assets/images/industries/fintech.jpg" alt="FinTech Risk Modeling Dashboard">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            Real-Time Fraud Engine Active
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">&lt;4ms</div>
+            <div class="industry-floating-stat__lbl">Latency</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">&lt;4ms</div>
+          <div class="stat-label">Fraud Detection Latency</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$12.4B+</div>
+          <div class="stat-label">Transaction Volume Processed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">99.999%</div>
+          <div class="stat-label">System Uptime SLA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">PCI-DSS</div>
+          <div class="stat-label">Level 1 &amp; ISO 27001</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="FinTech Practice Sections">
+        <a href="#solutions" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Core Solutions
+        </a>
+        <a href="#capabilities" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> AI Capabilities
+        </a>
+        <a href="#architecture" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture
+        </a>
+        <a href="#impact" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Enterprise ROI
+        </a>
+      </nav>
+
+      <!-- PART 01: Core Domain Solutions (Visual Split Showcase) -->
+      <section id="solutions" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — DOMAIN ENGINEERING</span>
+          <h2 class="lifecycle-phase__title">FinTech Infrastructure &amp; Algorithmic Solutions</h2>
+          <p class="lifecycle-phase__desc">High-scale software architectures engineered for neo-banks, asset management firms, lending platforms, and payment orchestrators.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <img src="assets/images/industries/fintech/realtimefrauddetetction.png" alt="Real-Time Fraud Detection Engine">
+          </div>
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 01</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Real-Time Fraud &amp; AML Detection</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Stream processing ML engines that detect suspicious transaction velocity, identity spoofing, and money laundering patterns in under 4ms.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                TensorRT FP8 optimized inference model running on GPU clusters
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                OFAC sanctions list and PEP screening in sub-10ms
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Self-learning fraud anomaly detection with zero false positive spikes
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 02</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Automated Credit Scoring &amp; Risk Engines</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Alternative data credit scoring models, real-time liquidity risk simulation, and automated loan underwriting decision engines.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Incorporate bank feeds, cash-flow velocity, and utility telemetry
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Automated Fair Lending audit compliance reports
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="Credit Risk Scoring System">
+          </div>
+        </div>
+
+        <!-- Bento Grid with Media Slots -->
+        <div class="cx-bento-grid" style="margin-top: 2rem;">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/fintech/openaiandpaymentgateway.png" alt="Open Banking API Architecture">
+            </div>
+            <h3>Open Banking &amp; Payment Gateway APIs</h3>
+            <p>PSD2-compliant Open Banking APIs, ISO 20022 message parsers, and multi-rail payment routing across ACH, FedNow, and SWIFT.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/fintech/wealthmanagementandrobo.jpg" alt="Wealth Management Platform">
+            </div>
+            <h3>Wealth Management &amp; Robo-Advisory</h3>
+            <p>Algorithmic portfolio rebalancing, automated tax-loss harvesting, and real-time market data analytics pipelines.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 02: AI Capabilities & Integrations -->
+      <section id="capabilities" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — CAPABILITIES &amp; COMPLIANCE</span>
+          <h2 class="lifecycle-phase__title">Regulatory Compliance &amp; High-Frequency Capabilities</h2>
+          <p class="lifecycle-phase__desc">Engineering secure financial systems equipped with real-time auditability and fault-tolerant multi-cloud infrastructure.</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">ISO 20022 &amp; SWIFT Network Integration</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Native XML message transformation pipelines for cross-border settlements with automated sanctions screening against OFAC databases.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Sub-Millisecond Ledger Sync</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Distributed double-entry general ledger engines capable of handling 50,000+ financial transactions per second with acid compliance.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Regulatory RegTech Automation</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Automated SEC, FINRA, and FCA regulatory report generation with cryptographically verifiable transaction audit trails.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture & Pipeline -->
+      <section id="architecture" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — TECHNICAL PIPELINE</span>
+          <h2 class="lifecycle-phase__title">FinTech Reference Architecture</h2>
+          <p class="lifecycle-phase__desc">Low-latency event streaming architecture designed for zero data loss, HSM key management, and active-active multi-region failover.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame" style="padding: 0; overflow: hidden; background: color-mix(in oklch, var(--color-bg-secondary), var(--color-surface) 80%); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 16px); box-shadow: var(--shadow-card, 0 12px 30px rgba(0,0,0,0.12));">
+            <svg viewBox="0 0 800 340" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%;">
+              <style>
+                .fin-flow-line { stroke-dasharray: 8, 8; animation: flowDashFintech 2s linear infinite; }
+                .fin-flow-line-rev { stroke-dasharray: 8, 8; animation: flowDashFintechRev 2.5s linear infinite; }
+                .fin-node-glow { animation: fintechGlow 2.5s ease-in-out infinite; }
+                .fin-particle { animation: floatFintechParticle 3s ease-in-out infinite; }
+                @keyframes flowDashFintech { to { stroke-dashoffset: -32; } }
+                @keyframes flowDashFintechRev { to { stroke-dashoffset: 32; } }
+                @keyframes fintechGlow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+                @keyframes floatFintechParticle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+              </style>
+              <defs>
+                <linearGradient id="fin-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="fin-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="fin-grad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="fin-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Subtle Background Grid -->
+              <pattern id="fin-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--color-border)" stroke-width="0.75" opacity="0.3"/>
+              </pattern>
+              <rect width="800" height="340" fill="url(#fin-grid)"/>
+
+              <!-- Connecting Animated High-Frequency Streams -->
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="url(#fin-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="fin-flow-line" opacity="0.9"/>
+
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="url(#fin-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="fin-flow-line-rev" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="url(#fin-grad-2)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="#ffffff" stroke-width="2" fill="none" class="fin-flow-line" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="url(#fin-grad-3)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="#ffffff" stroke-width="2" fill="none" class="fin-flow-line-rev" opacity="0.9"/>
+
+              <!-- Left Node A: ISO 20022 Payment Streams -->
+              <g transform="translate(40, 60)" filter="url(#fin-shadow)" class="fin-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#10b981" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #10b981, transparent 85%)"/>
+                <path d="M22 30h12M30 24l4 6-4 6" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">ISO 20022</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">gRPC Payments</text>
+              </g>
+
+              <!-- Left Node B: Banking Telemetry -->
+              <g transform="translate(40, 220)" filter="url(#fin-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#3b82f6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #3b82f6, transparent 85%)"/>
+                <rect x="22" y="24" width="12" height="12" rx="3" stroke="#3b82f6" stroke-width="1.8"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Card Velocity</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">50k TPS Stream</text>
+              </g>
+
+              <!-- Central TensorRT GPU Fraud Core (Center Stage) -->
+              <g transform="translate(340, 120)" filter="url(#fin-shadow)">
+                <rect width="140" height="100" rx="16" fill="var(--color-bg-primary)" stroke="url(#fin-grad-1)" stroke-width="2.2"/>
+                <circle cx="70" cy="38" r="22" fill="url(#fin-grad-2)" class="fin-node-glow"/>
+                <path d="M62 38h16M70 30v16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="70" y="74" fill="var(--color-text-primary)" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif">GPU FRAUD ENGINE</text>
+                <text x="70" y="88" fill="#10b981" font-size="10" font-weight="600" text-anchor="middle" font-family="sans-serif">&lt;4ms TensorRT FP8</text>
+              </g>
+
+              <!-- Right Node A: FedNow / Settlement Rail -->
+              <g transform="translate(620, 60)" filter="url(#fin-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#6366f1" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #6366f1, transparent 85%)"/>
+                <path d="M22 30h12M28 24v12" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">FedNow Rail</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Settlement Sync</text>
+              </g>
+
+              <!-- Right Node B: AML Compliance Ledger -->
+              <g transform="translate(620, 220)" filter="url(#fin-shadow)" class="fin-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#8b5cf6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #8b5cf6, transparent 85%)"/>
+                <path d="M22 34l4-8 4 4 4-6" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">AML Audit Log</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">PCI-DSS Signed</text>
+              </g>
+
+              <!-- Floating Live Signal Pulses -->
+              <circle cx="270" cy="130" r="4" fill="#10b981"/>
+              <circle cx="530" cy="130" r="4" fill="#6366f1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 1rem;">// HIGH-FREQUENCY TRANSACTION PIPELINE</div>
+              <div style="display: grid; gap: 0.85rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                <div><strong style="color: var(--color-text-primary);">[1. Payment Request]</strong> TLS 1.3 gRPC endpoint ingestion.</div>
+                <div><strong style="color: var(--color-text-primary);">[2. Fraud Evaluation]</strong> TensorRT model evaluates 60s window velocity.</div>
+                <div><strong style="color: var(--color-text-primary);">[3. Ledger Sync]</strong> In-memory Redis ledger &amp; HSM signing.</div>
+                <div><strong style="color: var(--color-text-primary);">[4. Settlement]</strong> Route to FedNow rail with immutable audit log.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 04: ROI Impact & Security -->
+      <section id="impact" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 04 — ENTERPRISE IMPACT</span>
+          <h2 class="lifecycle-phase__title">Measurable Business Outcomes &amp; Security</h2>
+          <p class="lifecycle-phase__desc">Empowering financial institutions with unassailable security, speed, and operational efficiency.</p>
+        </div>
+
+        <div class="ta-perf-bento">
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">94%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Reduction in False Positives</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Minimize legitimate customer friction during fraud screening with contextual AI models.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">50k+</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">TPS Throughput</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Process peak financial trading or shopping holiday volumes with zero latency degradation.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">100%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">HSM Encrypted</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Hardware Security Module (HSM) key isolation with zero raw private key access in application memory.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">ENGINEER THE FUTURE OF FINANCE</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Talk with a FinTech Architecture Lead</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule an executive briefing to review payment gateway architectures, high-frequency fraud models, or Open Banking APIs.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Request FinTech Architecture Briefing &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

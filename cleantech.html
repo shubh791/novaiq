@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('novaiq-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanTech Software Engineering & AI Solutions — NOVAIQ</title>
+  <meta name="description" content="Build smart renewable energy grid analytics, carbon footprint accounting, IoT battery telemetry, and ESG compliance software with NOVAIQ CleanTech engineering.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <link rel="stylesheet" href="css/custom/industry-pages-premium.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- 2-Column Hero Split -->
+      <div class="industry-hero-split">
+        <div class="subpage-hero" style="text-align: left; margin: 0;">
+          <span class="subpage-badge">ENTERPRISE CLEANTECH PRACTICE</span>
+          <h1 class="subpage-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">CleanTech Software Engineering &amp; Smart Grid Intelligence</h1>
+          <p class="subpage-lead" style="max-width: 100%;">Building renewable energy grid analytics, automated carbon accounting engines, IoT battery health telemetry, and real-time ESG compliance software for global energy operators.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="contact.html" class="btn btn--primary">Schedule CleanTech Briefing &rarr;</a>
+            <a href="#solutions" class="btn btn--secondary">Explore CleanTech Solutions</a>
+          </div>
+        </div>
+
+        <!-- Hero Picture Visual Stage -->
+        <div class="industry-hero-visual">
+          <div class="industry-hero-visual__inner">
+            <img src="assets/images/industries/cleantech.jpg" alt="Smart Grid Intelligence Platform">
+          </div>
+          <div class="industry-visual-badge">
+            <span class="industry-visual-badge__dot"></span>
+            Grid Intelligence Stream Active
+          </div>
+          <div class="industry-floating-stat">
+            <div class="industry-floating-stat__val">4.2GW+</div>
+            <div class="industry-floating-stat__lbl">Clean Energy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">4.2GW+</div>
+          <div class="stat-label">Clean Energy Monitored</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">-28%</div>
+          <div class="stat-label">Grid Transmission Loss</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">12.5M</div>
+          <div class="stat-label">Tons CO2 Accounted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">ISO 14064</div>
+          <div class="stat-label">Audit Certified</div>
+        </div>
+      </div>
+
+      <!-- Sticky Phase Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="CleanTech Practice Sections">
+        <a href="#solutions" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> Core Solutions
+        </a>
+        <a href="#capabilities" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> AI Capabilities
+        </a>
+        <a href="#architecture" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> Architecture
+        </a>
+        <a href="#impact" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Enterprise ROI
+        </a>
+      </nav>
+
+      <!-- PART 01: Core Domain Solutions -->
+      <section id="solutions" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — DOMAIN ENGINEERING</span>
+          <h2 class="lifecycle-phase__title">Renewable Energy Systems &amp; Climate Platforms</h2>
+          <p class="lifecycle-phase__desc">Modern software architectures engineered for solar/wind operators, electric vehicle (EV) infrastructure, and corporate ESG reporting.</p>
+        </div>
+
+        <!-- Split Feature Row 1: Image Left + Content Right -->
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame">
+            <img src="assets/images/industries/cleantech/smartenegrygridanalysis.png" alt="Smart Energy Grid Analytics">
+          </div>
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 01</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Smart Energy Grid Analytics &amp; Load Balancing</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Predictive load balancing algorithms, solar/wind generation forecasting models, and automated microgrid dispatch systems.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Weather-integrated renewable generation forecasting 48 hours out
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Sub-second microgrid battery discharge dispatch algorithms
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split Feature Row 2: Content Left + Image Right -->
+        <div class="industry-split-showcase industry-split-showcase--reverse">
+          <div>
+            <span class="subpage-badge">FEATURE SHOWCASE 02</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text-primary); margin: 0.75rem 0;">Automated Carbon Accounting Engine</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.6; font-size: 0.95rem;">Real-time Scope 1, Scope 2, and Scope 3 greenhouse gas emission tracking engines compliant with GHG Protocol and SEC ESG mandates.</p>
+            <ul class="industry-feature-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Audit-ready ESG reporting export to SEC &amp; EU CSRD standards
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Direct IoT Smart Meter telemetry ingestion
+              </li>
+            </ul>
+          </div>
+          <div class="industry-picture-frame">
+            <img src="assets/images/industries/cleantech/automatedcarbonaccounting.jpg" alt="Carbon Footprint Accounting Dashboard">
+          </div>
+        </div>
+
+        <!-- Bento Grid with Media Slots -->
+        <div class="cx-bento-grid" style="margin-top: 2rem;">
+          
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/cleantech/batterystoragesystem.png" alt="Battery Energy Storage System">
+            </div>
+            <h3>Battery Energy Storage Systems (BESS)</h3>
+            <p>IoT battery health telemetry, State of Charge (SoC) prediction, degradation modeling, and automated peak-shaving arbitrage.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <div class="cx-bento-card__media">
+              <img src="assets/images/industries/cleantech/evchargingnetwork.jpg" alt="EV Charging Network">
+            </div>
+            <h3>EV Charging Network Management</h3>
+            <p>OCPP-compliant charger management software, dynamic load management across stations, and automated billing settlement engines.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PART 02: AI Capabilities & Integrations -->
+      <section id="capabilities" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — CAPABILITIES &amp; TELEMETRY</span>
+          <h2 class="lifecycle-phase__title">SCADA &amp; Industrial IoT Sensor Telemetry</h2>
+          <p class="lifecycle-phase__desc">Streaming high-frequency sensor metrics from wind turbines, solar inverters, and Smart Meters into cloud data lakes.</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">SCADA &amp; Modbus Industrial Protocols</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Native ingestion adapters for Modbus TCP, OPC UA, DNP3, and MQTT protocols with zero-latency edge sensor buffering.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Satellite &amp; Weather AI Ingestion</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Incorporate NOAA weather forecasts and satellite solar irradiance imagery to predict renewable generation output 48 hours in advance.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Verifiable Carbon Credit Tokens</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Cryptographically log clean energy generation certificates onto tamper-proof digital ledgers to prevent double-counting.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Architecture & Pipeline -->
+      <section id="architecture" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — TECHNICAL PIPELINE</span>
+          <h2 class="lifecycle-phase__title">CleanTech Reference Architecture</h2>
+          <p class="lifecycle-phase__desc">High-concurrency time-series telemetry pipeline built for sub-second grid balancing and energy dispatch.</p>
+        </div>
+
+        <div class="industry-split-showcase">
+          <div class="industry-picture-frame" style="padding: 0; overflow: hidden; background: color-mix(in oklch, var(--color-bg-secondary), var(--color-surface) 80%); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 16px); box-shadow: var(--shadow-card, 0 12px 30px rgba(0,0,0,0.12));">
+            <svg viewBox="0 0 800 340" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%;">
+              <style>
+                .cln-flow-line { stroke-dasharray: 8, 8; animation: flowDashClean 2.2s linear infinite; }
+                .cln-flow-line-rev { stroke-dasharray: 8, 8; animation: flowDashCleanRev 2.8s linear infinite; }
+                .cln-node-glow { animation: cleanGlow 2.5s ease-in-out infinite; }
+                .cln-particle { animation: floatCleanParticle 3s ease-in-out infinite; }
+                @keyframes flowDashClean { to { stroke-dashoffset: -32; } }
+                @keyframes flowDashCleanRev { to { stroke-dashoffset: 32; } }
+                @keyframes cleanGlow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+                @keyframes floatCleanParticle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+              </style>
+              <defs>
+                <linearGradient id="cln-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="cln-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="cln-grad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="cln-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Subtle Background Grid -->
+              <pattern id="cln-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--color-border)" stroke-width="0.75" opacity="0.3"/>
+              </pattern>
+              <rect width="800" height="340" fill="url(#cln-grid)"/>
+
+              <!-- Connecting Animated Telemetry Streams -->
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="url(#cln-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 90 C 270 90, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="cln-flow-line" opacity="0.9"/>
+
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="url(#cln-grad-1)" stroke-width="3" fill="none"/>
+              <path d="M 180 250 C 270 250, 270 170, 360 170" stroke="#ffffff" stroke-width="2" fill="none" class="cln-flow-line-rev" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="url(#cln-grad-2)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 90, 640 90" stroke="#ffffff" stroke-width="2" fill="none" class="cln-flow-line" opacity="0.9"/>
+
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="url(#cln-grad-3)" stroke-width="3" fill="none"/>
+              <path d="M 480 170 C 560 170, 560 250, 640 250" stroke="#ffffff" stroke-width="2" fill="none" class="cln-flow-line-rev" opacity="0.9"/>
+
+              <!-- Left Node A: SCADA & Modbus Streams -->
+              <g transform="translate(40, 60)" filter="url(#cln-shadow)" class="cln-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#10b981" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #10b981, transparent 85%)"/>
+                <path d="M22 30h12M28 22v16" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">SCADA Grid</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Modbus / OPC UA</text>
+              </g>
+
+              <!-- Left Node B: Smart Meter Telemetry -->
+              <g transform="translate(40, 220)" filter="url(#cln-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#06b6d4" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #06b6d4, transparent 85%)"/>
+                <rect x="22" y="24" width="12" height="12" rx="3" stroke="#06b6d4" stroke-width="1.8"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">Smart Meters</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">100k IoT Signals</text>
+              </g>
+
+              <!-- Central AI Grid Dispatch Core (Center Stage) -->
+              <g transform="translate(340, 120)" filter="url(#cln-shadow)">
+                <rect width="140" height="100" rx="16" fill="var(--color-bg-primary)" stroke="url(#cln-grad-1)" stroke-width="2.2"/>
+                <circle cx="70" cy="38" r="22" fill="url(#cln-grad-2)" class="cln-node-glow"/>
+                <path d="M62 38h16M70 30v16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="70" y="74" fill="var(--color-text-primary)" font-size="12" font-weight="800" text-anchor="middle" font-family="sans-serif">GRID DISPATCH CORE</text>
+                <text x="70" y="88" fill="#10b981" font-size="10" font-weight="600" text-anchor="middle" font-family="sans-serif">Sub-Second Load Sync</text>
+              </g>
+
+              <!-- Right Node A: BESS Battery Storage -->
+              <g transform="translate(620, 60)" filter="url(#cln-shadow)">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#3b82f6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #3b82f6, transparent 85%)"/>
+                <path d="M22 30h12M30 24l4 6-4 6" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">BESS Storage</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">Battery Arbitrage</text>
+              </g>
+
+              <!-- Right Node B: ESG & Carbon Compliance -->
+              <g transform="translate(620, 220)" filter="url(#cln-shadow)" class="cln-particle">
+                <rect width="140" height="60" rx="12" fill="var(--color-bg-primary)" stroke="#8b5cf6" stroke-width="1.6"/>
+                <circle cx="28" cy="30" r="14" fill="color-mix(in oklch, #8b5cf6, transparent 85%)"/>
+                <path d="M22 34l4-8 4 4 4-6" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="50" y="27" fill="var(--color-text-primary)" font-size="12" font-weight="700" font-family="sans-serif">ESG Carbon Log</text>
+                <text x="50" y="42" fill="var(--color-text-tertiary)" font-size="10" font-family="sans-serif">SEC Audit Ready</text>
+              </g>
+
+              <!-- Floating Live Signal Pulses -->
+              <circle cx="270" cy="130" r="4" fill="#10b981"/>
+              <circle cx="530" cy="130" r="4" fill="#3b82f6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ta-terminal-card" style="padding: 1.5rem; border-radius: var(--radius-xl); background: var(--color-bg-secondary); border: 1px solid var(--color-border);">
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-strong); margin-bottom: 1rem;">// SMART GRID TELEMETRY PIPELINE</div>
+              <div style="display: grid; gap: 0.85rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                <div><strong style="color: var(--color-text-primary);">[1. Telemetry Ingestion]</strong> Stream 100,000+ IoT signals/sec via MQTT.</div>
+                <div><strong style="color: var(--color-text-primary);">[2. Time-Series Aggregation]</strong> TimescaleDB clusters calculate load.</div>
+                <div><strong style="color: var(--color-text-primary);">[3. AI Load Balancing]</strong> Neural net triggers battery BESS discharge.</div>
+                <div><strong style="color: var(--color-text-primary);">[4. Carbon Compliance]</strong> Record carbon offset values &amp; ESG feeds.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 04: ROI Impact & Security -->
+      <section id="impact" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 04 — ENTERPRISE IMPACT</span>
+          <h2 class="lifecycle-phase__title">Measurable Sustainability Outcomes</h2>
+          <p class="lifecycle-phase__desc">Accelerating energy transition through scalable, data-driven climate technology.</p>
+        </div>
+
+        <div class="ta-perf-bento">
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">32%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Increase in Renewable Yield</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Maximize energy capture with AI solar tracking and predictive inverter maintenance.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">100%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Audit-Ready Carbon Data</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Automate Scope 1-3 carbon reporting compliant with ISO 14064 standards.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">&lt;100ms</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Microgrid Dispatch Latency</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary);">Sub-second energy dispatch decisions to protect grid stability during peak loads.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">POWERING SUSTAINABLE ENTERPRISES</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Talk with a CleanTech Engineering Lead</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule a technical briefing to evaluate smart grid analytics, carbon accounting engines, or BESS telemetry.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Request CleanTech Architecture Briefing &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

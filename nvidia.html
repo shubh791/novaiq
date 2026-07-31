@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIDIA GPU Acceleration &amp; Deep Learning Inference — NOVAIQ</title>
+  <meta name="description" content="NVIDIA H100/A100 Tensor Core GPU acceleration, TensorRT quantization, Triton Inference Server, and NeMo distributed training with NOVAIQ.">
+  <script>
+    (function(){try{document.documentElement.dataset.theme=localStorage.getItem('novaiq-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}})()
+  </script>
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="page-main" style="padding-top: 3rem;">
+    <div class="container">
+      
+      <!-- Subpage Hero -->
+      <section class="subpage-hero">
+        <span class="subpage-badge">NOVAIQ ENTERPRISE PRACTICE — NVIDIA ACCELERATION</span>
+        <h1 class="subpage-title">NVIDIA GPU Acceleration &amp; Deep Learning Compute Optimization</h1>
+        <p class="subpage-lead">Maximize compute throughput and slash inference costs using NVIDIA H100/A100 Tensor Core GPUs, TensorRT execution graphs, and Triton Inference Server.</p>
+        
+        <!-- Key Performance Metrics Grid -->
+        <div class="stat-grid" style="margin-top: 2.5rem;">
+          <div class="stat-card">
+            <div class="stat-number">4.2x</div>
+            <div class="stat-label">TensorRT Inference Speedup</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">99.8%</div>
+            <div class="stat-label">GPU Cluster Utilization</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">&lt;0.1ms</div>
+            <div class="stat-label">Cold Start Latency</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">60%</div>
+            <div class="stat-label">VRAM Footprint Reduction</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky Sub-Navigation Bar -->
+      <nav class="lifecycle-subnav-sticky" aria-label="NVIDIA Capabilities">
+        <a href="#migration" class="lifecycle-subnav__item is-active">
+          <span class="lifecycle-subnav__num">01</span> AI Migration
+        </a>
+        <a href="#consulting" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">02</span> Consulting Services
+        </a>
+        <a href="#infrastructure" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">03</span> GPU Infrastructure
+        </a>
+        <a href="#optimization" class="lifecycle-subnav__item">
+          <span class="lifecycle-subnav__num">04</span> Workload Optimization
+        </a>
+      </nav>
+
+      <!-- PART 01: Nvidia AI Migration -->
+      <section id="migration" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 01 — WORKLOAD TRANSITION</span>
+          <h2 class="lifecycle-phase__title">NVIDIA AI Workload Migration</h2>
+          <p class="lifecycle-phase__desc">Migrating legacy CPU-bound PyTorch/TensorFlow models to GPU-accelerated cloud clusters (AWS P5/P4, Azure NDv4, GCP a3).</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">CPU-to-GPU Code Profiling &amp; Refactoring</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Profile model execution bottlenecks using NVIDIA Nsight Systems and convert CPU tensor operations to CUDA-accelerated primitives.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Zero-Downtime Model Migration</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Migrate live inference traffic to GPU pods with blue/green deployment strategy and real-time accuracy parity checks.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 02: Nvidia Consulting Services -->
+      <section id="consulting" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 02 — COMPUTE ARCHITECTURE PLANNING</span>
+          <h2 class="lifecycle-phase__title">NVIDIA Consulting &amp; Cluster Design</h2>
+          <p class="lifecycle-phase__desc">Strategic compute planning, GPU VRAM sizing, NVLink topology selection, and hardware cost optimization.</p>
+        </div>
+
+        <div class="cx-bento-grid">
+          <div class="cx-bento-card cx-bento-card--large">
+            <div class="cx-bento-stat">H100 / A100</div>
+            <h3 style="margin: 0 0 0.5rem; font-family: var(--font-heading); color: var(--color-text-primary);">NVLink Cluster Blueprinting</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Multi-node NVLink InfiniBand GPU cluster configuration for distributed LLM pre-training and fine-tuning using NVIDIA Megatron-LM.</p>
+          </div>
+
+          <div class="cx-bento-card">
+            <h4 style="margin: 0 0 0.5rem; font-family: var(--font-heading); color: var(--color-text-primary);">NeMo Guardrails Integration</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.5;">Hardware-accelerated safety checking blocking unsafe user prompts and model hallucinations in sub-millisecond execution windows.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 03: Accelerated AI Infrastructure -->
+      <section id="infrastructure" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 03 — HIGH-DENSITY GPU CLUSTERS</span>
+          <h2 class="lifecycle-phase__title">Accelerated AI Infrastructure &amp; Triton Serving</h2>
+          <p class="lifecycle-phase__desc">Deploying Triton Inference Server and Multi-Instance GPU (MIG) slice partitioning for multi-tenant enterprise serving.</p>
+        </div>
+
+        <div class="ta-perf-bento">
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">99.8%</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Triton Dynamic Batching</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.55;">Triton Inference Server dynamic request queuing eliminating idle GPU clock cycles across multi-node H100 clusters.</p>
+          </div>
+
+          <div class="ta-perf-card">
+            <div class="ta-perf-stat">MIG</div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">Multi-Instance GPU Partitioning</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.55;">Partition physical A100/H100 GPUs into isolated hardware instances to maximize multi-tenant workload density.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 04: GPU Workload Optimization -->
+      <section id="optimization" class="lifecycle-phase">
+        <div class="lifecycle-phase__header">
+          <span class="lifecycle-phase__tag">PART 04 — QUANTIZATION &amp; TENSORRT</span>
+          <h2 class="lifecycle-phase__title">GPU Workload Optimization &amp; TensorRT</h2>
+          <p class="lifecycle-phase__desc">FP8/INT8 model quantization, kernel fusion, and CUDA graph optimizations for maximum throughput.</p>
+        </div>
+
+        <div class="cx-feature-stack">
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">TensorRT Graph Compilation</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Compile PyTorch and ONNX models into TensorRT engine execution graphs to achieve up to 4.2x inference speedup.</p>
+          </div>
+
+          <div class="cx-stack-item">
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); color: var(--color-text-primary);">INT8 &amp; FP8 Quantization</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55;">Reduce GPU VRAM consumption by up to 60% with post-training quantization (PTQ) while preserving 99.5%+ model accuracy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Callout Banner -->
+      <div style="padding: clamp(2rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), var(--color-glass-strong) 40%), color-mix(in oklch, var(--color-surface), transparent 20%)); border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%); box-shadow: var(--shadow-card); text-align: center; margin: 4rem 0;">
+        <span class="subpage-badge">MAXIMIZE GPU ROI</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: var(--fw-bold); margin: 0.85rem 0 1rem; color: var(--color-text-primary);">Consult with NOVAIQ NVIDIA Compute Engineers</h2>
+        <p style="max-width: 60ch; margin: 0 auto 1.75rem; color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">Schedule an acceleration audit to evaluate TensorRT quantization, Triton dynamic batching, and GPU cluster cost optimization.</p>
+        <a href="contact.html" class="btn btn--primary btn--large">Schedule GPU Acceleration Audit &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="js/components.js"></script>
+</body>
+</html>

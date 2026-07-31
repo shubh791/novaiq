@@ -5,24 +5,41 @@
    ============================================================================= */
 /* .btn and its variants. Depends on: tokens.css. Used by nearly every section — keep this loading before section files. */
 .btn {
+  position: relative !important;
+  overflow: hidden !important;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   white-space: nowrap;
   font-family: var(--font-body);
   font-weight: var(--fw-semibold);
   font-size: var(--text-base);
-  padding: 0.9rem 1.75rem;
-  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid transparent;
   text-decoration: none;
   cursor: pointer;
+  width: auto;
+  max-width: max-content;
+  align-self: inline-flex;
+  flex: 0 0 auto;
+  box-sizing: border-box;
   background-position: 0% 50%;
   background-size: 160% 160%;
   box-shadow: 0 1px 0 oklch(100% 0 0 / 0.22) inset;
   transition: background-position 0.45s var(--ease-out-expo), background var(--transition-slow),
     color var(--transition-slow), border-color var(--transition-slow), transform 0.35s var(--ease-out-expo),
     box-shadow 0.35s var(--ease-out-expo), filter var(--transition-slow);
+}
+
+.btn__ripple {
+  position: absolute !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+  opacity: 0.18 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
 }
 
 .btn:focus-visible {
