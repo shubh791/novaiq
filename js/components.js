@@ -5,13 +5,13 @@
   function load() {
     document.documentElement.classList.add('is-loading-shared-layout');
     return fetch('index.html', { cache: 'no-store' }).then(function (response) {
-      if (!response.ok) throw new Error('NeuroSoft shared layout requires a local web server.');
+      if (!response.ok) throw new Error('Neuron Technologies shared layout requires a local web server.');
       return response.text();
     }).then(function (source) {
       var documentFromHome = new DOMParser().parseFromString(source, 'text/html');
       var header = documentFromHome.querySelector('.site-header');
       var footer = documentFromHome.querySelector('.site-footer');
-      if (!header || !footer) throw new Error('NeuroSoft shared layout was not found.');
+      if (!header || !footer) throw new Error('Neuron Technologies shared layout was not found.');
       header.classList.add('shared-production-header');
       var closing = footer.querySelector('.site-footer__closing');
       if (closing) {
@@ -46,7 +46,7 @@
       }
       var headerMount = document.getElementById('header') || document.querySelector('.site-header');
       var footerMount = document.getElementById('footer') || document.querySelector('.site-footer');
-      if (!headerMount || !footerMount) throw new Error('NeuroSoft shared layout mounts are missing.');
+      if (!headerMount || !footerMount) throw new Error('Neuron Technologies shared layout mounts are missing.');
       headerMount.replaceWith(header);
       footerMount.replaceWith(footer);
       header.querySelectorAll('a[href="#contact"]').forEach(function (link) { link.href = 'contact.html'; });
@@ -74,7 +74,7 @@
         document.body.appendChild(effects);
       }
       document.documentElement.classList.remove('is-loading-shared-layout');
-      document.dispatchEvent(new CustomEvent('NeuroSoft:shared-layout-ready'));
+      document.dispatchEvent(new CustomEvent('Neuron Technologies:shared-layout-ready'));
     });
   }
   load().catch(function (error) { document.documentElement.classList.remove('is-loading-shared-layout'); console.error(error); });

@@ -7,18 +7,24 @@
    Depends on: tokens.css.
    ============================================================================= */
 .theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid color-mix(in oklch, var(--color-border), var(--color-accent) 16%);
-  border-radius: 50%;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  border: 1px solid color-mix(in oklch, var(--color-border), var(--color-accent) 25%);
   background: linear-gradient(145deg, var(--color-glass-strong), color-mix(in oklch, var(--color-accent-soft), transparent 55%));
   box-shadow: 0 1px 0 oklch(100% 0 0 / 0.26) inset;
   color: var(--color-text-primary);
   cursor: pointer;
-  flex-shrink: 0;
+  flex-shrink: 0 !important;
   transition: border-color var(--transition-base), color var(--transition-base), transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
 }
 

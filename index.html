@@ -9,7 +9,7 @@
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem('NeuroSoft-theme');
+        var stored = localStorage.getItem('NeuronTechnologies-theme');
         var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       } catch (err) {}
@@ -17,8 +17,8 @@
   </script>
   <style>html[data-theme="dark"] { background: oklch(12% 0.026 264); color-scheme: dark; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NeuroSoft — Engineering Enterprise Intelligence</title>
-  <meta name="description" content="NeuroSoft builds the automation and infrastructure layer enterprises use to turn signal into decisions — securely, continuously, at any scale.">
+  <title>Neuron Technologies — Engineering Enterprise Intelligence</title>
+  <meta name="description" content="Neuron Technologies builds the automation and infrastructure layer enterprises use to turn signal into decisions — securely, continuously, at any scale.">
 
   <!-- Web fonts: Space Grotesk (headings), Inter (body), IBM Plex Mono (labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,13 +74,10 @@
     <div class="boot__content">
       <div class="boot__logo-wrap">
         <span class="boot__logo-halo" aria-hidden="true"></span>
-        <svg class="boot__logo" width="48" height="48" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <circle cx="14" cy="18" r="9" fill="none" stroke="var(--color-accent-strong)" stroke-width="2"></circle>
-          <circle cx="22" cy="10" r="4" fill="var(--color-accent)"></circle>
-        </svg>
+        <img class="boot__logo" src="favicon.ico" alt="" width="48" height="48" style="border-radius: 50%; object-fit: cover;">
       </div>
       <div class="boot__lines">
-        <span class="boot__line" style="--boot-index: 0;">Initializing NeuroSoft systems</span>
+        <span class="boot__line" style="--boot-index: 0;">Initializing Neuron Technologies systems</span>
         <span class="boot__line" style="--boot-index: 1;">Authenticating secure channel</span>
         <span class="boot__line boot__line--final" style="--boot-index: 2;">System online</span>
       </div>
@@ -94,10 +91,10 @@
       try {
         var boot = document.querySelector('[data-boot]');
         if (!boot) return;
-        if (sessionStorage.getItem('NeuroSoft-booted')) {
+        if (sessionStorage.getItem('NeuronTechnologies-booted')) {
           boot.classList.add('boot--skip');
         } else {
-          sessionStorage.setItem('NeuroSoft-booted', '1');
+          sessionStorage.setItem('NeuronTechnologies-booted', '1');
         }
       } catch (err) {}
     })();
@@ -139,10 +136,10 @@
       <nav class="site-header__nav" aria-label="Primary">
 
         <!-- Logo lockup -->
-        <a class="site-header__logo" href="index.html" aria-label="NeuroSoft home">
+        <a class="site-header__logo" href="index.html" aria-label="Neuron Technologies home">
           <img class="site-brand__mark" src="favicon.ico" alt="" width="30" height="30">
           <span class="site-header__logo-text">
-            <span class="site-header__wordmark">NeuroSoft</span>
+            <span class="site-header__wordmark">Neuron Technologies</span>
           </span>
         </a>
 
@@ -503,7 +500,7 @@
             </h1>
 
             <p class="hero__lead">
-              NeuroSoft builds the automation and infrastructure layer enterprises use to turn signal into decisions &mdash; securely, continuously, at any scale.
+              Neuron Technologies builds the automation and infrastructure layer enterprises use to turn signal into decisions &mdash; securely, continuously, at any scale.
             </p>
 
             <div class="cluster hero__actions">
@@ -624,7 +621,7 @@
          SECTION: SERVICES
          [EDIT_GUIDE anchor: "SERVICES"]
          Hub-and-node network diagram: animated SVG connector paths radiate
-         from a central "NeuroSoft" hub to six floating glass-panel service
+         from a central "Neuron Technologies" hub to six floating glass-panel service
          modules. Collapses to a stacked list on narrow viewports — same
          markup, CSS-only reflow (mirrors the responsive pattern already
          used by the How It Works workflow connectors).
@@ -647,7 +644,7 @@
           </p>
         </div>
 
-        <div class="services__network" aria-label="NeuroSoft service offerings">
+        <div class="services__network" aria-label="Neuron Technologies service offerings">
 
           <svg class="services__connectors" viewBox="0 0 1000 600" fill="none" aria-hidden="true" focusable="false">
             <defs>
@@ -699,7 +696,7 @@
           <div class="services__hub" aria-hidden="true">
             <div class="services__hub-ring"></div>
             <div class="services__hub-core">
-              <span class="services__hub-label">NeuroSoft</span>
+              <span class="services__hub-label">Neuron Technologies</span>
             </div>
           </div>
 
@@ -871,7 +868,7 @@
         <div class="enterprise-ai__content stack">
           <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Enterprise AI Development</span>
           <h2 id="enterprise-ai-heading" class="enterprise-ai__heading">AI systems engineered for real enterprise operations.</h2>
-          <p class="enterprise-ai__lead">From intelligent agents and predictive models to governed data pipelines and production-grade deployment, NeuroSoft builds the full AI foundation enterprises need to move from experimentation to measurable impact.</p>
+          <p class="enterprise-ai__lead">From intelligent agents and predictive models to governed data pipelines and production-grade deployment, Neuron Technologies builds the full AI foundation enterprises need to move from experimentation to measurable impact.</p>
           <a class="btn btn--primary" href="#capabilities">Explore AI Capabilities <span aria-hidden="true">&rarr;</span></a>
           <p class="enterprise-ai__trust"><span aria-hidden="true"></span>Built for secure, governed, production-scale AI.</p>
         </div>
@@ -1332,12 +1329,12 @@
 
             <h2 id="cta-heading" class="site-footer__closing-heading">Engineering intelligence that moves business forward.</h2>
             <p class="site-footer__closing-lead">
-              NeuroSoft turns enterprise signal into confident, continuous decisions &mdash; so your teams spend less time reacting and more time building.
+              Neuron Technologies turns enterprise signal into confident, continuous decisions &mdash; so your teams spend less time reacting and more time building.
             </p>
             <div class="cluster site-footer__closing-actions">
               <span class="magnetic">
                 <a class="btn btn--primary" href="contact.html">
-                  Build With NeuroSoft <span aria-hidden="true">&rarr;</span>
+                  Build With Neuron Technologies <span aria-hidden="true">&rarr;</span>
                 </a>
               </span>
               <a class="btn btn--link" href="#platform">
@@ -1462,36 +1459,36 @@
     <div class="container site-footer__grid">
 
       <div class="site-footer__brand">
-        <a class="site-footer__logo" href="index.html" aria-label="NeuroSoft home">
+        <a class="site-footer__logo" href="index.html" aria-label="Neuron Technologies home">
           <img class="site-brand__mark" src="favicon.ico" alt="" width="28" height="28">
-          <span class="site-header__wordmark">NeuroSoft</span>
+          <span class="site-header__wordmark">Neuron Technologies</span>
         </a>
         <p class="site-footer__brand-desc">We build the software engineering and automation infrastructure layer enterprises use to scale AI systems globally.</p>
       </div>
 
       <address class="site-footer__office">
-        <h3 class="site-footer__nav-heading"><svg class="site-footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Head Office</h3>
-        <p class="site-footer__address-text">1284, 2nd Floor, 5th Block, HBR Layout, Outer Ring Road, Bengaluru, Karnataka 560043, India</p>
+        <h3 class="site-footer__nav-heading"><svg class="site-footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Gurgaon Office</h3>
+        <p class="site-footer__address-text">CLC Tower, Plot No. 146, Sector 44, Near HUDA City Centre Metro Station, Gurugram, Haryana 122003, India</p>
       </address>
 
       <address class="site-footer__office">
-        <h3 class="site-footer__nav-heading"><svg class="site-footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Gurgaon Office</h3>
-        <p class="site-footer__address-text">Unitech Cyber Park 2, 3rd Floor, Tower-B, Sector 39, Gurgaon, Haryana 122002, India</p>
+        <h3 class="site-footer__nav-heading"><svg class="site-footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Chennai Office</h3>
+        <p class="site-footer__address-text">Plot No. 73, Electrical and Electronics Industrial Estate, Rajiv Gandhi Salai, Zone 1, Perungudi, Chennai, Tamil Nadu 600096</p>
       </address>
 
       <div class="site-footer__contact">
         <h3 class="site-footer__nav-heading"><svg class="site-footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Contact Us</h3>
         <p class="site-footer__inquiry-text">For any inquiries, technical assistance, or business requests, feel free to reach out to us at:</p>
-        <a href="mailto:support@neurosoft.co.in" class="site-footer__email-btn">
+        <a href="mailto:support@neurontechnologies.co.in" class="site-footer__email-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 8 6 8-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
-          support@neurosoft.co.in
+          support@neurontechnologies.co.in
         </a>
       </div>
     </div>
 
     <!-- Bottom bar -->
     <div class="container site-footer__bottom">
-      <address class="site-footer__copyright">&copy; 2026 NeuroSoft. All Rights Reserved.</address>
+      <address class="site-footer__copyright">&copy; 2026 Neuron Technologies. All Rights Reserved.</address>
       <ul class="site-footer__legal">
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="terms.html">Terms</a></li>

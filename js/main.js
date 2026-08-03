@@ -1,5 +1,5 @@
 /*!
- * NeuroSoft — main.js
+ * Neuron Technologies — main.js
  * Vanilla JS only. No frameworks, no build step. Every effect here is
  * progressive enhancement: the page is fully usable with this file removed
  * (nav links still jump via native anchors, the AI assistant still opens via
@@ -266,7 +266,7 @@
     var toggles = document.querySelectorAll('[data-theme-toggle]');
     if (!toggles.length) return;
 
-    var STORAGE_KEY = 'NeuroSoft-theme';
+    var STORAGE_KEY = 'NeuronTechnologies-theme';
 
     function reflect(theme) {
       toggles.forEach(function (btn) {
@@ -566,7 +566,7 @@
     function setOpen(open) {
       item.classList.toggle('is-open', open);
       trigger.setAttribute('aria-expanded', String(open));
-      if (open) document.dispatchEvent(new CustomEvent('NeuroSoft-mega-open', { detail: 'product-engineering' }));
+      if (open) document.dispatchEvent(new CustomEvent('Neuron Technologies-mega-open', { detail: 'product-engineering' }));
     }
     function activate(name) {
       categories.forEach(function (category) {
@@ -588,7 +588,7 @@
     item.addEventListener('mouseleave', function () { closeTimer = setTimeout(function () { setOpen(false); }, 130); });
     document.addEventListener('click', function (event) { if (!item.contains(event.target)) setOpen(false); });
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { setOpen(false); trigger.focus(); } });
-    document.addEventListener('NeuroSoft-mega-open', function (event) { if (event.detail !== 'product-engineering') setOpen(false); });
+    document.addEventListener('Neuron Technologies-mega-open', function (event) { if (event.detail !== 'product-engineering') setOpen(false); });
     menu.addEventListener('keydown', function (event) { if (event.key === 'Escape') setOpen(false); });
   }
 
@@ -599,7 +599,7 @@
     var categories = item.querySelectorAll('[data-data-ai-category]');
     var panels = item.querySelectorAll('[data-data-ai-panel]');
     var timer;
-    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('NeuroSoft-mega-open', { detail: 'data-ai' })); }
+    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('Neuron Technologies-mega-open', { detail: 'data-ai' })); }
     function activate(name) { categories.forEach(function (node) { var active = node.dataset.dataAiCategory === name; node.classList.toggle('is-active', active); node.setAttribute('aria-selected', String(active)); }); panels.forEach(function (panel) { panel.classList.toggle('is-active', panel.dataset.dataAiPanel === name); }); }
     trigger.addEventListener('click', function (event) {
       event.preventDefault();
@@ -610,7 +610,7 @@
     item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 130); });
     document.addEventListener('click', function (event) { if (!item.contains(event.target)) open(false); });
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { open(false); trigger.focus(); } });
-    document.addEventListener('NeuroSoft-mega-open', function (event) { if (event.detail !== 'data-ai') open(false); });
+    document.addEventListener('Neuron Technologies-mega-open', function (event) { if (event.detail !== 'data-ai') open(false); });
   }
 
   function initEnterprisePracticesMenu() {
@@ -620,7 +620,7 @@
     var categories = item.querySelectorAll('[data-practices-category]');
     var panels = item.querySelectorAll('[data-practices-panel]');
     var timer;
-    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('NeuroSoft-mega-open', { detail: 'enterprise-practices' })); }
+    function open(state) { item.classList.toggle('is-open', state); trigger.setAttribute('aria-expanded', String(state)); if (state) document.dispatchEvent(new CustomEvent('Neuron Technologies-mega-open', { detail: 'enterprise-practices' })); }
     function activate(name) { categories.forEach(function (node) { var active = node.dataset.practicesCategory === name; node.classList.toggle('is-active', active); node.setAttribute('aria-selected', String(active)); }); panels.forEach(function (node) { node.classList.toggle('is-active', node.dataset.practicesPanel === name); }); }
     trigger.addEventListener('click', function (event) {
       event.preventDefault();
@@ -628,7 +628,7 @@
     });
     categories.forEach(function (node) { ['mouseenter', 'focus'].forEach(function (type) { node.addEventListener(type, function () { activate(node.dataset.practicesCategory); }); }); node.addEventListener('click', function () { activate(node.dataset.practicesCategory); }); });
     item.addEventListener('mouseenter', function () { clearTimeout(timer); open(true); }); item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 130); });
-    document.addEventListener('click', function (event) { if (!item.contains(event.target)) open(false); }); document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { open(false); trigger.focus(); } }); document.addEventListener('NeuroSoft-mega-open', function (event) { if (event.detail !== 'enterprise-practices') open(false); });
+    document.addEventListener('click', function (event) { if (!item.contains(event.target)) open(false); }); document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { open(false); trigger.focus(); } }); document.addEventListener('Neuron Technologies-mega-open', function (event) { if (event.detail !== 'enterprise-practices') open(false); });
   }
 
   function initEnterprisePracticeLinks() {
@@ -678,7 +678,7 @@
     function open(state) {
       item.classList.toggle('is-open', state);
       if (trigger) trigger.setAttribute('aria-expanded', String(state));
-      if (state) document.dispatchEvent(new CustomEvent('NeuroSoft-mega-open', { detail: 'industries' }));
+      if (state) document.dispatchEvent(new CustomEvent('Neuron Technologies-mega-open', { detail: 'industries' }));
     }
 
     if (trigger) {
@@ -692,7 +692,7 @@
     item.addEventListener('mouseleave', function () { timer = setTimeout(function () { open(false); }, 140); });
     document.addEventListener('click', function (e) { if (!item.contains(e.target)) open(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); if (trigger) trigger.focus(); } });
-    document.addEventListener('NeuroSoft-mega-open', function (e) { if (e.detail !== 'industries') open(false); });
+    document.addEventListener('Neuron Technologies-mega-open', function (e) { if (e.detail !== 'industries') open(false); });
   }
 
   /* ---------------------------------------------------------------------

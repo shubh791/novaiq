@@ -1,10 +1,10 @@
-# NeuroSoft Design System
+# Neuron Technologies Design System
 
 ## Brand foundations
 
-- **Brand name:** NeuroSoft
+- **Brand name:** Neuron Technologies
 - **Positioning:** Engineering Enterprise Intelligence
-- **Primary support contact:** `support@neurosoft.co.in`
+- **Primary support contact:** `support@neurontechnologies.co.in`
 - **Brand mark:** `favicon.ico`, reused in the shared header and footer.
 
 The product uses the existing OKLCH token system in `css/base/tokens.css`. Use token variables instead of introducing hard-coded colors, sizes, or shadows.
@@ -28,9 +28,9 @@ The product uses the existing OKLCH token system in `css/base/tokens.css`. Use t
 
 The shared footer contains four sections:
 
-1. NeuroSoft brand mark and enterprise-intelligence description.
-2. Head office address in Bengaluru.
-3. Gurgaon office address.
+1. Neuron Technologies brand mark and enterprise-intelligence description.
+2. Gurgaon office address in Gurugram.
+3. Chennai office address in Chennai.
 4. Contact card with the support email.
 
 Use the location and email SVG icons already in the footer markup. On desktop, address/contact columns use a left divider; on smaller screens they stack without dividers. The support email must remain a semantic `mailto:` link and wrap safely on narrow screens.

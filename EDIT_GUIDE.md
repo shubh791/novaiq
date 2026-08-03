@@ -1,4 +1,4 @@
-# NeuroSoft Editing Guide
+# Neuron Technologies Editing Guide
 
 ## Shared layout source
 
@@ -24,18 +24,18 @@ Update these two files together whenever contact information changes:
 
 Current values:
 
-- Head office: 1284, 2nd Floor, 5th Block, HBR Layout, Service Road, Outer Ring Road, Bengaluru, Karnataka 560043, India.
-- Gurgaon office: Unitech Cyber Park 2, 3rd Floor, Tower-B, Unitech Cyber Park, Sector - 39, Gurgaon 122002.
-- Support: `support@neurosoft.co.in`
+- Gurgaon office: CLC Tower, Plot No. 146, Sector 44, Near HUDA City Centre Metro Station, Gurugram, Haryana 122003, India.
+- Chennai office: Plot No. 73, Electrical and Electronics Industrial Estate, Rajiv Gandhi Salai, Zone 1, Perungudi, Chennai, Tamil Nadu 600096.
+- Support: `support@neurontechnologies.co.in`
 
 The footer uses `.site-footer__office`, `.site-footer__contact`, and `.site-footer__contact-icon`. Preserve its semantic `address` elements and the `mailto:` support link.
 
 ## Brand settings
 
-- Wordmark: `NeuroSoft`
+- Wordmark: `Neuron Technologies`
 - Tagline: `Engineering Enterprise Intelligence`
 - Favicon and shared icon: `/favicon.ico`
-- Assistant name: `NeuroSoft AI`
+- Assistant name: `Neuron Technologies AI`
 
 Update user-facing brand copy, page titles, meta descriptions, and accessible labels together. Do not rename existing local-storage or custom-event keys unless the related JavaScript migration is planned and tested.
 

@@ -1,5 +1,5 @@
 /* =============================================================================
-   NeuroSoft — PREMIUM MOBILE RESPONSIVENESS & TOUCH EXPERIENCE (MOBILE-FIRST)
+   Neuron Technologies — PREMIUM MOBILE RESPONSIVENESS & TOUCH EXPERIENCE (MOBILE-FIRST)
    Dedicated responsive design rules across all device breakpoints.
    ============================================================================= */
 
@@ -86,8 +86,7 @@ a.btn,
 .lifecycle-subnav__item, 
 .careers-tab,
 .mobile-menu-panel a,
-.site-header__hamburger,
-.theme-toggle {
+.site-header__hamburger {
   min-height: 38px;
   touch-action: manipulation;
 }
