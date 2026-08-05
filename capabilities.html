@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('NeuronTechnologies-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise AI Capabilities — Neuron Technologies</title>
+  <meta name="description" content="Explore Neuron Technologies' enterprise decision intelligence capabilities: Predictive Risk Modeling, Autonomous Workflow Orchestration, Real-Time Compliance, Adaptive Demand Forecasting, and Multi-Cloud Deployment.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/theme-toggle.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/motion.css">
+  <link rel="stylesheet" href="css/base/interactions.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+</head>
+<body>
+  
+  <!-- Shared Production Header Mount -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-header__nav" aria-label="Primary">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__wordmark">Neuron Technologies</span>
+        </a>
+        <div class="site-header__actions">
+          <a class="btn btn--secondary btn--compact" href="index.html">&larr; Back to Home</a>
+          <a class="btn btn--primary btn--compact" href="contact.html">Contact Us &rarr;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      
+      <!-- Subpage Hero -->
+      <section class="subpage-hero">
+        <span class="subpage-badge">FEATURED CAPABILITIES</span>
+        <h1 class="subpage-title">Decision intelligence, operationalized for enterprise impact.</h1>
+        <p class="subpage-lead">Neuron Technologies unifies model orchestration, real-time compliance monitoring, and automated action into a single governed intelligence layer.</p>
+      </section>
+
+      <!-- Metrics Banner -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">94.8%</div>
+          <div class="stat-label">Model Confidence Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&lt;0.4ms</div>
+          <div class="stat-label">Inference Response</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">7.6M+</div>
+          <div class="stat-label">Daily Data Signals</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Decision Audit Trail</div>
+        </div>
+      </div>
+
+      <!-- Main Capabilities Grid -->
+      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--color-text-primary);">Five Core Platform Capabilities</h2>
+      
+      <div style="display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: 4rem;">
+
+        <!-- Capability 1 -->
+        <article class="page-card" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; padding: 2.5rem;">
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-secondary);">
+            <img src="assets/images/capabilities/predectiveriskmodeling.png" alt="Predictive Risk Modeling visualization" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </div>
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.75rem;">Predictive Intelligence</span>
+            <h3 style="font-size: 1.6rem; margin: 0.5rem 0 1rem; color: var(--color-text-primary);">Predictive Risk Modeling</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.25rem;">Forecast operational, financial, and supply chain risk before it impacts bottom-line performance. Models retrain continuously against live telemetry to adapt dynamically to market shifts.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem;">
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Continuous</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Model Retraining</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Real-Time</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Anomaly Detection</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Scored</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Confidence Bounds</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 2 -->
+        <article class="page-card" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 2.5rem;">
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.75rem;">Process Automation</span>
+            <h3 style="font-size: 1.6rem; margin: 0.5rem 0 1rem; color: var(--color-text-primary);">Autonomous Workflow Orchestration</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.25rem;">Execute multi-step business processes across disconnected databases, microservices, and SaaS platforms automatically. Automatically trigger human-in-the-loop approvals when business policies mandate.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem;">
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Cross-System</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">API Connectors</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Policy-Based</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Escalation Logic</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Zero-Touch</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Pipeline Execution</span>
+              </div>
+            </div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-secondary);">
+            <img src="assets/images/capabilities/autonomousworkflowo.png" alt="Autonomous Workflow Orchestration visualization" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </div>
+        </article>
+
+        <!-- Capability 3 -->
+        <article class="page-card" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; padding: 2.5rem;">
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-secondary);">
+            <img src="assets/images/capabilities/realtimecompilance.png" alt="Real-Time Compliance Monitoring visualization" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </div>
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.75rem;">Governance &amp; Auditing</span>
+            <h3 style="font-size: 1.6rem; margin: 0.5rem 0 1rem; color: var(--color-text-primary);">Real-Time Compliance Monitoring</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.25rem;">Every automated decision is logged to an immutable audit trail. Provides full explainability, bias checking, and regulatory compliance verification as decisions occur.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem;">
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Full Trail</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Immutable Decision Audit</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Explainable</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Model Outputs</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Automated</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Policy Checkpoints</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Capability 4 -->
+        <article class="page-card" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 2.5rem;">
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.75rem;">Demand Intelligence</span>
+            <h3 style="font-size: 1.6rem; margin: 0.5rem 0 1rem; color: var(--color-text-primary);">Adaptive Demand Forecasting</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.25rem;">Blend live telemetry, external market indicators, and enterprise historical data into predictive models that automatically recalibrate to prevent inventory bottlenecks or revenue loss.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem;">
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Signal Blending</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Telemetry + Market Data</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Self-Adjusting</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Forecast Models</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Scenario-Based</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Impact Planning</span>
+              </div>
+            </div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-secondary);">
+            <img src="assets/images/capabilities/adaptivedemand.png" alt="Adaptive Demand Forecasting visualization" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </div>
+        </article>
+
+        <!-- Capability 5 -->
+        <article class="page-card" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; padding: 2.5rem;">
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-secondary);">
+            <img src="assets/images/capabilities/multiclouddeployment.png" alt="Secure Multi-Cloud Deployment visualization" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </div>
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.75rem;">Cloud Infrastructure</span>
+            <h3 style="font-size: 1.6rem; margin: 0.5rem 0 1rem; color: var(--color-text-primary);">Secure Multi-Cloud Deployment</h3>
+            <p style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.25rem;">Deploy governed AI inference pipelines seamlessly across AWS, Azure, Google Cloud, or air-gapped private data centers with zero vendor lock-in.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem;">
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Agnostic</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Multi-Cloud Pipelines</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Unified</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Governance Rules</span>
+              </div>
+              <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Portable</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Containerized Models</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CTA Section -->
+      <div class="legal-callout" style="text-align: center; padding: 2.5rem 2rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--color-text-primary);">Empower your enterprise with intelligent capabilities.</h3>
+        <p style="max-width: 600px; margin: 0 auto 1.5rem; color: var(--color-text-secondary);">Request a live demonstration of our decision intelligence platform tailored to your industry.</p>
+        <a href="contact.html" class="btn btn--primary">Request Platform Demo &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Production Footer Mount -->
+  <footer class="site-footer">
+    <div class="container site-footer__bottom">
+      <span class="site-footer__copyright">&copy; 2026 Neuron Technologies. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

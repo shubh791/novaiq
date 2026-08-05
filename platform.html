@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('NeuronTechnologies-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Platform &amp; Infrastructure — Neuron Technologies</title>
+  <meta name="description" content="Discover Neuron Technologies' high-performance enterprise decision infrastructure. SOC 2 Type II, ISO 27001, sub-12ms global orchestration, and multi-cloud resilience.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/theme-toggle.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/motion.css">
+  <link rel="stylesheet" href="css/base/interactions.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+</head>
+<body>
+  
+  <!-- Shared Production Header Mount -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-header__nav" aria-label="Primary">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__wordmark">Neuron Technologies</span>
+        </a>
+        <div class="site-header__actions">
+          <a class="btn btn--secondary btn--compact" href="index.html">&larr; Back to Home</a>
+          <a class="btn btn--primary btn--compact" href="contact.html">Contact Us &rarr;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      
+      <!-- Subpage Hero -->
+      <section class="subpage-hero">
+        <span class="subpage-badge">ENTERPRISE PLATFORM</span>
+        <h1 class="subpage-title">Infrastructure built to scale ahead of your business demand.</h1>
+        <p class="subpage-lead">Neuron Technologies delivers high-throughput, sub-millisecond decision infrastructure designed for mission-critical enterprise workloads across multi-cloud environments.</p>
+      </section>
+
+      <!-- Stat Metrics -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">99.99%</div>
+          <div class="stat-label">System Uptime SLA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">12ms</div>
+          <div class="stat-label">Global Decision Latency</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">14</div>
+          <div class="stat-label">Edge Compute Regions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">SOC 2 II</div>
+          <div class="stat-label">ISO 27001 &amp; GDPR Compliant</div>
+        </div>
+      </div>
+
+      <!-- Core Platform Pillars -->
+      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--color-text-primary);">Architectural Pillars</h2>
+      
+      <div class="page-grid" style="grid-template-columns: repeat(3, 1fr);">
+        
+        <article class="page-card">
+          <div class="page-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3>Orchestration Core</h3>
+          <p>High-throughput, event-driven decision engine designed to handle millions of simultaneous data signals without bottlenecking downstream enterprise systems.</p>
+        </article>
+
+        <article class="page-card">
+          <div class="page-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Security &amp; Governance</h3>
+          <p>Zero-trust architecture with end-to-end encryption, strict role-based access control (RBAC), and automated compliance enforcement matching Fortune 500 security standards.</p>
+        </article>
+
+        <article class="page-card">
+          <div class="page-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            </svg>
+          </div>
+          <h3>Multi-Cloud Agnostic</h3>
+          <p>Deploy workloads seamlessly across AWS, Microsoft Azure, Google Cloud, or on-premises hybrid data centers with zero infrastructure vendor lock-in.</p>
+        </article>
+
+        <article class="page-card">
+          <div class="page-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Live Telemetry</h3>
+          <p>Real-time system health monitoring, automated model drift detection, and immediate anomaly alerting to maintain consistent decision quality.</p>
+        </article>
+
+        <article class="page-card">
+          <div class="page-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3>Global Edge Routing</h3>
+          <p>14 edge compute regions strategically distributed to execute model inference in close proximity to end-user and IoT data sources.</p>
+        </article>
+
+        <article class="page-card">
+          <div class="page-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3>Immutable Audit Logs</h3>
+          <p>Every inference input, confidence score, and decision action is indexed and saved to tamper-proof storage for historical auditability.</p>
+        </article>
+
+      </div>
+
+      <!-- Certifications Badge List -->
+      <div style="margin-top: 3.5rem; text-align: center;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-text-primary); margin-bottom: 1.25rem;">Certified Compliance Standards</h3>
+        <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+          <span class="subpage-badge" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">SOC 2 Type II</span>
+          <span class="subpage-badge" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">ISO / IEC 27001</span>
+          <span class="subpage-badge" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GDPR Ready</span>
+          <span class="subpage-badge" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">HIPAA Compliant</span>
+        </div>
+      </div>
+
+      <!-- Callout -->
+      <div class="legal-callout" style="margin-top: 4rem; text-align: center; padding: 2.5rem 2rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--color-text-primary);">Build on an enterprise-grade platform.</h3>
+        <p style="max-width: 600px; margin: 0 auto 1.5rem; color: var(--color-text-secondary);">Learn how our platform architecture seamlessly fits your security and infrastructure requirements.</p>
+        <a href="contact.html" class="btn btn--primary">Contact Infrastructure Team &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Production Footer Mount -->
+  <footer class="site-footer">
+    <div class="container site-footer__bottom">
+      <span class="site-footer__copyright">&copy; 2026 Neuron Technologies. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

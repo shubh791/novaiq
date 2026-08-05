@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('NeuronTechnologies-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Solutions & Services — Neuron Technologies</title>
+  <meta name="description" content="Explore Neuron Technologies' six core enterprise engineering disciplines: AI Strategy, Workflow Automation, AI Integration, Data Intelligence, Infrastructure, and Custom AI Models.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/theme-toggle.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/motion.css">
+  <link rel="stylesheet" href="css/base/interactions.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+</head>
+<body>
+  
+  <!-- Shared Production Header Mount -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-header__nav" aria-label="Primary">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__wordmark">Neuron Technologies</span>
+        </a>
+        <div class="site-header__actions">
+          <a class="btn btn--secondary btn--compact" href="index.html">&larr; Back to Home</a>
+          <a class="btn btn--primary btn--compact" href="contact.html">Contact Us &rarr;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      
+      <!-- Subpage Hero -->
+      <section class="subpage-hero">
+        <span class="subpage-badge">ENTERPRISE SOLUTIONS &amp; SERVICES</span>
+        <h1 class="subpage-title">Six disciplines, one continuous intelligence layer.</h1>
+        <p class="subpage-lead">Every engagement plugs directly into the same orchestrated core — enabling your enterprise to move from fragmented AI experiments to a scalable, policy-governed automation backbone.</p>
+      </section>
+
+      <!-- Stat Metrics -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Core Disciplines</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">99.98%</div>
+          <div class="stat-label">SLA Uptime Guarantee</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&lt;12ms</div>
+          <div class="stat-label">Inference Execution</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">SOC 2 II</div>
+          <div class="stat-label">Governed &amp; Compliant</div>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--color-text-primary);">Solutions &amp; Capabilities Overview</h2>
+      
+      <div class="page-grid" style="grid-template-columns: repeat(2, 1fr);">
+
+        <!-- Discipline 1 -->
+        <article class="page-card" style="padding: 2rem;">
+          <div class="page-card__icon" style="background: color-mix(in oklch, var(--color-accent-soft), transparent 15%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+            </svg>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-strong); text-transform: uppercase; letter-spacing: 0.05em;">Strategy &amp; ROI</span>
+          <h3 style="margin-top: 0.4rem;">AI Strategy &amp; Consulting</h3>
+          <p>Sequence high-value automation opportunities across your business unit roadmap. We build audit-ready business cases with clear ROI targets and regulatory compliance guardrails before writing a single line of code.</p>
+          <ul style="margin-top: 1rem; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; padding-left: 1.25rem;">
+            <li>Enterprise automation audit &amp; opportunity mapping</li>
+            <li>Regulatory &amp; compliance risk frameworks</li>
+            <li>Inference cost optimization &amp; ROI projection</li>
+          </ul>
+        </article>
+
+        <!-- Discipline 2 -->
+        <article class="page-card" style="padding: 2rem;">
+          <div class="page-card__icon" style="background: color-mix(in oklch, var(--color-accent-soft), transparent 15%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="8.5" y="14" width="7" height="7" rx="1.5"/>
+              <path d="M6.5 10v4h2M17.5 10v4h-2"/>
+            </svg>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-strong); text-transform: uppercase; letter-spacing: 0.05em;">Autonomous Flow</span>
+          <h3 style="margin-top: 0.4rem;">Workflow Automation</h3>
+          <p>Chain multi-stage decisions seamlessly across enterprise software stacks. Automatically route exceptions to human operators only when confidence thresholds or policy guidelines require human intervention.</p>
+          <ul style="margin-top: 1rem; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; padding-left: 1.25rem;">
+            <li>Policy-driven automated decision trees</li>
+            <li>Human-in-the-loop exception routing</li>
+            <li>Sub-second task orchestration</li>
+          </ul>
+        </article>
+
+        <!-- Discipline 3 -->
+        <article class="page-card" style="padding: 2rem;">
+          <div class="page-card__icon" style="background: color-mix(in oklch, var(--color-accent-soft), transparent 15%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="8" width="8" height="8" rx="2"/>
+              <rect x="14" y="8" width="8" height="8" rx="2"/>
+              <path d="M10 12h4"/>
+            </svg>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-strong); text-transform: uppercase; letter-spacing: 0.05em;">System Integration</span>
+          <h3 style="margin-top: 0.4rem;">Enterprise AI Integration</h3>
+          <p>Embed intelligence into the core software platforms your teams already use every day (SAP, Salesforce, Workday, ServiceNow, AWS) without disrupting existing operational workflows.</p>
+          <ul style="margin-top: 1rem; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; padding-left: 1.25rem;">
+            <li>Zero-touch API &amp; webhook connectors</li>
+            <li>Legacy mainframe &amp; ERP integrations</li>
+            <li>Bi-directional real-time data sync</li>
+          </ul>
+        </article>
+
+        <!-- Discipline 4 -->
+        <article class="page-card" style="padding: 2rem;">
+          <div class="page-card__icon" style="background: color-mix(in oklch, var(--color-accent-soft), transparent 15%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 20v-8M9 20V4M15 20v-11M21 20v-5"/>
+            </svg>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-strong); text-transform: uppercase; letter-spacing: 0.05em;">Data Signal</span>
+          <h3 style="margin-top: 0.4rem;">Data Intelligence</h3>
+          <p>Transform fragmented, unstructured enterprise data into high-quality, real-time signal streams. Provide your AI models with clean, governed context for accurate predictions.</p>
+          <ul style="margin-top: 1rem; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; padding-left: 1.25rem;">
+            <li>Real-time telemetry ingestion pipelines</li>
+            <li>Vector database &amp; RAG knowledge layers</li>
+            <li>Automated data quality verification</li>
+          </ul>
+        </article>
+
+        <!-- Discipline 5 -->
+        <article class="page-card" style="padding: 2rem;">
+          <div class="page-card__icon" style="background: color-mix(in oklch, var(--color-accent-soft), transparent 15%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="6" rx="1"/>
+              <rect x="2" y="15" width="20" height="6" rx="1"/>
+              <circle cx="6" cy="6" r="1" fill="currentColor"/>
+              <circle cx="6" cy="18" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-strong); text-transform: uppercase; letter-spacing: 0.05em;">Scale &amp; Security</span>
+          <h3 style="margin-top: 0.4rem;">AI Infrastructure</h3>
+          <p>High-performance compute, zero-trust security layers, and private cloud deployment architectures engineered to scale effortlessly alongside growing inference workloads.</p>
+          <ul style="margin-top: 1rem; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; padding-left: 1.25rem;">
+            <li>GPU cluster management &amp; optimization</li>
+            <li>Private cloud &amp; air-gapped deployments</li>
+            <li>Real-time latency &amp; resource monitoring</li>
+          </ul>
+        </article>
+
+        <!-- Discipline 6 -->
+        <article class="page-card" style="padding: 2rem;">
+          <div class="page-card__icon" style="background: color-mix(in oklch, var(--color-accent-soft), transparent 15%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-strong); text-transform: uppercase; letter-spacing: 0.05em;">Bespoke Models</span>
+          <h3 style="margin-top: 0.4rem;">Custom AI Solutions</h3>
+          <p>Purpose-built machine learning models and intelligent agents tailored specifically to your company’s proprietary datasets, industry terminology, and operational logic.</p>
+          <ul style="margin-top: 1rem; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; padding-left: 1.25rem;">
+            <li>Domain-specific fine-tuning &amp; adaptation</li>
+            <li>Custom agent reasoning engines</li>
+            <li>Continuous retraining &amp; feedback loops</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <!-- Callout Banner -->
+      <div class="legal-callout" style="margin-top: 3rem; text-align: center; padding: 2.5rem 2rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--color-text-primary);">Ready to transform your enterprise operations?</h3>
+        <p style="max-width: 600px; margin: 0 auto 1.5rem; color: var(--color-text-secondary);">Speak with our chief architects to explore how Neuron Technologies can plug directly into your current tech stack.</p>
+        <a href="contact.html" class="btn btn--primary">Schedule Engineering Consultation &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Production Footer Mount -->
+  <footer class="site-footer">
+    <div class="container site-footer__bottom">
+      <span class="site-footer__copyright">&copy; 2026 Neuron Technologies. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

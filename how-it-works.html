@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('NeuronTechnologies-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (err) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works — Neuron Technologies</title>
+  <meta name="description" content="Explore Neuron Technologies' 4-stage enterprise decision pipeline: Observe, Understand, Decide, and Automate. Zero-touch process execution with policy-governed escalation.">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/utilities.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/theme-toggle.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/base/motion.css">
+  <link rel="stylesheet" href="css/base/interactions.css">
+  <link rel="stylesheet" href="css/base/premium.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/custom/mobile-premium.css">
+  <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+</head>
+<body>
+  
+  <!-- Shared Production Header Mount -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-header__nav" aria-label="Primary">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__wordmark">Neuron Technologies</span>
+        </a>
+        <div class="site-header__actions">
+          <a class="btn btn--secondary btn--compact" href="index.html">&larr; Back to Home</a>
+          <a class="btn btn--primary btn--compact" href="contact.html">Contact Us &rarr;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      
+      <!-- Subpage Hero -->
+      <section class="subpage-hero">
+        <span class="subpage-badge">WORKFLOW PROCESS</span>
+        <h1 class="subpage-title">From raw enterprise signal to autonomous action.</h1>
+        <p class="subpage-lead">Every decision starts as noise. Our platform moves data through four disciplined stages — Observe, Understand, Decide, and Automate — without human friction unless policy requires escalation.</p>
+      </section>
+
+      <!-- Workflow Timeline / Stage Cards -->
+      <div style="display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2rem; margin-bottom: 4rem;">
+
+        <!-- Stage 1 -->
+        <article class="page-card" style="padding: 2.5rem; position: relative;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: var(--fw-bold); color: var(--color-accent-strong); background: color-mix(in oklch, var(--color-accent-soft), transparent 20%); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-accent-border);">01</span>
+              <div>
+                <h3 style="font-size: 1.5rem; margin: 0; color: var(--color-text-primary);">Stage 1: Observe</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-tertiary); text-transform: uppercase;">24/7 Telemetry &amp; Signal Ingestion</span>
+              </div>
+            </div>
+            <span class="subpage-badge" style="margin: 0;">Real-Time Data Streams</span>
+          </div>
+          <p style="color: var(--color-text-secondary); line-height: 1.65; font-size: 1rem; margin-bottom: 1.25rem;">
+            Ingest structured and unstructured signal from every enterprise system in real time. Our high-throughput collectors hook directly into databases, ERPs, IoT devices, cloud logs, and external market feeds without latency degradation.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Multi-Protocol</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">REST, gRPC, Kafka, WebSockets</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Zero Data Loss</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Buffered Signal Stream</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Continuous</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Edge Ingestion</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article class="page-card" style="padding: 2.5rem; position: relative;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: var(--fw-bold); color: var(--color-accent-strong); background: color-mix(in oklch, var(--color-accent-soft), transparent 20%); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-accent-border);">02</span>
+              <div>
+                <h3 style="font-size: 1.5rem; margin: 0; color: var(--color-text-primary);">Stage 2: Understand</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-tertiary); text-transform: uppercase;">Contextual Intelligence &amp; Pattern Extraction</span>
+              </div>
+            </div>
+            <span class="subpage-badge" style="margin: 0;">99.9% Model Accuracy</span>
+          </div>
+          <p style="color: var(--color-text-secondary); line-height: 1.65; font-size: 1rem; margin-bottom: 1.25rem;">
+            Raw data is contextualized instantly against historical performance metrics, semantic vector stores, and domain-specific business rules. Noise is filtered out to expose genuine decision triggers.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">RAG &amp; Vector Embeddings</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Enterprise Context Layer</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Anomaly Filtering</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">False Positive Reduction</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Semantic Parsing</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Unstructured Text &amp; Signals</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stage 3 -->
+        <article class="page-card" style="padding: 2.5rem; position: relative;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: var(--fw-bold); color: var(--color-accent-strong); background: color-mix(in oklch, var(--color-accent-soft), transparent 20%); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-accent-border);">03</span>
+              <div>
+                <h3 style="font-size: 1.5rem; margin: 0; color: var(--color-text-primary);">Stage 3: Decide</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-tertiary); text-transform: uppercase;">Confidence-Weighted Inference</span>
+              </div>
+            </div>
+            <span class="subpage-badge" style="margin: 0;">12ms Response Latency</span>
+          </div>
+          <p style="color: var(--color-text-secondary); line-height: 1.65; font-size: 1rem; margin-bottom: 1.25rem;">
+            Weigh multi-variable business outcomes and compute confidence scores in sub-12 milliseconds. The platform evaluates policy boundaries to select the optimal automated path forward.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Multi-Criteria Evaluation</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Balanced Optimization</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Confidence Scoring</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Probability Thresholds</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Policy Checkpoints</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Compliance Verification</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stage 4 -->
+        <article class="page-card" style="padding: 2.5rem; position: relative;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: var(--fw-bold); color: var(--color-accent-strong); background: color-mix(in oklch, var(--color-accent-soft), transparent 20%); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-accent-border);">04</span>
+              <div>
+                <h3 style="font-size: 1.5rem; margin: 0; color: var(--color-text-primary);">Stage 4: Automate</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-tertiary); text-transform: uppercase;">Governed Execution &amp; Escalation</span>
+              </div>
+            </div>
+            <span class="subpage-badge" style="margin: 0;">Zero-Touch Pipeline</span>
+          </div>
+          <p style="color: var(--color-text-secondary); line-height: 1.65; font-size: 1rem; margin-bottom: 1.25rem;">
+            Execute high-confidence decisions automatically across target enterprise systems. If confidence falls below designated thresholds or hits regulatory policy exceptions, the system routes the decision to human reviewers.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Zero-Touch Dispatch</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Automated Execution</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Human-in-the-Loop</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Smart Exception Routing</span>
+            </div>
+            <div style="padding: 0.75rem; background: var(--color-bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <strong style="display: block; font-size: 0.85rem; color: var(--color-text-primary);">Full Traceability</strong>
+              <span style="font-size: 0.75rem; color: var(--color-text-tertiary);">Logged Audit Record</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Callout -->
+      <div class="legal-callout" style="text-align: center; padding: 2.5rem 2rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--color-text-primary);">See how our decision pipeline works for your business.</h3>
+        <p style="max-width: 600px; margin: 0 auto 1.5rem; color: var(--color-text-secondary);">Request a live custom walkthrough tailored to your enterprise workflow requirements.</p>
+        <a href="contact.html" class="btn btn--primary">Schedule Workflow Architecture Review &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Production Footer Mount -->
+  <footer class="site-footer">
+    <div class="container site-footer__bottom">
+      <span class="site-footer__copyright">&copy; 2026 Neuron Technologies. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
