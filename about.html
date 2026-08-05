@@ -25,6 +25,102 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/custom/mobile-premium.css">
   <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <style>
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 6px 14px color-mix(in oklch, var(--color-accent), transparent 85%)); }
+      50% { transform: translateY(-5px); filter: drop-shadow(0 14px 25px color-mix(in oklch, var(--color-accent), transparent 70%)); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent), transparent 60%); }
+      70% { box-shadow: 0 0 0 12px color-mix(in oklch, var(--color-accent), transparent 100%); }
+      100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent), transparent 100%); }
+    }
+
+    .about-hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 1.5rem 0;
+      border: 1px solid color-mix(in oklch, var(--color-border), var(--color-accent) 30%);
+      box-shadow: 0 12px 30px color-mix(in oklch, var(--color-shadow), transparent 85%);
+    }
+    .about-hero-media img {
+      width: 100%;
+      height: clamp(160px, 20vw, 240px);
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .about-hero-media:hover img {
+      transform: scale(1.02);
+    }
+    .about-media-badge {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--color-bg-primary), transparent 15%);
+      backdrop-filter: blur(10px);
+      border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%);
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: floatGlow 5s ease-in-out infinite;
+    }
+    .about-media-badge__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-accent-strong);
+      animation: pulseRing 2s infinite;
+    }
+
+    .about-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+      margin: 2rem 0;
+    }
+    .about-card-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+    }
+    .about-card-img img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .about-card-img:hover img {
+      transform: scale(1.03);
+    }
+
+    .stat-grid--compact {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .stat-card--compact {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklch, var(--color-glass-strong), transparent 10%);
+      border: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 860px) {
+      .about-split-grid { grid-template-columns: 1fr; }
+      .stat-grid--compact { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
 <body>
   
@@ -47,90 +143,99 @@
     <div class="container">
       
       <!-- Hero Section -->
-      <section class="subpage-hero">
+      <section class="subpage-hero" style="margin-bottom: 1.5rem;">
         <span class="subpage-badge">ENTERPRISE INTELLIGENCE LAYER</span>
-        <h1 class="subpage-title">Engineering the decision backbone for global enterprise operations.</h1>
-        <p class="subpage-lead">Neuron Technologies builds the policy-governed automation and high-scale inference infrastructure that world-leading enterprises depend on to convert high-velocity signal into autonomous, auditable execution.</p>
+        <h1 class="subpage-title" style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 0.75rem;">Engineering the decision backbone for global enterprise operations.</h1>
+        <p class="subpage-lead" style="font-size: 0.95rem;">Neuron Technologies builds the policy-governed automation and high-scale inference infrastructure that world-leading enterprises depend on to convert high-velocity signal into autonomous execution.</p>
       </section>
 
-      <!-- Stat Metrics -->
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-number">$14.2B+</div>
-          <div class="stat-label">Automated Transactions / Yr</div>
+      <!-- Animated Hero Media Showcase -->
+      <div class="about-hero-media">
+        <img src="assets/images/company/neuron-hero.jpg" alt="Neuron Technologies Global AI Decision Engine Visual">
+        <div class="about-media-badge">
+          <span class="about-media-badge__dot"></span>
+          <span>Sub-12ms Global Decision Latency Across 14 Edge Regions</span>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">99.999%</div>
+      </div>
+
+      <!-- Stat Metrics -->
+      <div class="stat-grid--compact">
+        <div class="stat-card--compact">
+          <div class="stat-number" style="font-size: 1.6rem;">99.99%</div>
           <div class="stat-label">Uptime SLA Reliability</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">&lt;0.4ms</div>
-          <div class="stat-label">Decision Inference Latency</div>
+        <div class="stat-card--compact">
+          <div class="stat-number" style="font-size: 1.6rem;">&lt;12ms</div>
+          <div class="stat-label">Inference Execution Speed</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">SOC 2 II</div>
-          <div class="stat-label">ISO 27001 Certified</div>
+        <div class="stat-card--compact">
+          <div class="stat-number" style="font-size: 1.6rem;">14+</div>
+          <div class="stat-label">Multi-Cloud Edge Regions</div>
+        </div>
+        <div class="stat-card--compact">
+          <div class="stat-number" style="font-size: 1.6rem;">120+</div>
+          <div class="stat-label">Enterprise Stack Connectors</div>
+        </div>
+      </div>
+
+      <!-- Split Showcase 1: Global Hubs -->
+      <div class="about-split-grid">
+        <div>
+          <span class="subpage-badge" style="margin-bottom: 0.6rem;">GLOBAL FOOTPRINT</span>
+          <h2 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin: 0 0 0.6rem;">Gurgaon HQ &amp; Chennai R&amp;D Hub</h2>
+          <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">Our tech hubs in Gurgaon and Chennai house top-tier software engineers and AI researchers driving zero-downtime solutions.</p>
+          <ul style="padding-left: 1.1rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
+            <li><strong>Gurgaon HQ:</strong> Enterprise strategy, architecture consulting &amp; client operations</li>
+            <li><strong>Chennai R&amp;D Hub:</strong> Low-latency AI models, telemetry pipelines &amp; edge deployment</li>
+          </ul>
+        </div>
+        <div class="about-card-img">
+          <img src="assets/images/company/neuron-hubs.jpg" alt="Neuron Technologies Global Connectivity Visual">
+        </div>
+      </div>
+
+      <!-- Split Showcase 2: Security & Core -->
+      <div class="about-split-grid" style="margin-top: 2rem;">
+        <div class="about-card-img">
+          <img src="assets/images/company/neuron-core.jpg" alt="Neuron Technologies Security Core Visual">
+        </div>
+        <div>
+          <span class="subpage-badge" style="margin-bottom: 0.6rem;">SECURITY &amp; GOVERNANCE</span>
+          <h2 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin: 0 0 0.6rem;">Built for Uncompromising Trust &amp; Auditing</h2>
+          <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">Every model, workflow, and API engineered by Neuron Technologies adheres to strict deterministic fallback controls, immutable audit logging, and sovereign privacy standards.</p>
+          <ul style="padding-left: 1.1rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
+            <li>SOC 2 Type II, ISO 27001, HIPAA &amp; GDPR compliant by design</li>
+            <li>Fully air-gapped private cloud &amp; Kubernetes VPC options</li>
+          </ul>
         </div>
       </div>
 
       <!-- Core Architecture Pillars -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--color-text-primary);">Core Engineering Pillars</h2>
-      <div class="page-grid">
-        <article class="page-card">
-          <div class="page-card__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      <h2 style="font-family: var(--font-heading); font-size: 1.4rem; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--color-text-primary);">Core Engineering Pillars</h2>
+      <div class="page-grid" style="gap: 1rem; margin-bottom: 2.5rem;">
+        <article class="page-card" style="padding: 1.25rem;">
+          <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
           </div>
-          <h3>Built for Operations</h3>
-          <p>We start with mission-critical enterprise workflows, data permissions, and regulatory constraints—not proof-of-concept demos. Every system is engineered for zero-downtime integration.</p>
+          <h3 style="font-size: 1.05rem;">Built for Operations</h3>
+          <p style="font-size: 0.85rem;">Engineered for zero-downtime integration into mission-critical enterprise workflows and regulatory frameworks.</p>
         </article>
 
-        <article class="page-card">
-          <div class="page-card__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <article class="page-card" style="padding: 1.25rem;">
+          <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h3>Architected for Trust</h3>
-          <p>Complete decision explainability, immutable audit logging, and automated policy guardrails ensure your AI models operate strictly within approved risk parameters.</p>
+          <h3 style="font-size: 1.05rem;">Architected for Trust</h3>
+          <p style="font-size: 0.85rem;">Decision explainability, immutable audit logging, and automated policy guardrails ensure operations remain governed.</p>
         </article>
 
-        <article class="page-card">
-          <div class="page-card__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <article class="page-card" style="padding: 1.25rem;">
+          <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
-          <h3>Scale &amp; Resilience</h3>
-          <p>Provider-agnostic multi-cloud pipelines dynamically route workloads across GPU clusters to eliminate latency spikes and guarantee high-volume throughput.</p>
+          <h3 style="font-size: 1.05rem;">Scale &amp; Resilience</h3>
+          <p style="font-size: 0.85rem;">Multi-cloud pipelines dynamically route workloads across GPU clusters to guarantee high-volume throughput.</p>
         </article>
-      </div>
-
-      <!-- Leadership Team -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-top: 4rem; margin-bottom: 1.5rem; color: var(--color-text-primary);">Engineering Leadership</h2>
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="team-avatar">VS</div>
-          <h3 class="team-name">Vikram Sharma</h3>
-          <div class="team-role">CEO &amp; Co-Founder</div>
-          <p class="team-bio">Former Chief Architect at Distributed Scale Systems. 18+ years building enterprise telemetry platforms.</p>
-        </div>
-
-        <div class="team-card">
-          <div class="team-avatar">EK</div>
-          <h3 class="team-name">Elena Kostic</h3>
-          <div class="team-role">VP of AI Research</div>
-          <p class="team-bio">PhD in Autonomous Systems from Stanford. Specialist in real-time model explainability &amp; safety.</p>
-        </div>
-
-        <div class="team-card">
-          <div class="team-avatar">MR</div>
-          <h3 class="team-name">Marcus Reed</h3>
-          <div class="team-role">Head of Infrastructure</div>
-          <p class="team-bio">Ex-AWS Principal Systems Engineer. Designed sub-millisecond cloud routing layers.</p>
-        </div>
-
-        <div class="team-card">
-          <div class="team-avatar">SC</div>
-          <h3 class="team-name">Sophia Chen</h3>
-          <div class="team-role">Chief Product Officer</div>
-          <p class="team-bio">Pioneered enterprise automation UX standards. Led digital transformation across Fortune 100 stack.</p>
-        </div>
       </div>
 
     </div>

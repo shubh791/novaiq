@@ -12,8 +12,8 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Neuron Technologies — Schedule a Consultation</title>
-  <meta name="description" content="Get in touch with Neuron Technologies for software and technology support.">
+  <title>Contact &amp; About Neuron Technologies — Schedule a Consultation</title>
+  <meta name="description" content="Connect with Neuron Technologies. Learn about our mission, global AI decision engines, offices in Gurgaon & Chennai, and enterprise infrastructure SLAs.">
   <link rel="stylesheet" href="css/base/tokens.css">
   <link rel="stylesheet" href="css/base/reset.css">
   <link rel="stylesheet" href="css/base/typography.css">
@@ -25,6 +25,194 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/custom/mobile-premium.css">
   <link rel="stylesheet" href="css/custom/dark-mode-enhanced.css">
+  <style>
+    /* Ultra-sleek, compact visual styling & micro-animations */
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 6px 14px color-mix(in oklch, var(--color-accent), transparent 85%)); }
+      50% { transform: translateY(-5px); filter: drop-shadow(0 14px 25px color-mix(in oklch, var(--color-accent), transparent 70%)); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent), transparent 60%); }
+      70% { box-shadow: 0 0 0 12px color-mix(in oklch, var(--color-accent), transparent 100%); }
+      100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent), transparent 100%); }
+    }
+
+    .about-section {
+      margin-top: 2.5rem;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, color-mix(in oklch, var(--color-glass-strong), transparent 5%), color-mix(in oklch, var(--color-accent-soft), transparent 45%));
+      border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 30%);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 1.5rem 0;
+      border: 1px solid color-mix(in oklch, var(--color-border), var(--color-accent) 30%);
+      box-shadow: 0 12px 30px color-mix(in oklch, var(--color-shadow), transparent 85%);
+    }
+    .about-hero-media img {
+      width: 100%;
+      height: clamp(160px, 20vw, 240px);
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .about-hero-media:hover img {
+      transform: scale(1.02);
+    }
+    .about-media-badge {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--color-bg-primary), transparent 15%);
+      backdrop-filter: blur(10px);
+      border: 1px solid color-mix(in oklch, var(--color-accent-border), transparent 40%);
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: floatGlow 5s ease-in-out infinite;
+    }
+    .about-media-badge__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-accent-strong);
+      animation: pulseRing 2s infinite;
+    }
+
+    .about-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+      margin: 2rem 0;
+    }
+    .about-card-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+    }
+    .about-card-img img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .about-card-img:hover img {
+      transform: scale(1.03);
+    }
+
+    .stat-grid--compact {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .stat-card--compact {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklch, var(--color-glass-strong), transparent 10%);
+      border: 1px solid var(--color-border);
+    }
+
+    .pillars-interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin: 1.75rem 0 0.5rem;
+    }
+    .pillar-box {
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pillar-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--color-accent-strong);
+      opacity: 0.4;
+      transition: opacity 0.25s ease, width 0.25s ease;
+    }
+    .pillar-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-accent-strong);
+      box-shadow: 0 12px 30px color-mix(in oklch, var(--color-accent), transparent 85%);
+    }
+    .pillar-box:hover::before {
+      opacity: 1;
+      width: 5px;
+    }
+
+    .faq-wrapper {
+      margin-top: 2.5rem;
+    }
+    .faq-card {
+      margin-bottom: 0.85rem;
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+    .faq-card[open] {
+      border-color: var(--color-accent-border);
+      box-shadow: 0 6px 20px color-mix(in oklch, var(--color-shadow), transparent 88%);
+    }
+    .faq-card summary {
+      padding: 1rem 1.25rem;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: var(--fw-semibold);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-chevron {
+      transition: transform 0.3s ease;
+      color: var(--color-accent-strong);
+      flex-shrink: 0;
+    }
+    .faq-card[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-card-body {
+      padding: 0 1.25rem 1rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-split-grid { grid-template-columns: 1fr; }
+      .pillars-interactive-grid { grid-template-columns: 1fr; }
+      .stat-grid--compact { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
 <body>
   
@@ -45,6 +233,7 @@
   <main class="page-main contact-page">
     <div class="container">
       
+      <!-- ORIGINAL TWO-COLUMN CONTACT COMPOSITION -->
       <div class="contact-composition">
         
         <!-- Left Info Panel -->
@@ -97,6 +286,169 @@
         </div>
 
       </div>
+
+      <!-- SLEEK & COMPACT ABOUT NEURON TECHNOLOGIES SHOWCASE SECTION -->
+      <section class="about-section">
+        <span class="subpage-badge">ABOUT NEURON TECHNOLOGIES</span>
+        <h2 class="subpage-title" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 0.75rem;">Pioneering Autonomous Decision Engineering</h2>
+        <p class="subpage-lead" style="max-width: 78ch; font-size: 0.95rem;">Neuron Technologies empowers global enterprises with deterministic, zero-touch decision engines. We unify high-throughput data streams with autonomous AI orchestration—delivering sub-12ms intelligence at global scale.</p>
+
+        <!-- Compact Animated Hero Visual Showcase -->
+        <div class="about-hero-media">
+          <img src="assets/images/company/neuron-hero.jpg" alt="Neuron Technologies Global AI Decision Engine Visual">
+          <div class="about-media-badge">
+            <span class="about-media-badge__dot"></span>
+            <span>Sub-12ms Global Decision Latency Across 14 Edge Regions</span>
+          </div>
+        </div>
+
+        <!-- Compact Stat Metrics Grid -->
+        <div class="stat-grid--compact">
+          <div class="stat-card--compact">
+            <div class="stat-number" style="font-size: 1.6rem;">99.99%</div>
+            <div class="stat-label">Uptime SLA Reliability</div>
+          </div>
+          <div class="stat-card--compact">
+            <div class="stat-number" style="font-size: 1.6rem;">&lt;12ms</div>
+            <div class="stat-label">Inference Execution Speed</div>
+          </div>
+          <div class="stat-card--compact">
+            <div class="stat-number" style="font-size: 1.6rem;">14+</div>
+            <div class="stat-label">Multi-Cloud Edge Regions</div>
+          </div>
+          <div class="stat-card--compact">
+            <div class="stat-number" style="font-size: 1.6rem;">120+</div>
+            <div class="stat-label">Enterprise Stack Connectors</div>
+          </div>
+        </div>
+
+        <!-- Compact Split Showcase 1: Global Footprint -->
+        <div class="about-split-grid">
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.6rem;">GLOBAL FOOTPRINT</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin: 0 0 0.6rem;">World-Class Tech Hubs in Gurgaon &amp; Chennai</h3>
+            <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">Our Gurgaon headquarters and Chennai R&amp;D engineering hub house world-class AI researchers and systems architects delivering zero-downtime solutions.</p>
+            <ul style="padding-left: 1.1rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
+              <li><strong>Gurgaon HQ:</strong> Executive strategy, architecture consulting &amp; client operations</li>
+              <li><strong>Chennai R&amp;D Hub:</strong> Low-latency AI models, telemetry pipelines &amp; edge deployment</li>
+            </ul>
+          </div>
+          <div class="about-card-img">
+            <img src="assets/images/company/neuron-hubs.jpg" alt="Neuron Technologies Global Connectivity Visual">
+          </div>
+        </div>
+
+        <!-- Compact Split Showcase 2: Security & Governance -->
+        <div class="about-split-grid" style="margin-top: 2rem;">
+          <div class="about-card-img">
+            <img src="assets/images/company/neuron-core.jpg" alt="Neuron Technologies Security Core Visual">
+          </div>
+          <div>
+            <span class="subpage-badge" style="margin-bottom: 0.6rem;">SECURITY &amp; RIGOR</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin: 0 0 0.6rem;">Built for Uncompromising Trust &amp; Governance</h3>
+            <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">Every model, workflow, and API engineered by Neuron Technologies adheres to strict deterministic fallback controls, immutable audit logging, and sovereign privacy standards.</p>
+            <ul style="padding-left: 1.1rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
+              <li>SOC 2 Type II, ISO 27001, HIPAA &amp; GDPR compliant by design</li>
+              <li>Fully air-gapped private cloud &amp; Kubernetes VPC deployment options</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compact Core Engineering Principles Grid -->
+        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin-top: 2.25rem; margin-bottom: 1rem;">Our Core Engineering Principles</h3>
+        
+        <div class="pillars-interactive-grid">
+          
+          <div class="pillar-box">
+            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Deterministic Model Execution</h4>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">Zero-hallucination policy guardrails paired with human-in-the-loop escalation rules to ensure 100% reliable automated outcomes.</p>
+          </div>
+
+          <div class="pillar-box">
+            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+            </div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Micro-Second Telemetry Pipelines</h4>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">Rust and C++ high-throughput streaming layers processing real-time signals from POS terminals, IoT sensors, and enterprise databases.</p>
+          </div>
+
+          <div class="pillar-box">
+            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Zero-Trust Air-Gapped Security</h4>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">End-to-end TLS 1.3 encryption, client-side PII protection, and air-gapped containerized model deployments for high-security environments.</p>
+          </div>
+
+          <div class="pillar-box">
+            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Composable Ecosystem Connectors</h4>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">Turnkey integration into SAP, Salesforce, Snowflake, AWS, Azure, Google Cloud, and NVIDIA TensorRT inference clusters.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FREQUENTLY ASKED QUESTIONS -->
+      <section class="faq-wrapper">
+        <span class="subpage-badge">EXECUTIVE FAQ</span>
+        <h2 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-text-primary); margin: 0 0 1rem;">Frequently Asked Questions</h2>
+
+        <details class="faq-card" open>
+          <summary>
+            <span>How quickly can Neuron Technologies deploy a Proof-of-Concept (PoC)?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-card-body">
+            <p>Our agile engineering teams typically deploy a fully functional Proof-of-Concept (PoC) within 2 to 4 weeks. We connect directly into your staging APIs, ingest sample telemetry, and demonstrate real-time decision accuracy before full-scale rollouts.</p>
+          </div>
+        </details>
+
+        <details class="faq-card">
+          <summary>
+            <span>Do you offer on-premises or air-gapped deployment options?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-card-body">
+            <p>Yes. In addition to our multi-region managed cloud platform, Neuron Technologies supports Kubernetes Helm chart installations for private VPCs (AWS GovCloud, Azure Confidential Computing) as well as 100% air-gapped on-premises deployments for sensitive clients.</p>
+          </div>
+        </details>
+
+        <details class="faq-card">
+          <summary>
+            <span>What security certifications and compliance standards do you maintain?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-card-body">
+            <p>Neuron Technologies operates under strict SOC 2 Type II, ISO 27001, HIPAA, and GDPR frameworks. All model training and inference pipelines employ end-to-end TLS 1.3 encryption in transit and AES-256 encryption at rest with full audit logging.</p>
+          </div>
+        </details>
+
+        <details class="faq-card">
+          <summary>
+            <span>What is your enterprise SLA and support response guarantee?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-card-body">
+            <p>All enterprise contracts include a 99.99% uptime SLA backed by 24/7 dedicated engineering support with a guaranteed sub-2 hour response time for technical inquiries and immediate escalation protocols.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- COMPACT CLOSING CTA BANNER -->
+      <section style="margin-top: 2.5rem; padding: 2rem 1.5rem; text-align: center; border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), transparent 20%), var(--color-bg-secondary)); border: 1px solid var(--color-accent-border); box-shadow: var(--shadow-card);">
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--color-text-primary); margin: 0 0 0.65rem;">Ready to Architect Your Decision Pipeline?</h2>
+        <p style="max-width: 55ch; margin: 0 auto 1.25rem; color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.55;">Join leading global enterprises utilizing Neuron Technologies for autonomous workflows and decision intelligence.</p>
+        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+          <a href="services.html" class="btn btn--primary btn--compact">Explore Services &amp; Solutions &rarr;</a>
+          <a href="platform.html" class="btn btn--secondary btn--compact">See Platform Specs</a>
+        </div>
+      </section>
 
     </div>
   </main>
