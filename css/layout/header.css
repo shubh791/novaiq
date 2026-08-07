@@ -1,8 +1,8 @@
 /* =============================================================================
    9. SITE — HEADER & NAVIGATION
    Viewport-anchored header with a CSS-only mobile menu (checkbox hack).
-   Nav links and hamburger switch at 1100px; the tagline switches separately
-   at 1250px, exactly as approved.
+   Nav links and hamburger switch at 1240px so the full mega-menu navigation
+   never competes with the logo and action cluster for horizontal space.
    ============================================================================= */
 /* Floating nav + CSS-only mobile menu. Depends on: tokens.css. */
 .site-header {
@@ -283,7 +283,7 @@ body {
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   .site-header__links {
     display: flex;
   }
@@ -291,6 +291,99 @@ body {
   .site-header__hamburger,
   .mobile-menu-panel {
     display: none;
+  }
+}
+
+@media (max-width: 1239px) {
+  .site-header__nav {
+    min-height: 58px;
+    gap: var(--space-4);
+    padding: 0.45rem clamp(0.75rem, 2vw, 1.25rem);
+  }
+
+  .site-header__links,
+  .site-header__contact {
+    display: none !important;
+  }
+
+  /* The CTA is wrapped by the magnetic interaction span on the home page;
+     hide that wrapper too so its transform/positioning cannot leak into the
+     compact navbar and cover the wordmark. */
+  .site-header__actions > .magnetic--compact {
+    display: none !important;
+  }
+
+  .site-header__hamburger {
+    display: flex !important;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-header__actions {
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .mobile-menu-panel {
+    top: 100%;
+    max-height: calc(100dvh - 66px);
+    margin-top: 0;
+    border-width: 1px 0 0;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 58px !important;
+  }
+
+  .site-header__nav {
+    min-height: 56px;
+    padding-inline: 0.75rem;
+  }
+
+  .site-header__logo {
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .site-header__logo-text {
+    min-width: 0;
+  }
+
+  .site-header__wordmark {
+    overflow: hidden;
+    max-width: 12rem;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-header__tagline {
+    display: none;
+  }
+
+  .mobile-menu-panel {
+    max-height: calc(100dvh - 58px);
+    padding: 0.9rem 1rem 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header__wordmark {
+    max-width: 10.75rem;
+  }
+
+  .site-header__actions > .theme-toggle {
+    display: none !important;
+  }
+
+  .site-header__hamburger {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
   }
 }
 
@@ -572,10 +665,10 @@ body {
 :root[data-theme="dark"] .product-engineering-menu__rail { background: color-mix(in oklch, var(--color-bg-secondary), #15274c 18%); }
 :root[data-theme="dark"] .data-ai-menu { background:color-mix(in oklch,var(--color-bg-primary),#071126 16%); border-color:color-mix(in oklch,var(--color-glow),transparent 72%); box-shadow:0 28px 75px rgba(0,0,0,.78); }:root[data-theme="dark"] .data-ai-menu__rail { background:color-mix(in oklch,var(--color-bg-secondary),#15274c 18%); }
 :root[data-theme="dark"] .enterprise-practices-menu { background:color-mix(in oklch,var(--color-bg-primary),#071126 16%); border-color:color-mix(in oklch,var(--color-glow),transparent 72%); box-shadow:0 28px 75px rgba(0,0,0,.78); }:root[data-theme="dark"] .enterprise-practices-menu__rail { background:color-mix(in oklch,var(--color-bg-secondary),#15274c 18%); }
-@media (max-width: 1099px) { .product-engineering-nav { display: none; } }
-@media (max-width: 1099px) { .data-ai-nav { display: none; } }
-@media (max-width: 1099px) { .enterprise-practices-nav { display: none; } }
-@media (max-width: 1099px) { .industries-nav { display:none; } }
+@media (max-width: 1239px) { .product-engineering-nav { display: none; } }
+@media (max-width: 1239px) { .data-ai-nav { display: none; } }
+@media (max-width: 1239px) { .enterprise-practices-nav { display: none; } }
+@media (max-width: 1239px) { .industries-nav { display:none; } }
 
 :root[data-theme="dark"] .industries-menu {
   background: color-mix(in oklch, var(--color-bg-primary), #071126 16%);

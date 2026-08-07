@@ -12,8 +12,8 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact &amp; About Neuron Technologies — Schedule a Consultation</title>
-  <meta name="description" content="Connect with Neuron Technologies. Learn about our mission, global AI decision engines, offices in Gurgaon & Chennai, and enterprise infrastructure SLAs.">
+  <title>Contact Neuron Technologies — Schedule a Consultation</title>
+  <meta name="description" content="Connect with Neuron Technologies to discuss enterprise AI, automation, architecture, and deployment requirements.">
   <link rel="stylesheet" href="css/base/tokens.css">
   <link rel="stylesheet" href="css/base/reset.css">
   <link rel="stylesheet" href="css/base/typography.css">
@@ -212,11 +212,988 @@
       .pillars-interactive-grid { grid-template-columns: 1fr; }
       .stat-grid--compact { grid-template-columns: repeat(2, 1fr); }
     }
+
+    .contact-next {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: clamp(2rem, 6vw, 5.5rem);
+      margin-top: clamp(4rem, 9vw, 7.5rem);
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 12% 18%, var(--color-accent-soft), transparent 32%), linear-gradient(145deg, var(--color-bg-primary), var(--color-bg-secondary));
+      box-shadow: var(--shadow-panel);
+      isolation: isolate;
+    }
+    .contact-next::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(115deg, black, transparent 62%);
+      opacity: 0.24;
+    }
+    .contact-next__intro {
+      align-self: start;
+      padding-top: var(--space-3);
+    }
+    .contact-next__heading {
+      max-width: 7ch;
+      margin: 0;
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 5.8vw, 5.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+    .contact-next__heading span { color: var(--color-accent-strong); }
+    .contact-next__steps {
+      display: grid;
+      gap: var(--space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .contact-next__step {
+      --step-delay: 0ms;
+      position: relative;
+      display: grid;
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+      gap: clamp(1rem, 2.5vw, 1.75rem);
+      min-height: 9.5rem;
+      padding: clamp(1.25rem, 2.8vw, 2rem);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklch, var(--color-glass-strong), var(--color-bg-primary) 76%);
+      box-shadow: var(--shadow-card);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 650ms var(--ease-out-expo) var(--step-delay), transform 650ms var(--ease-out-expo) var(--step-delay), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .contact-next__step:nth-child(2) { --step-delay: 110ms; }
+    .contact-next__step:nth-child(3) { --step-delay: 220ms; }
+    .contact-next.is-motion-ready .contact-next__step {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    .contact-next.is-motion-ready.is-visible .contact-next__step {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .contact-next__step::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--color-accent-strong), var(--color-glow));
+      transform: scaleY(1);
+      transform-origin: top;
+      transition: transform 600ms var(--ease-out-expo) calc(var(--step-delay) + 180ms);
+    }
+    .contact-next.is-motion-ready .contact-next__step::before { transform: scaleY(0); }
+    .contact-next.is-motion-ready.is-visible .contact-next__step::before { transform: scaleY(1); }
+    .contact-next__step:hover {
+      border-color: var(--color-accent-border);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateX(0.35rem);
+    }
+    .contact-next.is-motion-ready.is-visible .contact-next__step:hover { transform: translateX(0.35rem); }
+    .contact-next__number {
+      display: grid;
+      width: 4.25rem;
+      height: 4.25rem;
+      place-items: center;
+      border: 1px solid var(--color-accent-border);
+      border-radius: var(--radius-md);
+      background: var(--color-accent-soft);
+      color: var(--color-accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: var(--fw-semibold);
+      letter-spacing: var(--ls-label-md);
+    }
+    .contact-next__content { align-self: center; }
+    .contact-next__content h3 {
+      margin: 0 0 var(--space-3);
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .contact-next__content p {
+      max-width: 62ch;
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: clamp(0.94rem, 1.15vw, 1.03rem);
+      line-height: 1.65;
+    }
+
+    /* Contact hero: preserve a strong briefing panel with a separate,
+       equal-height next-step panel beside it. */
+    .contact-page > .container { display: block; }
+    .contact-hero {
+      display: block;
+    }
+    .contact-hero .contact-composition,
+    .contact-hero .contact-next {
+      min-width: 0;
+      height: auto;
+      margin: 0;
+      padding: clamp(1.5rem, 3.5vw, 2.75rem);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 10% 0%, var(--color-accent-soft), transparent 34%), var(--color-bg-secondary);
+      box-shadow: var(--shadow-panel);
+    }
+    .contact-hero .contact-composition {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    .contact-hero .contact-offices-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      height: 100%;
+    }
+    .contact-hero .contact-office-card { min-height: 0; }
+    .contact-hero .contact-office-card { background: color-mix(in oklch, var(--color-bg-primary), transparent 24%); }
+    .contact-hero .contact-next { grid-template-columns: 1fr; gap: 1.25rem; }
+    .contact-hero .contact-next {
+      margin-top: clamp(2.5rem, 6vw, 5rem);
+    }
+    .contact-hero .contact-next__step { min-height: 0; padding: 1rem 1.1rem; }
+    .contact-hero .contact-next__steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      height: auto;
+    }
+    .contact-hero .contact-next__step { width: 100%; }
+    .contact-hero .contact-next.is-motion-ready .contact-next__step {
+      opacity: 1;
+      transform: none;
+    }
+    .contact-hero .contact-next.is-motion-ready .contact-next__step::before { transform: scaleY(1); }
+    .contact-hero .contact-next__heading { font-size: clamp(2.4rem, 4.8vw, 4rem); }
+    .contact-hero .contact-intro h1 { font-size: clamp(2.8rem, 4.8vw, 4.4rem); }
+    .contact-hero .contact-intro p { max-width: 54ch; font-size: 1.02rem; }
+    .contact-hero .contact-office-card { padding: 1.25rem 1.4rem; }
+    .contact-hero .contact-office-card__text,
+    .contact-hero .contact-office-card__link,
+    .contact-hero .contact-next__content p,
+    .contact-hero h1,
+    .contact-hero h2,
+    .contact-hero h3 { overflow-wrap: anywhere; }
+    .neuron-story__section-intro p {
+      color: color-mix(in oklch, var(--color-text-primary), var(--color-text-secondary) 34%);
+      font-weight: var(--fw-medium);
+    }
+    .contact-intro p,
+    .contact-office-card__text {
+      color: color-mix(in oklch, var(--color-text-primary), var(--color-text-secondary) 35%);
+    }
+    @media (max-width: 840px) {
+      .contact-hero .contact-composition { grid-template-columns: 1fr; }
+      .contact-hero .contact-intro h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+      .contact-hero .contact-offices-panel { display: grid; grid-template-columns: 1fr; }
+      .contact-next {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+      }
+      .contact-next__heading {
+        max-width: none;
+        font-size: clamp(2.6rem, 10vw, 4.25rem);
+      }
+    }
+    @media (max-width: 560px) {
+      .contact-hero .contact-composition,
+      .contact-hero .contact-next { padding: 1.1rem; border-radius: var(--radius-lg); }
+      .contact-next__step {
+        grid-template-columns: 3.25rem minmax(0, 1fr);
+        gap: 0.9rem;
+        min-height: 0;
+        padding: 1.15rem 1rem;
+      }
+      .contact-next__number {
+        width: 3.25rem;
+        height: 3.25rem;
+      }
+      .contact-next__content h3 { font-size: 1.2rem; }
+      .contact-next__content p {
+        font-size: 0.9rem;
+        line-height: 1.58;
+      }
+      .contact-next__step:hover { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-next__step,
+      .contact-next__step::before {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    .contact-header__back-icon { font-size: 1rem; }
+
+    .neuron-story {
+      display: grid;
+      gap: clamp(5rem, 10vw, 9rem);
+      margin-top: clamp(5rem, 11vw, 9rem);
+    }
+    .neuron-story__hero {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .neuron-story__content {
+      display: grid;
+      gap: var(--space-6);
+    }
+    .neuron-story__heading,
+    .neuron-story__section-heading {
+      margin: 0;
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      letter-spacing: -0.055em;
+    }
+    .neuron-story__heading {
+      max-width: 11ch;
+      font-size: clamp(3rem, 5.2vw, 5.25rem);
+      line-height: 0.98;
+    }
+    .neuron-story__heading span,
+    .neuron-story__section-heading span { color: var(--color-accent-strong); }
+    .neuron-story__lead {
+      max-width: 56ch;
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.7;
+    }
+    .neuron-story__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .neuron-story__visual {
+      position: relative;
+      min-height: clamp(25rem, 48vw, 37rem);
+      overflow: hidden;
+      border: 1px solid var(--color-accent-border);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 50% 48%, color-mix(in oklch, var(--color-glow-soft), transparent 18%), transparent 24%),
+        radial-gradient(circle at 84% 12%, color-mix(in oklch, var(--color-accent-soft), transparent 20%), transparent 36%),
+        linear-gradient(145deg, color-mix(in oklch, var(--color-bg-secondary), white 18%), var(--color-bg-primary));
+      box-shadow: var(--shadow-panel);
+      isolation: isolate;
+    }
+    .neuron-story__visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .neuron-story__routes {
+      position: absolute;
+      inset: 8% 7% 12%;
+      width: auto;
+      height: auto;
+      overflow: visible;
+    }
+    .neuron-story__routes path {
+      fill: none;
+      stroke: var(--color-accent-border);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .neuron-story__routes path:last-child {
+      stroke: var(--color-glow);
+      stroke-width: 2.2;
+      stroke-dasharray: 9 18;
+      opacity: 0.72;
+    }
+    .neuron-story__orbit {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      border: 1px solid var(--color-accent-border);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 800ms var(--ease-out-expo), border-color var(--transition-base);
+    }
+    .neuron-story__orbit--outer {
+      width: min(64%, 24rem);
+      aspect-ratio: 1;
+      border-style: dashed;
+    }
+    .neuron-story__orbit--inner {
+      width: min(38%, 14rem);
+      aspect-ratio: 1;
+      border-color: color-mix(in oklch, var(--color-glow), transparent 45%);
+    }
+    .neuron-story__visual:hover .neuron-story__orbit--outer { transform: translate(-50%, -50%) rotate(12deg); }
+    .neuron-story__visual:hover .neuron-story__orbit--inner { transform: translate(-50%, -50%) rotate(-9deg); }
+    .neuron-story__core {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      z-index: 3;
+      display: grid;
+      width: clamp(5.75rem, 11vw, 7.5rem);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid color-mix(in oklch, var(--color-glow), white 25%);
+      border-radius: 50%;
+      background: color-mix(in oklch, var(--color-bg-primary), transparent 8%);
+      box-shadow: 0 0 0 0.75rem color-mix(in oklch, var(--color-accent-soft), transparent 35%), var(--shadow-panel);
+      transform: translate(-50%, -50%);
+    }
+    .neuron-story__core img {
+      width: clamp(2.8rem, 5vw, 3.8rem);
+      height: clamp(2.8rem, 5vw, 3.8rem);
+      object-fit: cover;
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-glow-sm);
+    }
+    .neuron-story__node {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      min-width: clamp(7.5rem, 15vw, 10.5rem);
+      gap: 0.25rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--color-bg-primary), transparent 8%);
+      box-shadow: var(--shadow-node);
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .neuron-story__node:hover {
+      border-color: var(--color-accent-border);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-0.25rem);
+    }
+    .neuron-story__node span {
+      color: var(--color-accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: var(--ls-label-sm);
+      text-transform: uppercase;
+    }
+    .neuron-story__node strong {
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(0.82rem, 1.3vw, 1rem);
+      line-height: 1.15;
+    }
+    .neuron-story__node--signal { top: 13%; left: 7%; }
+    .neuron-story__node--policy { top: 14%; right: 6%; }
+    .neuron-story__node--tools { right: 7%; bottom: 17%; }
+    .neuron-story__node--audit { bottom: 16%; left: 6%; }
+    .neuron-story__visual-label {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.4rem;
+      color: var(--color-text-tertiary);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: var(--ls-label-md);
+      text-transform: uppercase;
+    }
+    .neuron-story__visual-status {
+      position: absolute;
+      right: clamp(1rem, 2vw, 1.5rem);
+      bottom: clamp(1rem, 2vw, 1.5rem);
+      left: clamp(1rem, 2vw, 1.5rem);
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      align-items: end;
+      color: var(--color-text-primary);
+    }
+    .neuron-story__visual-status strong {
+      display: block;
+      max-width: 18ch;
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+      line-height: 1.05;
+    }
+    .neuron-story__protocols {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+    .neuron-story__protocols span {
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--color-accent-border);
+      border-radius: var(--radius-pill);
+      background: color-mix(in oklch, var(--color-accent-soft), transparent 10%);
+      backdrop-filter: blur(10px);
+      color: var(--color-accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: var(--ls-label-sm);
+    }
+
+    .neuron-story__mission {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+    .neuron-story__statement {
+      --statement-color: var(--color-accent-strong);
+      position: relative;
+      min-height: 15rem;
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--statement-color), var(--color-border) 62%);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, color-mix(in oklch, var(--statement-color), var(--color-bg-primary) 90%), var(--color-bg-primary));
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .neuron-story__statement:nth-child(2) { --statement-color: #0ea5a8; }
+    .neuron-story__statement:hover { transform: translateY(-0.25rem); border-color: var(--statement-color); box-shadow: var(--shadow-card-hover); }
+    .neuron-story__statement-icon {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 1.25rem;
+      place-items: center;
+      border: 1px solid color-mix(in oklch, var(--statement-color), transparent 52%);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--statement-color), transparent 84%);
+      color: var(--statement-color);
+    }
+    .neuron-story__statement-icon svg { width: 1.25rem; height: 1.25rem; }
+    .neuron-story__statement-index {
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--statement-color);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: var(--ls-label-md);
+      text-transform: uppercase;
+    }
+    .neuron-story__statement h3 {
+      max-width: 13ch;
+      margin: 0 0 var(--space-5);
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .neuron-story__statement p {
+      max-width: 50ch;
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    .neuron-story__section-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-8);
+      align-items: end;
+      margin-bottom: clamp(2.25rem, 5vw, 4.5rem);
+    }
+    .neuron-story__section-heading {
+      max-width: 14ch;
+      font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+      line-height: 1;
+    }
+    .neuron-story__section-intro p {
+      max-width: 48ch;
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+    .neuron-story__disciplines {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .neuron-story__discipline {
+      --discipline-color: var(--color-accent-strong);
+      position: relative;
+      display: grid;
+      grid-column: span 6;
+      min-height: 22rem;
+      padding: clamp(1.5rem, 3.5vw, 3rem);
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--discipline-color), transparent 64%);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, color-mix(in oklch, var(--discipline-color), transparent 88%), var(--color-bg-primary) 64%);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+      isolation: isolate;
+    }
+    .neuron-story__discipline:nth-child(2) {
+      --discipline-color: var(--color-glow);
+    }
+    .neuron-story__discipline:nth-child(3) {
+      --discipline-color: var(--color-highlight);
+      grid-column: 1 / -1;
+      min-height: 17rem;
+    }
+    .neuron-story__discipline::before {
+      content: attr(data-discipline-number);
+      position: absolute;
+      right: -0.04em;
+      bottom: -0.26em;
+      z-index: -1;
+      color: color-mix(in oklch, var(--discipline-color), transparent 90%);
+      font-family: var(--font-heading);
+      font-size: clamp(9rem, 19vw, 17rem);
+      font-weight: var(--fw-bold);
+      line-height: 1;
+      letter-spacing: -0.1em;
+    }
+    .neuron-story__discipline::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--discipline-color));
+      transform: scaleX(0.35);
+      transform-origin: right;
+      transition: transform 550ms var(--ease-out-expo);
+    }
+    .neuron-story__discipline:hover {
+      transform: translateY(-0.45rem);
+      border-color: color-mix(in oklch, var(--discipline-color), transparent 36%);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .neuron-story__discipline:hover::after { transform: scaleX(1); }
+    .neuron-story__discipline-mark {
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin-bottom: clamp(3.5rem, 7vw, 6rem);
+      place-items: center;
+      border: 1px solid color-mix(in oklch, var(--discipline-color), transparent 52%);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--discipline-color), transparent 86%);
+      color: var(--discipline-color);
+    }
+    .neuron-story__discipline-mark svg {
+      width: 1.45rem;
+      height: 1.45rem;
+    }
+    .neuron-story__discipline:nth-child(3) .neuron-story__discipline-mark {
+      margin-bottom: 2.5rem;
+    }
+    .neuron-story__discipline-body {
+      align-self: end;
+      max-width: 38rem;
+    }
+    .neuron-story__discipline-body span {
+      color: var(--discipline-color);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: var(--ls-label-sm);
+      text-transform: uppercase;
+    }
+    .neuron-story__discipline h3 {
+      margin: var(--space-4) 0 var(--space-3);
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 3.25rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .neuron-story__discipline p {
+      max-width: 48ch;
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+      line-height: 1.65;
+    }
+
+    .neuron-story__principles {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .neuron-story__principle {
+      --principle-color: var(--color-accent-strong);
+      grid-column: span 3;
+      min-height: 14rem;
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      border: 1px solid color-mix(in oklch, var(--principle-color), var(--color-border) 68%);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, color-mix(in oklch, var(--principle-color), var(--color-bg-primary) 91%), var(--color-bg-secondary));
+      box-shadow: inset 0 3px 0 color-mix(in oklch, var(--principle-color), transparent 12%), var(--shadow-card);
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .neuron-story__principle:nth-child(2) { --principle-color: #0ea5a8; }
+    .neuron-story__principle:nth-child(3) { --principle-color: #e09b32; }
+    .neuron-story__principle:nth-child(4) { --principle-color: #e0648d; }
+    .neuron-story__principle:hover {
+      transform: translateY(-0.3rem);
+      border-color: color-mix(in oklch, var(--principle-color), var(--color-border) 30%);
+      box-shadow: inset 0 3px 0 var(--principle-color), var(--shadow-card-hover);
+    }
+    .neuron-story__principle strong {
+      display: block;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+      color: var(--principle-color);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: var(--ls-label-sm);
+      text-transform: uppercase;
+    }
+    .neuron-story__principle h3 {
+      margin: 0 0 var(--space-3);
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      line-height: 1.12;
+    }
+    .neuron-story__principle p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .neuron-story__insights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .neuron-story__insight {
+      --insight-color: var(--color-accent-strong);
+      display: flex;
+      min-height: 13rem;
+      padding: clamp(1.15rem, 2vw, 1.6rem);
+      flex-direction: column;
+      border: 1px solid color-mix(in oklch, var(--insight-color), var(--color-border) 62%);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-primary);
+      color: inherit;
+      text-decoration: none;
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .neuron-story__insight:nth-child(2) { --insight-color: #0ea5a8; }
+    .neuron-story__insight:nth-child(3) { --insight-color: #e09b32; }
+    .neuron-story__insight:hover,
+    .neuron-story__insight:focus-visible {
+      transform: translateY(-0.35rem);
+      border-color: var(--insight-color);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .neuron-story__insight span {
+      color: var(--insight-color);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: var(--ls-label-sm);
+      text-transform: uppercase;
+    }
+    .neuron-story__insight-icon {
+      display: grid;
+      width: 2.4rem;
+      height: 2.4rem;
+      margin-bottom: 1.25rem;
+      place-items: center;
+      border: 1px solid color-mix(in oklch, var(--insight-color), transparent 52%);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--insight-color), transparent 84%);
+      color: var(--insight-color);
+    }
+    .neuron-story__insight-icon svg { width: 1.2rem; height: 1.2rem; }
+    .neuron-story__insight h3 {
+      margin: auto 0 var(--space-4);
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      line-height: 1.12;
+    }
+    .neuron-story__insight small {
+      color: var(--color-text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .neuron-story__cta {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-8);
+      align-items: end;
+      padding: clamp(2rem, 5vw, 4.5rem);
+      overflow: hidden;
+      border: 1px solid var(--color-accent-border);
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 90% 10%, var(--color-glow-soft), transparent 34%), linear-gradient(140deg, var(--color-accent-soft), var(--color-bg-primary) 62%);
+      box-shadow: var(--shadow-panel);
+    }
+    .neuron-story__cta h2 {
+      max-width: 15ch;
+      margin: 0;
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+    .neuron-story__cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-3);
+    }
+
+    [data-story-reveal].is-motion-ready {
+      opacity: 0;
+      transform: translateY(1.75rem);
+      transition: opacity 700ms var(--ease-out-expo), transform 700ms var(--ease-out-expo);
+    }
+    [data-story-reveal].is-motion-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .neuron-story__hero,
+      .neuron-story__section-intro,
+      .neuron-story__cta {
+        grid-template-columns: 1fr;
+      }
+      .neuron-story__heading { max-width: 13ch; }
+      .neuron-story__section-intro p { max-width: 62ch; }
+      .neuron-story__discipline,
+      .neuron-story__discipline:last-child { grid-column: 1 / -1; }
+      .neuron-story__principle { grid-column: span 6; }
+      .neuron-story__cta-actions { justify-content: flex-start; }
+    }
+
+    @media (max-width: 680px) {
+      .neuron-story { gap: 5rem; }
+      .neuron-story__heading { font-size: clamp(2.65rem, 12vw, 3.75rem); }
+      .neuron-story__visual {
+        min-height: 22rem;
+        border-radius: var(--radius-lg);
+      }
+      .neuron-story__visual-label {
+        top: 0.85rem;
+        left: 0.9rem;
+        max-width: 15ch;
+        font-size: 0.5rem;
+      }
+      .neuron-story__routes { inset: 10% 2% 22%; }
+      .neuron-story__core {
+        width: 4.4rem;
+        box-shadow: 0 0 0 0.55rem color-mix(in oklch, var(--color-accent-soft), transparent 35%), var(--shadow-panel);
+      }
+      .neuron-story__core img { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; }
+      .neuron-story__visual-status {
+        right: 0.8rem;
+        bottom: 0.8rem;
+        left: 0.8rem;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .neuron-story__visual-status strong { max-width: 14ch; font-size: 1.15rem; }
+      .neuron-story__protocols { justify-content: flex-start; gap: 0.25rem; }
+      .neuron-story__protocols span { padding: 0.25rem 0.42rem; font-size: 0.55rem; }
+      .neuron-story__node {
+        min-width: 0;
+        width: 7rem;
+        padding: 0.5rem 0.55rem;
+        gap: 0.18rem;
+      }
+      .neuron-story__node span { font-size: 0.48rem; }
+      .neuron-story__node strong { font-size: 0.68rem; }
+      .neuron-story__node--signal { top: 15%; left: 3%; }
+      .neuron-story__node--policy { top: 15%; right: 3%; }
+      .neuron-story__node--tools { right: 3%; bottom: 25%; }
+      .neuron-story__node--audit { bottom: 25%; left: 3%; }
+      .neuron-story__mission { grid-template-columns: 1fr; }
+      .neuron-story__statement {
+        min-height: 0;
+        padding: 1.25rem;
+      }
+      .neuron-story__statement-index { margin-bottom: 0.8rem; }
+      .neuron-story__section-heading { font-size: clamp(2.25rem, 10vw, 3.25rem); }
+      .neuron-story__disciplines { grid-template-columns: 1fr; }
+      .neuron-story__discipline,
+      .neuron-story__discipline:last-child { grid-column: 1; }
+      .neuron-story__discipline { min-height: 0; }
+      .neuron-story__principles { grid-template-columns: 1fr; }
+      .neuron-story__principle { grid-column: 1; }
+      .neuron-story__insights { grid-template-columns: 1fr; }
+      .neuron-story__insight { min-height: 12rem; }
+      .neuron-story__cta { padding: 1.5rem; }
+    }
+
+    @media (max-width: 400px) {
+      .neuron-story__visual { min-height: 20.5rem; }
+      .neuron-story__node { width: 6.35rem; }
+      .neuron-story__visual-status strong { font-size: 1rem; }
+    }
+
+    @media (max-width: 600px) {
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .contact-page > .container,
+      .contact-composition,
+      .contact-intro,
+      .contact-offices-panel,
+      .contact-office-card {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .contact-document .site-header {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+      }
+      .contact-document .site-header__wordmark {
+        overflow: hidden;
+        max-width: 12rem !important;
+        font-size: 0.88rem !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .contact-document .site-header__nav {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .contact-document .site-header__actions {
+        display: flex !important;
+        position: static !important;
+        margin-left: auto !important;
+        transform: none !important;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .contact-document .site-header__hamburger {
+        display: flex !important;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+      }
+      .contact-header__back {
+        display: grid;
+        width: 2.75rem;
+        min-width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        place-items: center;
+        border-radius: 50%;
+      }
+      .contact-header__back-label { display: none; }
+    }
+
+    @media (max-width: 400px) {
+      .contact-document .site-header,
+      .contact-document .site-header > .container {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+      }
+      .contact-document .site-header__nav {
+        min-height: 50px !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding-inline: 0.55rem !important;
+        display: flex !important;
+        justify-content: space-between !important;
+      }
+      .contact-document .site-brand__mark {
+        width: 26px;
+        height: 26px;
+      }
+      .contact-document .site-header__logo { gap: 0.4rem; }
+      .contact-document .site-header__wordmark {
+        max-width: 10.5rem !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.02em;
+      }
+      .contact-document .site-header__actions {
+        position: static !important;
+        margin-left: auto !important;
+        gap: 0.3rem;
+        z-index: 1002;
+      }
+      .contact-document .contact-header__back { display: none !important; }
+      .contact-document .site-header__hamburger {
+        display: flex !important;
+        position: static !important;
+        z-index: auto;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        padding: 0 !important;
+      }
+      .contact-document .site-header__hamburger-bar { width: 12px; }
+      .contact-document .mobile-menu-panel {
+        position: absolute !important;
+        top: 100% !important;
+        right: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        max-height: calc(100dvh - 58px) !important;
+        margin: 0 !important;
+        padding: 1rem 1rem 1.25rem !important;
+        overflow-y: auto !important;
+        border-top: 1px solid var(--color-border) !important;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg) !important;
+        box-shadow: var(--shadow-menu) !important;
+        z-index: 1999 !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-story-reveal].is-motion-ready,
+      .neuron-story__visual img,
+      .neuron-story__discipline,
+      .neuron-story__discipline img,
+      .neuron-story__insight {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
   
   <header class="site-header">
+    <input type="checkbox" id="contact-mobile-menu-toggle" class="mobile-menu-toggle">
     <div class="container">
       <nav class="site-header__nav" aria-label="Primary">
         <a class="site-header__logo" href="index.html">
@@ -224,16 +1201,35 @@
           <span class="site-header__wordmark">Neuron Technologies</span>
         </a>
         <div class="site-header__actions">
-          <a class="btn btn--secondary btn--compact" href="index.html">&larr; Back to Home</a>
+          <a class="btn btn--secondary btn--compact contact-header__back" href="index.html" aria-label="Back to Home">
+            <span class="contact-header__back-icon" aria-hidden="true">&larr;</span>
+            <span class="contact-header__back-label">Back to Home</span>
+          </a>
+          <label for="contact-mobile-menu-toggle" class="site-header__hamburger">
+            <span class="sr-only">Open menu</span>
+            <span class="site-header__hamburger-bar" aria-hidden="true"></span>
+            <span class="site-header__hamburger-bar" aria-hidden="true"></span>
+          </label>
         </div>
       </nav>
+    </div>
+    <div class="mobile-menu-panel">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product-lifecycle.html">Product Engineering</a></li>
+        <li><a href="ai-development.html">Data &amp; AI</a></li>
+        <li><a href="enterprise-practices.html">Enterprise Practices</a></li>
+        <li><a href="case-studies.html">Industries</a></li>
+        <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+      </ul>
     </div>
   </header>
 
   <main class="page-main contact-page">
     <div class="container">
       
-      <!-- ORIGINAL TWO-COLUMN CONTACT COMPOSITION -->
+      <div class="contact-hero">
+      <!-- Contact briefing and next steps share one continuous surface. -->
       <div class="contact-composition">
         
         <!-- Left Info Panel -->
@@ -287,168 +1283,161 @@
 
       </div>
 
-      <!-- SLEEK & COMPACT ABOUT NEURON TECHNOLOGIES SHOWCASE SECTION -->
-      <section class="about-section">
-        <span class="subpage-badge">ABOUT NEURON TECHNOLOGIES</span>
-        <h2 class="subpage-title" style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 0.75rem;">Pioneering Autonomous Decision Engineering</h2>
-        <p class="subpage-lead" style="max-width: 78ch; font-size: 0.95rem;">Neuron Technologies empowers global enterprises with deterministic, zero-touch decision engines. We unify high-throughput data streams with autonomous AI orchestration—delivering sub-12ms intelligence at global scale.</p>
-
-        <!-- Compact Animated Hero Visual Showcase -->
-        <div class="about-hero-media">
-          <img src="assets/images/company/neuron-hero.jpg" alt="Neuron Technologies Global AI Decision Engine Visual">
-          <div class="about-media-badge">
-            <span class="about-media-badge__dot"></span>
-            <span>Sub-12ms Global Decision Latency Across 14 Edge Regions</span>
-          </div>
+      <section class="contact-next" aria-labelledby="contact-next-heading" data-contact-next>
+        <div class="contact-next__intro">
+          <h2 id="contact-next-heading" class="contact-next__heading">What's <span>next?</span></h2>
         </div>
 
-        <!-- Compact Stat Metrics Grid -->
-        <div class="stat-grid--compact">
-          <div class="stat-card--compact">
-            <div class="stat-number" style="font-size: 1.6rem;">99.99%</div>
-            <div class="stat-label">Uptime SLA Reliability</div>
-          </div>
-          <div class="stat-card--compact">
-            <div class="stat-number" style="font-size: 1.6rem;">&lt;12ms</div>
-            <div class="stat-label">Inference Execution Speed</div>
-          </div>
-          <div class="stat-card--compact">
-            <div class="stat-number" style="font-size: 1.6rem;">14+</div>
-            <div class="stat-label">Multi-Cloud Edge Regions</div>
-          </div>
-          <div class="stat-card--compact">
-            <div class="stat-number" style="font-size: 1.6rem;">120+</div>
-            <div class="stat-label">Enterprise Stack Connectors</div>
-          </div>
-        </div>
-
-        <!-- Compact Split Showcase 1: Global Footprint -->
-        <div class="about-split-grid">
-          <div>
-            <span class="subpage-badge" style="margin-bottom: 0.6rem;">GLOBAL FOOTPRINT</span>
-            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin: 0 0 0.6rem;">World-Class Tech Hubs in Gurgaon &amp; Chennai</h3>
-            <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">Our Gurgaon headquarters and Chennai R&amp;D engineering hub house world-class AI researchers and systems architects delivering zero-downtime solutions.</p>
-            <ul style="padding-left: 1.1rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
-              <li><strong>Gurgaon HQ:</strong> Executive strategy, architecture consulting &amp; client operations</li>
-              <li><strong>Chennai R&amp;D Hub:</strong> Low-latency AI models, telemetry pipelines &amp; edge deployment</li>
-            </ul>
-          </div>
-          <div class="about-card-img">
-            <img src="assets/images/company/neuron-hubs.jpg" alt="Neuron Technologies Global Connectivity Visual">
-          </div>
-        </div>
-
-        <!-- Compact Split Showcase 2: Security & Governance -->
-        <div class="about-split-grid" style="margin-top: 2rem;">
-          <div class="about-card-img">
-            <img src="assets/images/company/neuron-core.jpg" alt="Neuron Technologies Security Core Visual">
-          </div>
-          <div>
-            <span class="subpage-badge" style="margin-bottom: 0.6rem;">SECURITY &amp; RIGOR</span>
-            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin: 0 0 0.6rem;">Built for Uncompromising Trust &amp; Governance</h3>
-            <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">Every model, workflow, and API engineered by Neuron Technologies adheres to strict deterministic fallback controls, immutable audit logging, and sovereign privacy standards.</p>
-            <ul style="padding-left: 1.1rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
-              <li>SOC 2 Type II, ISO 27001, HIPAA &amp; GDPR compliant by design</li>
-              <li>Fully air-gapped private cloud &amp; Kubernetes VPC deployment options</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Compact Core Engineering Principles Grid -->
-        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin-top: 2.25rem; margin-bottom: 1rem;">Our Core Engineering Principles</h3>
-        
-        <div class="pillars-interactive-grid">
-          
-          <div class="pillar-box">
-            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <ol class="contact-next__steps">
+          <li class="contact-next__step">
+            <span class="contact-next__number" aria-hidden="true">01</span>
+            <div class="contact-next__content">
+              <h3>Introduction &amp; Consultation</h3>
+              <p>We&rsquo;ll understand your needs and lay out the basic plan, tech stack, solution architecture, and ballpark budget along with the timeline.</p>
             </div>
-            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Deterministic Model Execution</h4>
-            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">Zero-hallucination policy guardrails paired with human-in-the-loop escalation rules to ensure 100% reliable automated outcomes.</p>
-          </div>
+          </li>
 
-          <div class="pillar-box">
-            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+          <li class="contact-next__step">
+            <span class="contact-next__number" aria-hidden="true">02</span>
+            <div class="contact-next__content">
+              <h3>Talk to Engineering Team</h3>
+              <p>Moving forward through a series of calls, our technical consultants dive deeper into product vision, its engineering, and go-to-market plan.</p>
             </div>
-            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Micro-Second Telemetry Pipelines</h4>
-            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">Rust and C++ high-throughput streaming layers processing real-time signals from POS terminals, IoT sensors, and enterprise databases.</p>
-          </div>
+          </li>
 
-          <div class="pillar-box">
-            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <li class="contact-next__step">
+            <span class="contact-next__number" aria-hidden="true">03</span>
+            <div class="contact-next__content">
+              <h3>Team Collaboration Setup</h3>
+              <p>Following signing off, we align our engineers with your internal teams, setting up communication channels &amp; workflows for set milestones.</p>
             </div>
-            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Zero-Trust Air-Gapped Security</h4>
-            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">End-to-end TLS 1.3 encryption, client-side PII protection, and air-gapped containerized model deployments for high-security environments.</p>
-          </div>
-
-          <div class="pillar-box">
-            <div class="page-card__icon" style="width: 36px; height: 36px; margin-bottom: 0.75rem;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            </div>
-            <h4 style="margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text-primary);">Composable Ecosystem Connectors</h4>
-            <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.5;">Turnkey integration into SAP, Salesforce, Snowflake, AWS, Azure, Google Cloud, and NVIDIA TensorRT inference clusters.</p>
-          </div>
-
-        </div>
+          </li>
+        </ol>
       </section>
+      </div>
 
-      <!-- FREQUENTLY ASKED QUESTIONS -->
-      <section class="faq-wrapper">
-        <span class="subpage-badge">EXECUTIVE FAQ</span>
-        <h2 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-text-primary); margin: 0 0 1rem;">Frequently Asked Questions</h2>
-
-        <details class="faq-card" open>
-          <summary>
-            <span>How quickly can Neuron Technologies deploy a Proof-of-Concept (PoC)?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq-card-body">
-            <p>Our agile engineering teams typically deploy a fully functional Proof-of-Concept (PoC) within 2 to 4 weeks. We connect directly into your staging APIs, ingest sample telemetry, and demonstrate real-time decision accuracy before full-scale rollouts.</p>
+      <div class="neuron-story" aria-label="About Neuron Technologies">
+        <section class="neuron-story__hero" aria-labelledby="neuron-story-heading" data-story-reveal>
+          <div class="neuron-story__content">
+            <span class="subpage-badge">ABOUT NEURON TECHNOLOGIES</span>
+            <h2 id="neuron-story-heading" class="neuron-story__heading">AI engineered to <span>finish the work.</span></h2>
+            <p class="neuron-story__lead">Neuron Technologies builds the headless automation and infrastructure layer enterprises use to move from signal to execution. Our systems interact directly with data, workflows, and tools through APIs, MCP tools, and CLIs&mdash;securely, continuously, and across the enterprise.</p>
+            <div class="neuron-story__actions">
+              <a class="btn btn--primary" href="services.html">Explore our capabilities <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn--secondary" href="mailto:support@neurontechnologies.co.in">Talk to our engineers</a>
+            </div>
           </div>
-        </details>
 
-        <details class="faq-card">
-          <summary>
-            <span>Do you offer on-premises or air-gapped deployment options?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq-card-body">
-            <p>Yes. In addition to our multi-region managed cloud platform, Neuron Technologies supports Kubernetes Helm chart installations for private VPCs (AWS GovCloud, Azure Confidential Computing) as well as 100% air-gapped on-premises deployments for sensitive clients.</p>
+          <figure class="neuron-story__visual">
+            <span class="neuron-story__visual-label">Neuron execution architecture</span>
+            <svg class="neuron-story__routes" viewBox="0 0 600 520" fill="none" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M300 240C220 202 182 130 112 105M300 240C380 198 426 132 494 108M300 240C380 286 432 354 492 386M300 240C220 288 176 350 108 386"/>
+              <path d="M300 240C220 202 182 130 112 105M300 240C380 198 426 132 494 108M300 240C380 286 432 354 492 386M300 240C220 288 176 350 108 386"/>
+            </svg>
+            <span class="neuron-story__orbit neuron-story__orbit--outer" aria-hidden="true"></span>
+            <span class="neuron-story__orbit neuron-story__orbit--inner" aria-hidden="true"></span>
+            <div class="neuron-story__core" aria-hidden="true"><img src="favicon.ico" alt="" width="64" height="64"></div>
+            <div class="neuron-story__node neuron-story__node--signal"><span>Input</span><strong>Enterprise signal</strong></div>
+            <div class="neuron-story__node neuron-story__node--policy"><span>Control</span><strong>Policy layer</strong></div>
+            <div class="neuron-story__node neuron-story__node--tools"><span>Action</span><strong>Tool execution</strong></div>
+            <div class="neuron-story__node neuron-story__node--audit"><span>Evidence</span><strong>Audit trail</strong></div>
+            <figcaption class="neuron-story__visual-status">
+              <strong>Enterprise execution layer</strong>
+              <span class="neuron-story__protocols" aria-label="Supported interaction layers"><span>APIs</span><span>MCP</span><span>CLI</span></span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="neuron-story__mission" aria-label="Neuron mission and vision" data-story-reveal>
+          <article class="neuron-story__statement neuron-story__statement--accent">
+            <div class="neuron-story__statement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 7h14M7 3h10l2 4H5l2-4ZM7 17h10l2 4H5l2-4Z" stroke-linejoin="round"/></svg></div>
+            <span class="neuron-story__statement-index">Our mission</span>
+            <h3>Make intelligence operational.</h3>
+            <p>We replace disconnected AI experiments with production systems that reason, retrieve context, take approved action, and improve how enterprise work moves.</p>
+          </article>
+          <article class="neuron-story__statement">
+            <div class="neuron-story__statement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="neuron-story__statement-index">Our vision</span>
+            <h3>Remove the interface bottleneck.</h3>
+            <p>We see an enterprise where AI does not wait behind dashboards. It operates securely across tools and workflows, while people retain control wherever judgment matters.</p>
+          </article>
+        </section>
+
+        <section aria-labelledby="neuron-disciplines-heading">
+          <div class="neuron-story__section-intro" data-story-reveal>
+            <h2 id="neuron-disciplines-heading" class="neuron-story__section-heading">The engineering behind <span>enterprise execution.</span></h2>
+            <p>Our teams work across agents, data, infrastructure, and governance as one system&mdash;so intelligence remains useful after the prototype becomes production.</p>
           </div>
-        </details>
 
-        <details class="faq-card">
-          <summary>
-            <span>What security certifications and compliance standards do you maintain?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq-card-body">
-            <p>Neuron Technologies operates under strict SOC 2 Type II, ISO 27001, HIPAA, and GDPR frameworks. All model training and inference pipelines employ end-to-end TLS 1.3 encryption in transit and AES-256 encryption at rest with full audit logging.</p>
+          <div class="neuron-story__disciplines">
+            <article class="neuron-story__discipline" data-discipline-number="01" data-story-reveal>
+              <div class="neuron-story__discipline-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 11h.01M15 11h.01M9 15h6M12 3v3" stroke-linecap="round"/></svg>
+              </div>
+              <div class="neuron-story__discipline-body">
+                <span>01 / Agentic systems</span>
+                <h3>AI that can act</h3>
+                <p>Headless agents reason across enterprise context and execute through approved tools, APIs, and command-line environments.</p>
+              </div>
+            </article>
+
+            <article class="neuron-story__discipline" data-discipline-number="02" data-story-reveal>
+              <div class="neuron-story__discipline-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h5M15 7h5M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM4 17h5M15 17h5M9 17a3 3 0 1 1 6 0 3 3 0 0 1-6 0M12 10v4" stroke-linecap="round"/></svg>
+              </div>
+              <div class="neuron-story__discipline-body">
+                <span>02 / Data and platform</span>
+                <h3>Signal built for decisions</h3>
+                <p>Reliable pipelines, semantic context, observability, and cloud architecture turn fragmented data into an operating foundation.</p>
+              </div>
+            </article>
+
+            <article class="neuron-story__discipline" data-discipline-number="03" data-story-reveal>
+              <div class="neuron-story__discipline-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 4.8 2.8 8.1 7 10 4.2-1.9 7-5.2 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="neuron-story__discipline-body">
+                <span>03 / Governance</span>
+                <h3>Control at every action</h3>
+                <p>Evaluation, policy checks, auditability, and human escalation keep automated work accountable from model output to execution.</p>
+              </div>
+            </article>
           </div>
-        </details>
+        </section>
 
-        <details class="faq-card">
-          <summary>
-            <span>What is your enterprise SLA and support response guarantee?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq-card-body">
-            <p>All enterprise contracts include a 99.99% uptime SLA backed by 24/7 dedicated engineering support with a guaranteed sub-2 hour response time for technical inquiries and immediate escalation protocols.</p>
+        <section aria-labelledby="neuron-principles-heading">
+          <div class="neuron-story__section-intro" data-story-reveal>
+            <h2 id="neuron-principles-heading" class="neuron-story__section-heading">Built around the realities of <span>enterprise operations.</span></h2>
+            <p>Every engagement is shaped around how work must run in production: interoperable, governed, observable, and ready to evolve without a full rebuild.</p>
           </div>
-        </details>
-      </section>
+          <div class="neuron-story__principles">
+            <article class="neuron-story__principle" data-story-reveal><strong>Headless</strong><h3>Interface-independent</h3><p>Systems work directly through APIs, MCP tools, and CLIs.</p></article>
+            <article class="neuron-story__principle" data-story-reveal><strong>Governed</strong><h3>Human control preserved</h3><p>Policy and escalation remain present wherever stakes demand judgment.</p></article>
+            <article class="neuron-story__principle" data-story-reveal><strong>Observable</strong><h3>Every action traceable</h3><p>Teams can inspect the context, decision path, and executed outcome.</p></article>
+            <article class="neuron-story__principle" data-story-reveal><strong>Portable</strong><h3>Cloud-agnostic by design</h3><p>Architecture follows the enterprise environment instead of a vendor boundary.</p></article>
+          </div>
+        </section>
 
-      <!-- COMPACT CLOSING CTA BANNER -->
-      <section style="margin-top: 2.5rem; padding: 2rem 1.5rem; text-align: center; border-radius: var(--radius-xl); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent-soft), transparent 20%), var(--color-bg-secondary)); border: 1px solid var(--color-accent-border); box-shadow: var(--shadow-card);">
-        <h2 style="font-family: var(--font-heading); font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--color-text-primary); margin: 0 0 0.65rem;">Ready to Architect Your Decision Pipeline?</h2>
-        <p style="max-width: 55ch; margin: 0 auto 1.25rem; color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.55;">Join leading global enterprises utilizing Neuron Technologies for autonomous workflows and decision intelligence.</p>
-        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
-          <a href="services.html" class="btn btn--primary btn--compact">Explore Services &amp; Solutions &rarr;</a>
-          <a href="platform.html" class="btn btn--secondary btn--compact">See Platform Specs</a>
-        </div>
-      </section>
+        <section aria-labelledby="neuron-insights-heading">
+          <div class="neuron-story__section-intro" data-story-reveal>
+            <h2 id="neuron-insights-heading" class="neuron-story__section-heading">Thinking beyond <span>the interface.</span></h2>
+            <p>Explore the engineering practices behind reliable agents, trustworthy data foundations, and production-scale model operations.</p>
+          </div>
+          <div class="neuron-story__insights">
+            <a class="neuron-story__insight" href="ai-agents-development.html" data-story-reveal><div class="neuron-story__insight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 11h.01M15 11h.01M9 15h6M12 3v3" stroke-linecap="round"/></svg></div><span>Agentic engineering</span><h3>Designing agents for approved enterprise action</h3><small>Explore AI Agents Development &rarr;</small></a>
+            <a class="neuron-story__insight" href="data-engineering.html" data-story-reveal><div class="neuron-story__insight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h14M5 12h14M5 18h14M8 4v4M16 10v4M10 16v4" stroke-linecap="round"/></svg></div><span>Data foundations</span><h3>Building context that production AI can trust</h3><small>Explore Data Engineering &rarr;</small></a>
+            <a class="neuron-story__insight" href="mlops.html" data-story-reveal><div class="neuron-story__insight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 4.8 2.8 8.1 7 10 4.2-1.9 7-5.2 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Model operations</span><h3>Moving models from experiment to governed operation</h3><small>Explore MLOps &rarr;</small></a>
+          </div>
+        </section>
+
+        <section class="neuron-story__cta" aria-labelledby="neuron-cta-heading" data-story-reveal>
+          <h2 id="neuron-cta-heading">Ready to move AI from insight to execution?</h2>
+          <div class="neuron-story__cta-actions">
+            <a class="btn btn--primary" href="mailto:support@neurontechnologies.co.in">Start a conversation <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--secondary" href="services.html">Explore services</a>
+          </div>
+        </section>
+      </div>
 
     </div>
   </main>
@@ -468,6 +1457,52 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var section = document.querySelector('[data-contact-next]');
+      if (!section) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        section.classList.add('is-visible');
+        return;
+      }
+
+      section.classList.add('is-motion-ready');
+
+      function revealSection() {
+        section.classList.add('is-visible');
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          revealSection();
+          observer.unobserve(section);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+      observer.observe(section);
+      window.setTimeout(revealSection, 1200);
+    })();
+  </script>
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-story-reveal]'));
+      if (!items.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+      items.forEach(function (item) { item.classList.add('is-motion-ready'); });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+      items.forEach(function (item) { observer.observe(item); });
+    })();
+  </script>
   <script src="js/components.js"></script><script src="js/main.js" defer></script>
 </body>
 </html>

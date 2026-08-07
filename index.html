@@ -60,6 +60,565 @@
   <link rel="stylesheet" href="css/base/effects.css">
   <!-- Final visual layer: premium surface, depth and responsive refinements. -->
   <link rel="stylesheet" href="css/base/premium.css">
+  <style>
+    /* Home hero copy is intentionally wider so the longer positioning
+       statement remains contained beside the orchestration visual. */
+    .hero__heading {
+      max-width: 100%;
+      font-size: clamp(2.65rem, 3.7vw, 4.25rem);
+    }
+
+    .hero__lead {
+      max-width: 60ch;
+      font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    }
+
+    @media (min-width: 900px) {
+      .hero__grid > :first-child,
+      .hero__grid > :last-child {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 699px) {
+      .hero__heading {
+        max-width: 15ch;
+        font-size: clamp(2.45rem, 12vw, 3.6rem);
+      }
+
+      .hero__heading .glitch-text {
+        display: inline;
+      }
+
+      .hero__heading .glitch-text::before,
+      .hero__heading .glitch-text::after {
+        display: none;
+      }
+    }
+
+    .industry-scale {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, var(--color-accent-soft), transparent 34%),
+        var(--color-bg-secondary);
+    }
+
+    .industry-scale::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--color-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, transparent, black 18%, black 78%, transparent);
+      opacity: 0.28;
+    }
+
+    .industry-scale__intro {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gutter);
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .industry-scale__eyebrow {
+      grid-column: span 3;
+      display: grid;
+      gap: var(--space-5);
+      align-content: end;
+    }
+
+    .industry-scale__eyebrow p {
+      max-width: 31ch;
+      color: var(--color-text-secondary);
+      line-height: var(--lh-body);
+    }
+
+    .industry-scale__heading {
+      grid-column: 5 / -1;
+      max-width: 18ch;
+      font-size: clamp(2.7rem, 5.15vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .industry-scale__heading span {
+      color: var(--color-accent-strong);
+    }
+
+    .industry-scale__rail-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .industry-scale__rail {
+      display: flex;
+      gap: clamp(0.9rem, 1.7vw, 1.4rem);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: inline mandatory;
+      scroll-padding-inline: 1px;
+      padding: 1.25rem 1px 2.25rem;
+      scrollbar-width: none;
+    }
+
+    .industry-scale__rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .industry-scale__card {
+      --card-accent: var(--color-accent-strong);
+      position: relative;
+      flex: 0 0 clamp(20rem, 30vw, 25.5rem);
+      min-height: clamp(28rem, 43vw, 34rem);
+      overflow: hidden;
+      scroll-snap-align: start;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-card);
+      isolation: isolate;
+      transform: translateY(0);
+      transition:
+        transform 600ms var(--ease-out-expo),
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
+    }
+
+    .industry-scale__card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, oklch(12% 0.03 264 / 0.96) 0%, oklch(12% 0.03 264 / 0.46) 48%, transparent 78%),
+        linear-gradient(135deg, color-mix(in oklch, var(--card-accent), transparent 76%), transparent 45%);
+    }
+
+    .industry-scale__card.is-active,
+    .industry-scale__card:hover,
+    .industry-scale__card:focus-within {
+      transform: translateY(-0.7rem);
+      border-color: var(--color-accent-border);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .industry-scale__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.78) contrast(1.06);
+      transform: scale(1.025);
+      transition: transform 900ms var(--ease-out-expo), filter 600ms ease;
+    }
+
+    .industry-scale__card.is-active .industry-scale__image,
+    .industry-scale__card:hover .industry-scale__image,
+    .industry-scale__card:focus-within .industry-scale__image {
+      filter: saturate(1) contrast(1.08);
+      transform: scale(1.09);
+    }
+
+    .industry-scale__card-top,
+    .industry-scale__card-body {
+      position: absolute;
+      z-index: 2;
+      left: clamp(1.25rem, 2.5vw, 2rem);
+      right: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .industry-scale__card-top {
+      top: clamp(1.25rem, 2.5vw, 2rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .industry-scale__index,
+    .industry-scale__signal {
+      font-family: var(--font-mono);
+      font-size: var(--text-label-sm);
+      letter-spacing: var(--ls-label-sm);
+      text-transform: uppercase;
+    }
+
+    .industry-scale__signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .industry-scale__signal::before {
+      content: '';
+      width: 0.5rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--color-highlight);
+      box-shadow: 0 0 0 0.3rem color-mix(in oklch, var(--color-highlight), transparent 78%);
+    }
+
+    .industry-scale__card-body {
+      bottom: clamp(1.35rem, 3vw, 2.25rem);
+      color: white;
+    }
+
+    .industry-scale__card h3 {
+      margin-bottom: var(--space-4);
+      color: white;
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .industry-scale__card p {
+      max-width: 34ch;
+      color: oklch(96% 0.012 264 / 0.82);
+      line-height: 1.58;
+    }
+
+    .industry-scale__card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: var(--space-6);
+      color: white;
+      font-weight: var(--fw-semibold);
+      text-decoration: none;
+    }
+
+    .industry-scale__card-link span {
+      display: grid;
+      width: 2rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid oklch(100% 0 0 / 0.42);
+      border-radius: 50%;
+      transition: transform var(--transition-base), background var(--transition-base);
+    }
+
+    .industry-scale__card-link:hover span,
+    .industry-scale__card-link:focus-visible span {
+      background: white;
+      color: oklch(18% 0.03 264);
+      transform: translateX(0.25rem);
+    }
+
+    .industry-scale__controls {
+      display: grid;
+      grid-template-columns: auto minmax(8rem, 1fr) auto;
+      gap: var(--space-5);
+      align-items: center;
+      margin-top: var(--space-4);
+    }
+
+    .industry-scale__count {
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--text-label-sm);
+      letter-spacing: var(--ls-label-sm);
+    }
+
+    .industry-scale__progress {
+      height: 1px;
+      overflow: hidden;
+      background: var(--color-border);
+    }
+
+    .industry-scale__progress span {
+      display: block;
+      width: 16.666%;
+      height: 100%;
+      background: var(--color-accent-strong);
+      transform-origin: left;
+      transition: transform 500ms var(--ease-out-expo);
+    }
+
+    .industry-scale__nav {
+      display: flex;
+      gap: var(--space-3);
+    }
+
+    .industry-scale__nav-btn {
+      display: grid;
+      width: 3rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 50%;
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: transform var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+    }
+
+    .industry-scale__nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-accent-border);
+      background: var(--color-accent-soft);
+    }
+
+    .industry-scale__nav-btn:focus-visible,
+    .industry-scale__card-link:focus-visible {
+      outline: 2px solid var(--color-glow);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 899px) {
+      .industry-scale__intro {
+        grid-template-columns: 1fr;
+      }
+
+      .industry-scale__eyebrow,
+      .industry-scale__heading {
+        grid-column: 1;
+      }
+
+      .industry-scale__heading {
+        max-width: 19ch;
+      }
+
+      .industry-scale__eyebrow p {
+        max-width: 56ch;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .industry-scale::before {
+        background-size: 44px 44px;
+      }
+
+      .industry-scale__heading {
+        font-size: clamp(2.35rem, 11vw, 3.35rem);
+      }
+
+      .industry-scale__card {
+        flex-basis: min(84vw, 22rem);
+        min-height: 29rem;
+      }
+
+      .industry-scale__controls {
+        grid-template-columns: auto 1fr;
+      }
+
+      .industry-scale__progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .industry-scale__rail {
+        scroll-behavior: auto;
+      }
+
+      .industry-scale__card,
+      .industry-scale__image,
+      .industry-scale__progress span,
+      .industry-scale__card-link span {
+        transition: none;
+      }
+    }
+
+    /* Compact industry-card composition adapted from the supplied reference. */
+    .industry-scale__intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      text-align: center;
+    }
+
+    .industry-scale__eyebrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .industry-scale__eyebrow p {
+      max-width: 58ch;
+    }
+
+    .industry-scale__heading {
+      max-width: 25ch;
+      font-size: clamp(2.15rem, 3.8vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .industry-scale__rail {
+      gap: clamp(0.8rem, 1.4vw, 1.15rem);
+      width: 100%;
+      max-width: 100%;
+      padding-top: 0.75rem;
+      touch-action: pan-x;
+    }
+
+    .industry-scale__card {
+      display: flex;
+      flex: 0 0 clamp(17.5rem, 24vw, 19.5rem);
+      min-height: 22.5rem;
+      padding: clamp(1.15rem, 2vw, 1.5rem);
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, color-mix(in oklch, var(--color-accent-soft), transparent 40%), transparent 48%),
+        var(--color-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .industry-scale__card::after {
+      inset: auto -2rem -3rem auto;
+      width: 8rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--color-accent-soft);
+      filter: blur(26px);
+      opacity: 0.55;
+    }
+
+    .industry-scale__card.is-active,
+    .industry-scale__card:hover,
+    .industry-scale__card:focus-within {
+      transform: translateY(-0.35rem);
+    }
+
+    .industry-scale__icon {
+      position: relative;
+      z-index: 2;
+      width: 4.5rem;
+      aspect-ratio: 1;
+      margin: var(--space-6) 0 var(--space-5);
+      overflow: hidden;
+      border: 1px solid var(--color-accent-border);
+      border-radius: var(--radius-md);
+      background: var(--color-accent-soft);
+      box-shadow: var(--shadow-node);
+    }
+
+    .industry-scale__image {
+      position: static;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.82) contrast(1.04);
+      transform: scale(1.02);
+    }
+
+    .industry-scale__card.is-active .industry-scale__image,
+    .industry-scale__card:hover .industry-scale__image,
+    .industry-scale__card:focus-within .industry-scale__image {
+      filter: saturate(1) contrast(1.05);
+      transform: scale(1.09);
+    }
+
+    .industry-scale__card-top,
+    .industry-scale__card-body {
+      position: relative;
+      inset: auto;
+      z-index: 2;
+    }
+
+    .industry-scale__card-top {
+      order: -1;
+      color: var(--color-text-secondary);
+    }
+
+    .industry-scale__signal::before {
+      width: 0.4rem;
+    }
+
+    .industry-scale__card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      color: var(--color-text-primary);
+    }
+
+    .industry-scale__card h3 {
+      margin-bottom: var(--space-3);
+      color: var(--color-text-primary);
+      font-size: clamp(1.6rem, 2.2vw, 2rem);
+      line-height: 1.05;
+    }
+
+    .industry-scale__card p {
+      color: var(--color-text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .industry-scale__card-link {
+      margin-top: auto;
+      padding-top: var(--space-5);
+      color: var(--color-accent-strong);
+      font-size: 0.9rem;
+    }
+
+    .industry-scale__card-link span {
+      border-color: var(--color-accent-border);
+    }
+
+    .industry-scale__card-link:hover span,
+    .industry-scale__card-link:focus-visible span {
+      background: var(--color-accent-strong);
+      color: var(--color-text-on-accent);
+    }
+
+    @media (max-width: 899px) {
+      .industry-scale__heading {
+        max-width: 23ch;
+        font-size: clamp(2.1rem, 6vw, 3rem);
+      }
+
+      .industry-scale__card {
+        flex-basis: min(56vw, 19rem);
+      }
+
+      .industry-scale__nav-btn {
+        width: 2.75rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .industry-scale__intro {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .industry-scale__eyebrow {
+        align-items: flex-start;
+      }
+
+      .industry-scale__heading {
+        max-width: 19ch;
+        font-size: clamp(2rem, 9.5vw, 2.75rem);
+      }
+
+      .industry-scale__card {
+        flex-basis: min(calc(100vw - 3.5rem), 18.5rem);
+        min-height: 22rem;
+      }
+
+      .industry-scale__controls {
+        gap: var(--space-3);
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- ═══════════════════════════════════════════════════════════════════════
@@ -495,12 +1054,12 @@
             </span>
 
             <h1 id="hero-heading" class="hero__heading">
-              Decision intelligence, engineered for
-              <span class="hero__heading-accent glitch-text">enterprise scale</span>.
+              Building Next Layer of AI.
+              <span class="hero__heading-accent glitch-text">Headless. Lean. Enterprisewide.</span>
             </h1>
 
             <p class="hero__lead">
-              Neuron Technologies builds the automation and infrastructure layer enterprises use to turn signal into decisions &mdash; securely, continuously, at any scale.
+              Traditional AI stops at insights. We take it to execution. We build headless, agentic systems where AI doesn&rsquo;t wait on interfaces; it directly interacts with your data, workflows, and tools via APIs, MCP tools, and CLIs to get work done, across the enterprise.
             </p>
 
             <div class="cluster hero__actions">
@@ -905,152 +1464,163 @@
   </section>
 
   <!-- ═════════════════════════════════════════════════════════════════════
-       SECTION: FEATURED CAPABILITY
-         [EDIT_GUIDE anchor: "FEATURED CAPABILITY"]
+         SECTION: INDUSTRIES AT SCALE
+         [EDIT_GUIDE anchor: "INDUSTRIES AT SCALE"]
     ═════════════════════════════════════════════════════════════════════ -->
-    <section id="capabilities" class="featured-capability section section--alt" aria-labelledby="featured-heading">
+    <section id="capabilities" class="industry-scale section" aria-labelledby="industry-scale-heading" data-industry-carousel>
       <div class="container">
-        <div class="section-intro featured-capability__intro reveal--materialize">
-          <span class="badge">
-            <span class="badge__dot" aria-hidden="true"></span>
-            Featured Capability
-          </span>
-
-          <h2 id="featured-heading" class="featured-capability__heading glitch-text">Decision intelligence, operationalized.</h2>
-
-          <p class="featured-capability__lead">
-            Turn fragmented enterprise signal into a single operating layer &mdash; model orchestration, compliance, and monitoring unified under one system of record.
-          </p>
+        <div class="industry-scale__intro reveal--materialize">
+          <div class="industry-scale__eyebrow">
+            <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Industry Intelligence</span>
+            <p>One agentic foundation, engineered around the operating realities, controls, and velocity of each enterprise domain.</p>
+          </div>
+          <h2 id="industry-scale-heading" class="industry-scale__heading">
+            Enterprise AI Development Across Critical Industries That Demand
+            <span>Scale and Precision.</span>
+          </h2>
         </div>
 
-        <!-- Capability carousel: pure CSS (radio-driven), auto-rotates every
-             4s; image (left) and content (right) swap in sync. Manual
-             controls always available and override auto-rotate once used.
-             No JavaScript. -->
-        <div class="carousel featured-capability__carousel" aria-label="Enterprise AI capabilities">
-          <input type="radio" name="capability-slide" id="capability-slide-1" class="carousel__radio">
-          <input type="radio" name="capability-slide" id="capability-slide-2" class="carousel__radio">
-          <input type="radio" name="capability-slide" id="capability-slide-3" class="carousel__radio">
-          <input type="radio" name="capability-slide" id="capability-slide-4" class="carousel__radio">
-          <input type="radio" name="capability-slide" id="capability-slide-5" class="carousel__radio">
-
-          <div class="grid-split">
-
-            <!-- Left: large image area, swaps in sync with the content -->
-            <div class="carousel__tilt" data-tilt>
-              <div class="carousel__viewport carousel__viewport--image carousel__showcase" aria-hidden="true">
-                <img id="capability-image-1" class="carousel__image" src="assets/images/capabilities/predectiveriskmodeling.jpg" alt="Predictive risk modeling visualization" width="1536" height="1024" fetchpriority="high" decoding="async">
-                <img id="capability-image-2" class="carousel__image" src="assets/images/capabilities/autonomousworkflowo.jpg" alt="Autonomous workflow orchestration visualization" width="1536" height="1024" loading="lazy" decoding="async">
-                <img id="capability-image-3" class="carousel__image" src="assets/images/capabilities/realtimecompilance.jpg" alt="Real-time compliance monitoring visualization" width="1536" height="1024" loading="lazy" decoding="async">
-                <img id="capability-image-4" class="carousel__image" src="assets/images/capabilities/adaptivedemand.jpg" alt="Adaptive demand forecasting visualization" width="1536" height="1024" loading="lazy" decoding="async">
-                <img id="capability-image-5" class="carousel__image" src="assets/images/capabilities/multiclouddeployment.jpg" alt="Secure multi-cloud deployment visualization" width="1536" height="1024" loading="lazy" decoding="async">
+        <div class="industry-scale__rail-shell">
+          <div class="industry-scale__rail" role="list" tabindex="0" aria-label="Critical industries" data-industry-rail>
+            <article class="industry-scale__card is-active" role="listitem" data-industry-slide>
+              <div class="industry-scale__icon"><img class="industry-scale__image" src="assets/images/industries/hrtech.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <div class="industry-scale__card-top"><span class="industry-scale__index">01 / HR</span><span class="industry-scale__signal">Agent-ready</span></div>
+              <div class="industry-scale__card-body">
+                <h3>HRTech</h3>
+                <p>Agentic workforce systems that streamline hiring, employee experience, payroll, and compliance across the talent lifecycle.</p>
+                <a class="industry-scale__card-link" href="hr-tech.html">Explore HRTech <span aria-hidden="true">&rarr;</span></a>
               </div>
-            </div>
+            </article>
 
-            <!-- Right: per-slide badge, title, description, feature bullets -->
-            <div class="stack carousel__content-column">
-              <div class="carousel__viewport carousel__viewport--content">
-                <article id="capability-panel-1" class="carousel__slide" role="group" aria-label="Slide 1 of 5: Predictive Risk Modeling">
-                  <span class="badge carousel__slide-badge">
-                    <span class="badge__dot" aria-hidden="true"></span>
-                    Predictive Intelligence
-                  </span>
-                  <h3 class="carousel__slide-title">Predictive Risk Modeling</h3>
-                  <p class="carousel__slide-body">Forecast operational and financial risk before it materializes, using models that retrain continuously against live signal.</p>
-                  <ul class="carousel__slide-features">
-                    <li>Continuous model retraining</li>
-                    <li>Anomaly detection at scale</li>
-                    <li>Confidence-scored forecasts</li>
-                  </ul>
-                </article>
-
-                <article id="capability-panel-2" class="carousel__slide" role="group" aria-label="Slide 2 of 5: Autonomous Workflow Orchestration">
-                  <span class="badge carousel__slide-badge">
-                    <span class="badge__dot" aria-hidden="true"></span>
-                    Process Automation
-                  </span>
-                  <h3 class="carousel__slide-title">Autonomous Workflow Orchestration</h3>
-                  <p class="carousel__slide-body">Chain decisions across systems automatically, routing to a human reviewer only where policy requires it.</p>
-                  <ul class="carousel__slide-features">
-                    <li>Cross-system orchestration</li>
-                    <li>Policy-based escalation</li>
-                    <li>Zero-touch execution</li>
-                  </ul>
-                </article>
-
-                <article id="capability-panel-3" class="carousel__slide" role="group" aria-label="Slide 3 of 5: Real-Time Compliance Monitoring">
-                  <span class="badge carousel__slide-badge">
-                    <span class="badge__dot" aria-hidden="true"></span>
-                    Governance
-                  </span>
-                  <h3 class="carousel__slide-title">Real-Time Compliance Monitoring</h3>
-                  <p class="carousel__slide-body">Every model decision is logged, explainable, and auditable against your compliance framework as it happens.</p>
-                  <ul class="carousel__slide-features">
-                    <li>Full decision audit trail</li>
-                    <li>Explainable model outputs</li>
-                    <li>Automated policy checks</li>
-                  </ul>
-                </article>
-
-                <article id="capability-panel-4" class="carousel__slide" role="group" aria-label="Slide 4 of 5: Adaptive Demand Forecasting">
-                  <span class="badge carousel__slide-badge">
-                    <span class="badge__dot" aria-hidden="true"></span>
-                    Demand Intelligence
-                  </span>
-                  <h3 class="carousel__slide-title">Adaptive Demand Forecasting</h3>
-                  <p class="carousel__slide-body">Blend market signal and internal telemetry into forecasts that update continuously as conditions change.</p>
-                  <ul class="carousel__slide-features">
-                    <li>Real-time signal blending</li>
-                    <li>Self-adjusting forecast models</li>
-                    <li>Scenario-based planning</li>
-                  </ul>
-                </article>
-
-                <article id="capability-panel-5" class="carousel__slide" role="group" aria-label="Slide 5 of 5: Secure Multi-Cloud Deployment">
-                  <span class="badge carousel__slide-badge">
-                    <span class="badge__dot" aria-hidden="true"></span>
-                    Cloud Infrastructure
-                  </span>
-                  <h3 class="carousel__slide-title">Secure Multi-Cloud Deployment</h3>
-                  <p class="carousel__slide-body">Deploy the same governed model pipeline across any cloud provider, with no vendor lock-in.</p>
-                  <ul class="carousel__slide-features">
-                    <li>Provider-agnostic pipelines</li>
-                    <li>Consistent governance controls</li>
-                    <li>Portable model deployment</li>
-                  </ul>
-                </article>
+            <article class="industry-scale__card" role="listitem" data-industry-slide>
+              <div class="industry-scale__icon"><img class="industry-scale__image" src="assets/images/industries/fintech.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <div class="industry-scale__card-top"><span class="industry-scale__index">02 / FIN</span><span class="industry-scale__signal">Real-time</span></div>
+              <div class="industry-scale__card-body">
+                <h3>FinTech</h3>
+                <p>High-throughput AI for payments, fraud, risk, and compliance, designed to act on live financial signals with governed precision.</p>
+                <a class="industry-scale__card-link" href="fintech.html">Explore FinTech <span aria-hidden="true">&rarr;</span></a>
               </div>
+            </article>
 
-              <div class="carousel__controls">
-                <div class="carousel__arrows">
-                  <label class="carousel__arrow carousel__arrow--prev carousel__nav-1" for="capability-slide-5" aria-label="Previous slide">&larr;</label>
-                  <label class="carousel__arrow carousel__arrow--prev carousel__nav-2" for="capability-slide-1" aria-label="Previous slide">&larr;</label>
-                  <label class="carousel__arrow carousel__arrow--prev carousel__nav-3" for="capability-slide-2" aria-label="Previous slide">&larr;</label>
-                  <label class="carousel__arrow carousel__arrow--prev carousel__nav-4" for="capability-slide-3" aria-label="Previous slide">&larr;</label>
-                  <label class="carousel__arrow carousel__arrow--prev carousel__nav-5" for="capability-slide-4" aria-label="Previous slide">&larr;</label>
-
-                  <div class="carousel__dots">
-                    <label class="carousel__dot" for="capability-slide-1" aria-label="Go to slide 1"></label>
-                    <label class="carousel__dot" for="capability-slide-2" aria-label="Go to slide 2"></label>
-                    <label class="carousel__dot" for="capability-slide-3" aria-label="Go to slide 3"></label>
-                    <label class="carousel__dot" for="capability-slide-4" aria-label="Go to slide 4"></label>
-                    <label class="carousel__dot" for="capability-slide-5" aria-label="Go to slide 5"></label>
-                  </div>
-
-                  <label class="carousel__arrow carousel__arrow--next carousel__nav-1" for="capability-slide-2" aria-label="Next slide">&rarr;</label>
-                  <label class="carousel__arrow carousel__arrow--next carousel__nav-2" for="capability-slide-3" aria-label="Next slide">&rarr;</label>
-                  <label class="carousel__arrow carousel__arrow--next carousel__nav-3" for="capability-slide-4" aria-label="Next slide">&rarr;</label>
-                  <label class="carousel__arrow carousel__arrow--next carousel__nav-4" for="capability-slide-5" aria-label="Next slide">&rarr;</label>
-                  <label class="carousel__arrow carousel__arrow--next carousel__nav-5" for="capability-slide-1" aria-label="Next slide">&rarr;</label>
-                </div>
-
-                <span class="carousel__counter text-mono-label" aria-hidden="true"></span>
+            <article class="industry-scale__card" role="listitem" data-industry-slide>
+              <div class="industry-scale__icon"><img class="industry-scale__image" src="assets/images/industries/insurtech.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <div class="industry-scale__card-top"><span class="industry-scale__index">03 / INS</span><span class="industry-scale__signal">Policy-aware</span></div>
+              <div class="industry-scale__card-body">
+                <h3>InsurTech</h3>
+                <p>Connected intelligence for underwriting, claims, and risk that moves decisions forward while keeping human control where it matters.</p>
+                <a class="industry-scale__card-link" href="insurtech.html">Explore InsurTech <span aria-hidden="true">&rarr;</span></a>
               </div>
+            </article>
+
+            <article class="industry-scale__card" role="listitem" data-industry-slide>
+              <div class="industry-scale__icon"><img class="industry-scale__image" src="assets/images/industries/manufacturing.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <div class="industry-scale__card-top"><span class="industry-scale__index">04 / MFG</span><span class="industry-scale__signal">Edge-linked</span></div>
+              <div class="industry-scale__card-body">
+                <h3>Manufacturing</h3>
+                <p>Industrial AI that connects machines, quality, data, and supply chains for predictive control across every production layer.</p>
+                <a class="industry-scale__card-link" href="manufacturing.html">Explore Manufacturing <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+
+            <article class="industry-scale__card" role="listitem" data-industry-slide>
+              <div class="industry-scale__icon"><img class="industry-scale__image" src="assets/images/industries/retailtech.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <div class="industry-scale__card-top"><span class="industry-scale__index">05 / RTL</span><span class="industry-scale__signal">Omnichannel</span></div>
+              <div class="industry-scale__card-body">
+                <h3>Retail Tech</h3>
+                <p>Decision systems that connect demand, inventory, pricing, and customer experience so every channel responds as one.</p>
+                <a class="industry-scale__card-link" href="retail-tech.html">Explore Retail Tech <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+
+            <article class="industry-scale__card" role="listitem" data-industry-slide>
+              <div class="industry-scale__icon"><img class="industry-scale__image" src="assets/images/industries/cleantech.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <div class="industry-scale__card-top"><span class="industry-scale__index">06 / CLN</span><span class="industry-scale__signal">Resource-aware</span></div>
+              <div class="industry-scale__card-body">
+                <h3>CleanTech</h3>
+                <p>AI for energy, assets, storage, and emissions that turns live infrastructure data into measurable operational action.</p>
+                <a class="industry-scale__card-link" href="cleantech.html">Explore CleanTech <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="industry-scale__controls">
+            <span class="industry-scale__count" aria-live="polite"><span data-industry-current>01</span> / 06</span>
+            <div class="industry-scale__progress" aria-hidden="true"><span data-industry-progress></span></div>
+            <div class="industry-scale__nav" aria-label="Industry carousel controls">
+              <button class="industry-scale__nav-btn" type="button" aria-label="Previous industry" data-industry-prev>&larr;</button>
+              <button class="industry-scale__nav-btn" type="button" aria-label="Next industry" data-industry-next>&rarr;</button>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <script>
+      (function () {
+        var carousel = document.querySelector('[data-industry-carousel]');
+        if (!carousel) return;
+
+        var rail = carousel.querySelector('[data-industry-rail]');
+        var slides = Array.prototype.slice.call(carousel.querySelectorAll('[data-industry-slide]'));
+        var current = carousel.querySelector('[data-industry-current]');
+        var progress = carousel.querySelector('[data-industry-progress]');
+        var previous = carousel.querySelector('[data-industry-prev]');
+        var next = carousel.querySelector('[data-industry-next]');
+        var activeIndex = 0;
+        var frame = 0;
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function update(index) {
+          activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+          slides.forEach(function (slide, slideIndex) {
+            slide.classList.toggle('is-active', slideIndex === activeIndex);
+          });
+          current.textContent = String(activeIndex + 1).padStart(2, '0');
+          progress.style.transform = 'scaleX(' + (activeIndex + 1) + ')';
+        }
+
+        function nearestSlide() {
+          var railCenter = rail.scrollLeft + rail.clientWidth / 2;
+          var nearestIndex = 0;
+          var nearestDistance = Infinity;
+          slides.forEach(function (slide, index) {
+            var slideCenter = slide.offsetLeft - rail.offsetLeft + slide.offsetWidth / 2;
+            var distance = Math.abs(slideCenter - railCenter);
+            if (distance < nearestDistance) {
+              nearestDistance = distance;
+              nearestIndex = index;
+            }
+          });
+          update(nearestIndex);
+        }
+
+        function move(direction) {
+          var targetIndex = (activeIndex + direction + slides.length) % slides.length;
+          rail.scrollTo({
+            left: slides[targetIndex].offsetLeft - rail.offsetLeft,
+            behavior: reduceMotion ? 'auto' : 'smooth'
+          });
+          update(targetIndex);
+        }
+
+        rail.addEventListener('scroll', function () {
+          if (frame) cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(nearestSlide);
+        }, { passive: true });
+
+        rail.addEventListener('keydown', function (event) {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            move(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        });
+
+        previous.addEventListener('click', function () { move(-1); });
+        next.addEventListener('click', function () { move(1); });
+        window.addEventListener('resize', nearestSlide, { passive: true });
+        update(0);
+      })();
+    </script>
 
 
     <!-- ═════════════════════════════════════════════════════════════════════
